@@ -1,0 +1,50 @@
+calibration 29s: tau_c 2.71468 (ref 2.71468)  tau_ch 0.0489603 (ref 0.0489603)  tau_inst 281.126 (ref 281.126)
+
+== healthy  (50 trials, 44s; reference: 300 trials)
+  ct-conf            RMSE 0.0483  ref-all 0.0484  ref-first50 0.0483  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-agree           RMSE 0.0360  ref-all 0.0359  ref-first50 0.0360  ratio/conf 0.744 (ref 0.741)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  full-gpu           RMSE 0.0469  ref-all 0.0470  ref-first50 0.0469  ratio/conf 0.971 (ref 0.972)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-vote-r          RMSE 0.0483  ref-all 0.0484  ref-first50 0.0483  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-vote-regional   RMSE 0.0483  ref-all 0.0484  ref-first50 0.0483  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+
+== sun_moderate_A  (50 trials, 44s; reference: 300 trials)
+  ct-conf            RMSE 0.1382  ref-all 0.1384  ref-first50 0.1382  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-agree           RMSE 0.1530  ref-all 0.1535  ref-first50 0.1530  ratio/conf 1.107 (ref 1.110)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  full-gpu           RMSE 0.1373  ref-all 0.1375  ref-first50 0.1373  ratio/conf 0.993 (ref 0.993)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-vote-r          RMSE 0.1382  ref-all 0.1384  ref-first50 0.1382  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-vote-regional   RMSE 0.1382  ref-all 0.1384  ref-first50 0.1382  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+
+== silent_uniform_B  (50 trials, 44s; reference: 300 trials)
+  ct-conf            RMSE 0.0590  ref-all 0.0590  ref-first50 0.0590  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-agree           RMSE 0.0407  ref-all 0.0402  ref-first50 0.0407  ratio/conf 0.690 (ref 0.682)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  full-gpu           RMSE 0.0546  ref-all 0.0547  ref-first50 0.0546  ratio/conf 0.926 (ref 0.927)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-vote-r          RMSE 0.0613  ref-all 0.0614  ref-first50 0.0613  ratio/conf 1.039 (ref 1.040)  distA/B 256/103 (ref 1721/594)  iso 92/333 (ref 516/2110)  per-trial SSE == ref first 50: True
+  ct-vote-regional   RMSE 0.0608  ref-all 0.0610  ref-first50 0.0608  ratio/conf 1.032 (ref 1.034)  distA/B 243/93 (ref 1595/600)  iso 84/310 (ref 529/1990)  per-trial SSE == ref first 50: True
+
+== silent_structured_B  (50 trials, 44s; reference: 300 trials)
+  ct-conf            RMSE 0.0578  ref-all 0.0578  ref-first50 0.0578  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-agree           RMSE 0.0372  ref-all 0.0371  ref-first50 0.0372  ratio/conf 0.643 (ref 0.642)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  full-gpu           RMSE 0.0538  ref-all 0.0539  ref-first50 0.0538  ratio/conf 0.931 (ref 0.933)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-vote-r          RMSE 0.0606  ref-all 0.0607  ref-first50 0.0606  ratio/conf 1.047 (ref 1.050)  distA/B 329/92 (ref 2087/609)  iso 89/396 (ref 593/2528)  per-trial SSE == ref first 50: True
+  ct-vote-regional   RMSE 0.0595  ref-all 0.0596  ref-first50 0.0595  ratio/conf 1.029 (ref 1.030)  distA/B 265/142 (ref 1671/960)  iso 140/381 (ref 954/2460)  per-trial SSE == ref first 50: True
+
+== silent_intermittent_B  (50 trials, 44s; reference: 300 trials)
+  ct-conf            RMSE 0.0547  ref-all 0.0547  ref-first50 0.0547  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-agree           RMSE 0.0395  ref-all 0.0388  ref-first50 0.0395  ratio/conf 0.723 (ref 0.708)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  full-gpu           RMSE 0.0514  ref-all 0.0515  ref-first50 0.0514  ratio/conf 0.940 (ref 0.941)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-vote-r          RMSE 0.0554  ref-all 0.0555  ref-first50 0.0554  ratio/conf 1.013 (ref 1.014)  distA/B 130/112 (ref 878/696)  iso 94/232 (ref 537/1483)  per-trial SSE == ref first 50: True
+  ct-vote-regional   RMSE 0.0550  ref-all 0.0552  ref-first50 0.0550  ratio/conf 1.007 (ref 1.008)  distA/B 117/92 (ref 741/710)  iso 78/199 (ref 551/1360)  per-trial SSE == ref first 50: True
+
+== two_silent  (50 trials, 44s; reference: 300 trials)
+  ct-conf            RMSE 0.2056  ref-all 0.2060  ref-first50 0.2056  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-agree           RMSE 0.1554  ref-all 0.1547  ref-first50 0.1554  ratio/conf 0.756 (ref 0.751)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  full-gpu           RMSE 0.2034  ref-all 0.2039  ref-first50 0.2034  ratio/conf 0.989 (ref 0.990)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-vote-r          RMSE 0.2064  ref-all 0.2069  ref-first50 0.2064  ratio/conf 1.004 (ref 1.004)  distA/B 357/0 (ref 2244/2)  iso 77/315 (ref 471/1992)  per-trial SSE == ref first 50: True
+  ct-vote-regional   RMSE 0.2060  ref-all 0.2064  ref-first50 0.2060  ratio/conf 1.002 (ref 1.002)  distA/B 296/51 (ref 1891/290)  iso 123/305 (ref 736/1927)  per-trial SSE == ref first 50: True
+
+== both  (50 trials, 44s; reference: 300 trials)
+  ct-conf            RMSE 0.2187  ref-all 0.2188  ref-first50 0.2187  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-agree           RMSE 0.2104  ref-all 0.2103  ref-first50 0.2104  ratio/conf 0.962 (ref 0.961)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  full-gpu           RMSE 0.2159  ref-all 0.2160  ref-first50 0.2159  ratio/conf 0.987 (ref 0.988)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: True
+  ct-vote-r          RMSE 0.2189  ref-all 0.2190  ref-first50 0.2189  ratio/conf 1.001 (ref 1.001)  distA/B 99/37 (ref 675/165)  iso 35/118 (ref 147/699)  per-trial SSE == ref first 50: True
+  ct-vote-regional   RMSE 0.2189  ref-all 0.2190  ref-first50 0.2189  ratio/conf 1.001 (ref 1.001)  distA/B 103/26 (ref 681/143)  iso 24/111 (ref 125/683)  per-trial SSE == ref first 50: True

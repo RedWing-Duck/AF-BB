@@ -1,0 +1,79 @@
+{
+ "relay_calibration": {
+  "R2": 0.00019516059658289194,
+  "rho1": 0.001432706991478226,
+  "lam": 98.22284434717649,
+  "Sigma": 0.0191692289008635,
+  "var_h": 0.00042643837112831266,
+  "pi_h": 35175.071043235446,
+  "V_probe": 0.00042596337518555755,
+  "G_root": 57.63706291353865,
+  "G": 57.63706291353865,
+  "V_healthy_eq2": 0.00042596337518555744,
+  "dt": 0.06666666666666667,
+  "a_n": 0.7255464552728514,
+  "ewma0": 0.0006232148670682901,
+  "tau": 0.007851690078352552,
+  "cal_trials": 30,
+  "cal_recordings": 300,
+  "cal_seconds": 3.6374542713165283
+ },
+ "box_k": 3.0917479776039047,
+ "box_w": 5,
+ "trials": 100,
+ "seed": 20267000,
+ "cal_seed": 20267900,
+ "methods": [
+  "relay",
+  "ablation",
+  "median4",
+  "box_rule",
+  "A_alone"
+ ],
+ "cases": [
+  "none",
+  "offset_A",
+  "offset_B",
+  "offset_C",
+  "offset_D",
+  "noise_A",
+  "noise_B",
+  "noise_C",
+  "noise_D",
+  "stuck_A",
+  "stuck_B",
+  "stuck_C",
+  "stuck_D",
+  "dropout_A",
+  "dropout_B",
+  "dropout_C",
+  "dropout_D"
+ ],
+ "groups": [
+  "flat",
+  "step_v",
+  "step_h",
+  "angled",
+  "desk",
+  "table_edge"
+ ],
+ "stats": [
+  "truth_zone_frames",
+  "output_zone_frames",
+  "sse",
+  "sum_abs",
+  "silent"
+ ],
+ "main_wall_seconds": 117.00330710411072,
+ "dyn_wall_seconds": 3.440207004547119,
+ "timing_seconds_5_trials": {
+  "relay": 2.5939988570009405,
+  "ablation": 2.1315706540007113,
+  "median4": 2.0286267809993888,
+  "box_rule": 1.9180366189988831,
+  "A_alone": 0.0,
+  "reprojection": 9.282071863000112
+ },
+ "timing_frames_5_trials": 91800,
+ "onset": 30
+}

@@ -1,0 +1,8 @@
+{
+ "criteria_commit": "bbab965fbcfc6d88a7788d9dbc34dfdfd3ee8cb5",
+ "code_commit": "bbab965fbcfc6d88a7788d9dbc34dfdfd3ee8cb5",
+ "thresholds": {
+  "k_P2C": 13.478467446012196,
+  "k_2P1C": 6.695477565257818
+ }
+}

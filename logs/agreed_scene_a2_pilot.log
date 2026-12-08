@@ -1,0 +1,5 @@
+{"cell": "triangle_rho0", "seconds": 82.7, "checks": {"agree_le_n": true, "finite": true, "perp_never_uses_normals": true, "deterministic": true}, "peak_rss_mb": 553}
+{"cell": "line_rho0", "seconds": 82.8, "checks": {"agree_le_n": true, "finite": true, "perp_never_uses_normals": true, "deterministic": true}, "peak_rss_mb": 552}
+{"cell": "triangle_rho9", "seconds": 83.4, "checks": {"agree_le_n": true, "finite": true, "perp_never_uses_normals": true, "deterministic": true}, "peak_rss_mb": 553}
+{"cell": "line_rho9", "seconds": 84.0, "checks": {"agree_le_n": true, "finite": true, "perp_never_uses_normals": true, "deterministic": true}, "peak_rss_mb": 552}
+children's peak resident memory: 669 MB

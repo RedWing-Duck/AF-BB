@@ -1,0 +1,245 @@
+# NOT PRE-REGISTERED. Draft paused on 2026-09-30 (see PAUSED.md); never committed to criteria/, never run.
+# AF-BB STUDY F: 4 identical ToF sensors. DRAFT for the user's approval; committed only after approval and before any
+# full run. No amendments after the run starts; results final.
+# Code: usecases/four_tof.py, usecases/multisensor.py (new files; every earlier module unchanged and called).
+usecase: four_tof
+
+question: >
+  With four identical ToF sensors instead of the cheap trio, does the frozen rule generalised to four sensors isolate a
+  faulted primary better, and does it handle two simultaneous independent faults that defeat the 3-sensor arbiter?
+  Can a correlated pair be detected? Does the layout (2 x 2 box vs 1 x 4 row) change false alarms at depth edges?
+
+predictions:      # the user's, recorded before any run
+  - "4 ToF helps with two independent faults (F2) but not with common-mode faults (F4: no gain)"
+  - "zone8 isolation is much worse than legacy at small decision sizes (Z1)"
+  - >
+    (ours, before any run) the literal arm (arbiter-4-all: A worse than each of B, C, D) is expected to fire rarely in
+    the two-fault conditions (the second faulted sensor's variance is high too); the primary two-of-three rule is not
+    blocked by one other faulted sensor
+  - "(ours, accepted by the user; Study S and E) CTC works on covariances with the means removed: a common-mode fault that
+    shifts both ToF readings by a near-constant offset (glass, absorber) is absorbed in the intercept, so CTC is expected
+    to miss those; the witness rule does not have this limitation"
+
+layouts:          # camera frame: x forward, y left, z up; centre-to-centre spacing s = 0.05 m (multisensor.SPACING)
+  box: "A (0, 0, 0) reference, B (0, s, 0) left, C (0, 0, -s) below, D (0, s, -s) (primary)"
+  row: "A (0, 0, 0) reference, B (0, s, 0), C (0, -s, 0), D (0, 2s, 0): A, B, C are the trio's positions"
+  sensors: "all four identical: camera A's noise (legacy base 1.0) / the VL53L5CX model (zone8)"
+
+settings:         # resolution mode x scene x ambient light (usecases/multisensor.py SETTINGS)
+  legacy: "legacy mode, the room scene (the earlier studies' scene and path); primary for the criteria marked legacy"
+  desk-dark: "zone8 mode, the desk scene, dark (the datasheet's dark tables); zone8's primary setting"
+  desk-5klx: "zone8 mode, the desk scene, 5 klx ambient on every zone (the datasheet's 5 klx tables): a STRESS condition (bright window light), not typical indoor lighting; evaluated separately from desk-dark"
+  room-zone8: "zone8 mode, the room scene with the datasheet range limit (6.3% of zones valid on healthy frames): the user's option (b), a reported-only sensitivity, no pass/fail"
+wet_spill_model: >
+  (desk: the robot-relative spill on the table 0.12-0.5 m ahead, +-0.2 m; wet_cm on every ToF, and specular_ind's
+  world-fixed glossy patch on A only; room: the robot-relative wet floor patch 1.4-3.2 m ahead, +-0.8 m.) ToF: on every
+  sub-ray / pixel whose true surface point lies in the patch, the returned light is the mirror reflection (premium.py's
+  specular model): range = sensor -> patch -> the reflected surface (the mirror image's virtual range, always farther
+  than the patch), with the reflected surface's incidence cosine and albedo x 0.5 (the patch's specular reflectance);
+  zone8 averages these returns into the zone's value and reflectance, so a zone partly on the spill reads a mix; the
+  truth stays the table / floor. Sonar: the patch is ordinary table / floor (acoustically a hard surface, unaffected).
+  In the primary raised desk mount the sonar's cone does not reach the tabletop within 1.9 m, so the spill lies outside
+  the sonar's cone: by construction the sonar methods cannot act on the desk wet fault there (pre-registered
+  expectation); the low-mount sensitivity's cone does cover part of it.
+desk_scene: >
+  usecases/desk.py (the user's option (c), matching the product): the sensor head 8 cm above a tabletop (surface at
+  0.75 m), pitched 5 deg down, on a platform moving forward at 3 cm/s and turning +-8 deg (period 6 s); 15 Hz, 90 frames
+  (6 s), faults in frames 30-89. Per scene variant (10 per seed, generator seed + 11): the table edge 0.3-0.8 m ahead of
+  the start (beyond it the floor, 0.75 m lower); a box 10 x 10 x 12 cm and a mug-sized cylinder (radius 4 cm, height
+  10 cm, sliding sideways at 5 cm/s: the moving obstacle, its label retroreflective for the scattered-light fault) on the
+  table; a wall 1.0-1.5 m ahead. Albedo: table 0.5, box 0.6, mug 0.8, wall 0.6, floor 0.35. Desk-scale optical faults:
+  glass pane 0.45 m ahead (0.8 m wide, table to +0.35 m); black absorber panel 0.15 x 0.13 m, 0.35 m ahead on the table;
+  wet (glossy) spill on the table 0.12-0.5 m ahead, +-0.2 m (robot-relative, specular); specular_ind's world-fixed glossy
+  patch on the table (x 0.2-0.45 m, y +-0.2 m). Invalid / out-of-range zones are kept as real sensor behaviour.
+  Model properties (20 trials, seed 52, healthy, before any fault run): 98.3% of zones valid in the dark, 69.5% at 5 klx;
+  true zone ranges p10 / p50 / p90 0.12 / 0.47 / 1.25 m.
+
+modes: >
+  legacy and zone8 (settings above) exactly as in criteria/sonar_witness.yaml (clocks, fault windows, the zone8 datasheet model, the desk scene,
+  reprojection into A's view / zone grid), with four sensors; own draws (generator [trial seed, chunk start]; per frame:
+  pose noise, noise per sensor A-D, interference rows per sensor).
+
+conditions:       # 17 x 2 layouts x 2 modes; faults in the fault window
+  healthy: "no fault"
+  single_on_A: "each existing single-sensor fault on the primary A: noise_A, specular_A (world-fixed wet patch), scatter_A, sun_A (right half), contam_A, internal_A"
+  two_independent: "two simultaneous independent faults on different sensors: two_noise_AB (noise on A and on B, each its own noise field), two_mixed_AB (noise on A, contamination on B)"
+  correlated_pair: "a shared fault on two sensors: pair_wet_AB (the robot-relative wet patch, specular, seen by A and B only), pair_sun_AB (sunlight over the whole view of A and B), pair_contam_AB (both windows contaminated)"
+  common_mode_all_four: "cm_wet, cm_sun_all, cm_contam, cm_glass, cm_absorber (definitions as in criteria/sonar_witness.yaml)"
+
+methods:
+  arbiter-3: "reference: the frozen arbiter on A, B, C only (legacy: gate.arbiter + blackbox.TripleCollocation unchanged; zone8: the rule on decision regions, primary quadrant), k recalibrated for this sensor set and layout by the frozen rule"
+  arbiter-4: >
+    primary rule: keep A by default; a region switches when v_A > k4 * v_X for at least two of the other three sensors
+    (A worse than at least 2 of 3); switched cells output the inverse-variance fusion of the valid sensors. Variances:
+    the frozen estimator for each of the six pairs (legacy: the winsorized EWMA per 8 x 8-px region; zone8: the decision
+    window), then least squares for independent errors, v_X = (S_X - D / 3) / 2 (S_X: the sum of X's three pair values,
+    D: the sum of all six); for three sensors this is triple collocation. k4 by the same healthy per-frame false-alarm
+    rule with the matching statistic (the 2nd largest of v_A / v_X); no other tuning.
+  arbiter-4-all: "second pre-registered arm: the literal rule, v_A > k4-all * v_X for every other sensor (the smallest of v_A / v_X in calibration); otherwise identical"
+  vote-4: "median of the valid sensors (mean of the middle two when four are valid), used where at least 3 valid sensors lie within 100 mm of it"
+  quadruple_collocation: >
+    exploratory, no output. Scales fixed at 1 (the sensors are identical). Per region (legacy 8 x 8 px, zone8 quadrant)
+    and frame, centred covariances over the cells where all four sensors are valid (at least 16 px / 4 zones):
+    Var(x_X) = s + v_X, Cov(x_X, x_Y) = s + phi_XY. For each partition (AB|CD, AC|BD, AD|BC), s = the mean of its four
+    cross-pair covariances, and each of its two pairs gets phi = Cov - s: phi_AB and phi_CD separately. Score of a pair:
+    phi / (mean Var over the four sensors). A region-frame's detection: the highest pair score > tau_qc; reported by pair
+    (AB correct in the pair conditions, CD its complement, others), with per-trial means of phi_AB and phi_CD. Unit-test
+    property: for the partitions that split a correlated pair, s absorbs a quarter of its covariance, so their pairs
+    read about -phi / 4. Scale check (healthy): per trial, covariances pooled over region-frames; alpha_X = mean over the
+    two third sensors Y of Cov(X, Y) / Cov(A, Y) (the reference's alpha_12 = s13 / s23); reported with bootstrap CIs.
+    Free-scale comparison (labelled, reported only, per partition): the pooled covariances rescaled by the per-trial
+    alpha estimates, then the same phi estimates (the scale estimates are themselves biased when a third sensor shares a
+    correlated error, which is why scales are fixed for the main estimate).
+  oracle: "per cell, the valid reading closest to the truth (a selection bound; reported only)"
+
+calibration:      # healthy data only; committed as results/four_tof_calibration.json before the run
+  k: >
+    per mode, layout and arbiter (k3 on A, B, C; k4 on A-D), and in zone8 per decision size: the 99th percentile over
+    frames of the per-frame maximum over regions of min over the other sensors X of v_A / v_X; healthy static scene (no
+    chair), seed 31, 200 trials; legacy 120 frames at 30 Hz from path time 0 (premium.calibrate's segment), frames
+    k >= 5; zone8 60 frames at 15 Hz over the same segment, frames k >= 5 + W - 1
+  tau_qc: "99th percentile over frames (k >= 5) of the per-frame maximum over regions of the highest pair score (fixed scales), the study's healthy scene (moving chair), seed 31, 200 trials"
+
+decision_sizes_zone8: "whole (single frame), quadrant (single frame, primary), block2 (single frame), single zone over W = 5, 15, 30 frames; for arbiter-3 and arbiter-4"
+
+seeds_note: "fresh: never used in this project or in precision-relay (checked by search); no CNN is used"
+seeds:
+  - {trials: 20263701}
+  - {trials: 20263702}
+  - {trials: 20263703}
+trials_per_seed: 300           # 900 per cell (condition x layout x setting) for legacy, desk-dark, desk-5klx
+room_zone8_trials: "300 (seed 20263701 only): the reported-only sensitivity (see criteria/sonar_witness.yaml, open_questions)"
+
+metrics: >
+  Over the fault window, in A's view (legacy pixels / zone8 zones): silent error rate = output cells with |error| > 50 mm
+  / cells; coverage; RMSE over output cells (edge / interior); isolation rate = switched / A-faulted region-frames
+  (A-faulted: at least half the region's cells affected by a fault on A, as in criteria/sonar_witness.yaml); false
+  switches = switched / other region-frames, and those among regions holding a true depth edge (F5); QC as above;
+  compute: ms per frame per trial per method. CIs: 95% Wilson intervals for rates (see criteria/sonar_witness.yaml on
+  their limits) and paired bootstrap 95% CIs over trials for every ratio (1000 resamples, seed 1); per seed reported;
+  point estimates decide; pooled over conditions in trial x condition units.
+
+criteria:         # primary layout: box; arbiter-4 = the primary rule unless named; room-zone8 reported only
+  - {id: F1, text: "zone8 (desk-dark primary; desk-5klx reported with pass/fail), quadrant decisions, pooled over the 6 single faults on A: isolation rate of arbiter-4 (primary rule) >= arbiter-3's + 0.05"}
+  - {id: F2, text: "legacy, pooled over the 2 two-fault conditions: arbiter-4 (primary rule) silent error rate <= 0.5 x arbiter-3's (desk-dark, desk-5klx quadrant: same rule, secondary; arbiter-4-all reported with the same rule, no pass/fail)"}
+  - {id: F3, text: "legacy, healthy: arbiter-4 RMSE (on the cells every method covers) <= arbiter-3's (desk-dark, desk-5klx quadrant: secondary)"}
+  - {id: F4, text: "report only, common-mode on all four: every method's silent error rate and RMSE; prediction: no gain"}
+  - {id: F5, text: "legacy, healthy: arbiter-4 false switches in regions holding a depth edge, box <= row (desk-dark, desk-5klx quadrant: secondary)"}
+  - {id: Z1, text: "report only: isolation rate by decision size and window (zone8), arbiter-3 and arbiter-4, both layouts; prediction: quadrant or smaller single-frame decisions fall well below the legacy 98%"}
+  - {id: QC, text: "report only (exploratory): detection of the correlated partition in the pair conditions, and its false rate in healthy and in the other conditions"}
+
+unit_tests: >
+  harness/tests/test_multisensor.py. The requested 'arbiter-4 equals arbiter-3 when the 4th sensor is a copy of A' does
+  not hold; it is derived in CLAUDE.md and the derived values are asserted (exactly from the pairwise differences, and in
+  expectation for known variances: v_A = v_D = a / 3, v_B = b + a / 3, v_C = c + a / 3; the rule never fires with
+  k >= 1 and needs a > 3 k b / (1 - k) with k < 1). New: a 4th sensor with A's noise level and independent noise:
+  arbiter-4's error no larger than arbiter-3's (same k; overall and on every fault frame). With three sensors the
+  generalised code equals the frozen arbiter (same switches, output to 1e-12). QC: phi_AB and phi_CD recovered
+  separately (either pair correlated); scales 1 on identical sensors; a scale of 1.1 recovered and removed by the
+  free-scale version. The same seed gives identical rows; on the intersection of covered cells the oracle's RMSE is the
+  lowest (both modes).
+
+pilot: "50 trials per cell on smoke-test seeds (99999101-3, never study seeds): timing and automated consistency checks only; numbers discarded"
+
+open_questions:   # for the user, before approval
+  - >
+    arbiter-4's primary rule in zone8 (healthy calibration data, before any fault run): its calibrated k4 is about
+    24,000 (Study E, desk-dark box quadrant; Study F similar), against 8.2 for arbiter-3 and about 4 for the literal arm.
+    Cause: single-frame least-squares variances from a 16-zone quadrant are noisy and often negative, so they are
+    floored at the frozen 1e-6 m^2; the two-of-three statistic divides by the second-smallest other variance, and two
+    floored variances make it enormous, so the healthy 99th percentile explodes and the rule would practically never
+    fire in zone8 (legacy is fine: k4 4.62 box). Options: (i) keep the frozen floor (a finding: arbiter-4's primary rule
+    is inert in zone8); (ii) floor each variance at the datasheet noise variance for the region (sigma_zone^2 at the
+    region's mean range, dark or 5 klx), pre-registered, for zone8 only (the frozen 1e-6 m^2 floor was set at legacy
+    noise levels); (iii) use the windowed estimates only. Recommended: (ii), applied to arbiter-3, both arbiter-4 arms
+    and the k calibrations alike.
+
+limitations: >
+  simulation; one scene and path; zone reprojection by zone centre only; identical sensors share no manufacturing
+  offset; the correlated-pair faults are physical (shared geometry or window state), not a tuned correlation; the QC
+  analysis cannot say which of two complementary pairs is correlated; the VL53L5CX values come from the user's parameter
+  file (not re-checked here).
+
+reference_files: >
+  sensors/vl53l5cx_params.yaml and docs/ctc_reference.md were provided by the user, who reports that both were checked
+  against their sources in the chat on 2026-09-29 (ST DS13754 Rev 13; MDPI Remote Sensing 12(20) 3381, rs12203381,
+  Section 2.1), with the s23' correction verified numerically by simulation. This environment cannot reach st.com or
+  mdpi.com, so the check is recorded as the user's; the s23' correction is also verified here by the unit test that
+  reproduces the reference's three verification cases.
+
+design_changes:   # made before any full run, at the user's instruction (logged as required); no fault metric had been seen
+  - >
+    1 (Study F; applies here through arbiter-4): the exact-copy case derived on paper (CLAUDE.md, 'Arbiter-4 with an exact
+    copy of A'): with D = A, v_A = v_D = (triple-collocation v_A) / 3, v_B = b + a / 3, v_C = c + a / 3; perfectly
+    correlated sensors look more trustworthy (a documented finding); tests assert the derived values; a new test gives
+    the 4th sensor A's noise level with independent noise: arbiter-4 no worse than arbiter-3.
+  - >
+    2 (Study F): quadruple collocation rewritten: scales fixed at 1 (identical sensors), verified on healthy data (scale
+    estimates with CIs reported); within-region covariances give phi_AB and phi_CD separately; the all-positive-variance
+    tie-break dropped; the free-scale version kept only as a labelled comparison, per partition.
+  - >
+    3 (all three studies): zone8 comparisons kept with the datasheet range limit (the user's decision; 6.3% of zones valid
+    on healthy frames); RMSE computed on the intersection of the cells every compared method covers, with coverage and
+    silent-error rate reported separately; the same for the oracle check. The zone8 k rule uses the frames with at least
+    one decidable region (the row layout's k was undefined otherwise; inf, i.e. never switch, if no frame is decidable).
+  - >
+    4 (all): zone8's primary is a desk-scale scene (the user's option (c); desk_scene above), at dark and 5 klx; the room
+    scene with range limits runs as a reported-only sensitivity (option (b)); option (a) is not used.
+  - >
+    5 (Study F; Study E's 4tof): arbiter-4's primary rule is 'A worse than at least two of the other three' (v_A > k4 v_X
+    for >= 2 of B, C, D); the literal rule (worse than all three) is a second pre-registered arm (arbiter-4-all). Both
+    reported; F2 is judged on the primary. Each has its own k by the frozen rule, with the matching statistic (the 2nd
+    largest, resp. the smallest, of v_A / v_X).
+  - "6 (all): unit tests accepted as described (the copy-of-A derivation and tests, the QC tests)."
+  - "7 (S, E): the 30 deg cone is primary, 15 deg reported (Study S)."
+  - "8 (all): our CTC steady-offset prediction accepted and recorded under predictions."
+  - >
+    9 (S, E): witness thresholds are a fraction of range: the gap |sonar - ToF nearest| / ToF nearest (ToF error scales
+    with distance), calibrated per setting on healthy data (the desk settings on healthy desk-scene data); the values
+    are in dry_calibration_seen.
+  - "10 (all): the reference files' provenance recorded (reference_files)."
+  - >
+    11 (S, E): the desk scene's primary sonar geometry is raised and tilted up (sonar_desk_mount) so that the 30 deg
+    cone's lower edge clears the tabletop across the working range (1.91 m to the first table contact); the low coaxial
+    mount is kept as a reported-only sensitivity setting (desk-dark-lowsonar). Decided before any fault metric was seen.
+  - >
+    12 (all): the unit-test fix for the mug (commit de7d730) corrected the test's geometry assumption (the mug's lateral
+    phase counts from the left end of its track), not the code; the same commit only replaced inf * 0 by 0 in the
+    cylinder intersection, which changes no hit.
+  - "13 (all): the wet-spill fault's model stated (wet_spill_model); 5 klx labelled a stress condition (bright window light), not typical indoor lighting."
+  - >
+    15 (S, E; not Study F): a second witness arm, witness-3d (witness_3d), pre-registered alongside the first, with the overhang
+    conditions (overhang_conditions) to measure false flags from overhangs for both arms and the first-echo blind spot.
+    Both arms are candidates for Study S's best sonar method; in Study E each sonar design has a -3d variant.
+  - >
+    16 (all): glass and the black absorber (and overhang_glass's pane) now exist only in the fault window, like every
+    other fault (the code had placed the glass pane in the truth for the whole episode); found while adding the
+    overhang conditions, before any fault run.
+  - "14 (all): parallelism limited to 4 processes (the earlier exit 137 was most likely an out-of-memory kill); peak memory per process recorded in REPRODUCIBILITY.md."
+
+prior_knowledge: >
+  Seen before this file was written: every earlier AF-BB report; the unit-test results above. Smoke runs before this
+  file: 50-trial runs on seed 99999101 of legacy box two_mixed_AB, legacy row internal_A, zone8 row pair_wet_AB and zone8
+  box cm_absorber with placeholder thresholds, printing timing only (about 24 s per 50 trials); a healthy 2-trial run
+  inside the unit tests (its zone8 oracle RMSE comparison was dropped as invalid: methods cover different zones); a dry
+  calibration (seed 31, healthy data only; legacy values: box k3 1.906, k4 1.813; row k3 2.018, k4 1.663; tau_qc box
+  2.52, row 2.19 after the score change). Pilot (legacy, 50 trials per cell, smoke-test seeds): timing and consistency
+  checks only. No metric of arbiter-4, vote-4 or QC on any fault condition was printed.
+pilot_done: >
+  (before this draft) all settings, every cell (Study S 76, Study F 136, Study E 76), 50 trials per cell on the smoke-test
+  seeds (S 99999001, F 99999101, E 99999201; never study seeds), code 8bd4a4e, dry calibration thresholds: every
+  automated consistency check passed (finite values; counts within bounds; every window frame counted; common cells
+  within used cells; isolation counts consistent). Informational notes (a method with no output in a region in every
+  trial) occurred only in room-zone8 (18 cells: the 15 deg cone's zones out of range; with sunlight over the whole view
+  every zone out of range), the range-limit property already disclosed. Only timing, peak memory and these checks were
+  printed; no metric was printed or saved, and the numbers are discarded. Runtime per 50-trial cell and peak memory:
+  REPRODUCIBILITY.md 2.2 (full runs about 34 CPU-hours, about 8.5 hours on 4 processes).
+dry_calibration_seen: >
+  (healthy data only, seed 31, code fa33edc (the Study F code is unchanged since), before this draft.) legacy: box k3
+  1.906, k4 (two of three) 4.621, k4-all 1.813, tau_qc 0.477; row k3 2.018, k4 1.970, k4-all 1.663, tau_qc 0.653.
+  zone8, quadrant (whole view in brackets): desk-dark box k3 8.23 (0.78), k4 24188 (6.63), k4-all 3.50 (1.22), tau_qc
+  2.06; desk-dark row k3 4.60 (1.09), k4 14802 (76.4), k4-all 2.50 (1.27), tau_qc 1.74; desk-5klx box k3 13.9 (5.96), k4
+  13264 (3932), k4-all 6.05 (3.47), tau_qc 1.92; desk-5klx row k3 5.95 (2.67), k4 28211 (3955), k4-all 3.17 (1.78),
+  tau_qc 1.12; room-zone8 box k3 36.8 (22.0), k4 44000 (23659), k4-all 7.61 (3.82), tau_qc 1.97; room-zone8 row k3 57.5
+  (49.0), k4 and k4-all infinite (no decidable healthy frame), tau_qc 1.57. The zone8 two-of-three k4 values are the
+  open question on the variance floor. Peak memory of the calibration process: 835 MB (26 min).

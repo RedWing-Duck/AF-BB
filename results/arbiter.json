@@ -1,0 +1,492 @@
+{
+ "criteria_commit": "8ca9128ddebfe63d9f1dd16d1fc107c5f5adc823",
+ "code_commits": [
+  "8eebd86f85a33cd08d9af6914eb1a37c7ca326a5",
+  "edd6bbf1858c4036632b1a21f86bb36bbaabdf4c"
+ ],
+ "seeds": [
+  {
+   "cnn": 20263001,
+   "trials": 20263101
+  },
+  {
+   "cnn": 20263002,
+   "trials": 20263102
+  },
+  {
+   "cnn": 20263003,
+   "trials": 20263103
+  }
+ ],
+ "criteria": [
+  {
+   "id": "K1-healthy",
+   "passed": true,
+   "detail": [
+    "healthy: arbiter/A-only 1.004 (95% CI 1.002-1.006) <= 1.02"
+   ]
+  },
+  {
+   "id": "K2-A-faulted",
+   "passed": true,
+   "detail": [
+    "silent_A: arbiter/A-only 0.534 (95% CI 0.532-0.536) <= 0.6",
+    "sun_A: arbiter/A-only 0.549 (95% CI 0.547-0.552) <= 0.6"
+   ]
+  },
+  {
+   "id": "K3-fault-elsewhere",
+   "passed": false,
+   "detail": [
+    "silent_B: arbiter/A-only 1.008 (95% CI 1.006-1.010) <= 1.02",
+    "silent_C: arbiter/A-only 1.024 (95% CI 1.020-1.029) <= 1.02"
+   ]
+  },
+  {
+   "id": "K4-A-and-B",
+   "passed": false,
+   "detail": [
+    "two_faults: arbiter/A-only 0.517 (95% CI 0.515-0.519) <= 0.8",
+    "two_faults: arbiter/tc-always 1.006 (95% CI 1.005-1.007) <= 1.0"
+   ]
+  },
+  {
+   "id": "K5-false-switches",
+   "passed": true,
+   "detail": [
+    "healthy: 856 / 1728000 tile-frames switched = 0.00050 (95% CI 0.00046-0.00053) <= 0.01"
+   ]
+  },
+  {
+   "id": "K6-switch-when-A-faulted",
+   "passed": true,
+   "detail": [
+    "pooled over silent_A, sun_A, two_faults: 1602239 / 1620000 = 0.9890 (95% CI 0.9889-0.9892) >= 0.9",
+    "(reported) silent_A: 854702 / 864000 = 0.9892",
+    "(reported) sun_A: 426120 / 432000 = 0.9864",
+    "(reported) two_faults: 321417 / 324000 = 0.9920"
+   ]
+  }
+ ],
+ "per_seed_criteria": [
+  [
+   {
+    "id": "K1-healthy",
+    "passed": true,
+    "detail": [
+     "healthy: arbiter/A-only 1.003 (95% CI 1.000-1.006) <= 1.02"
+    ]
+   },
+   {
+    "id": "K2-A-faulted",
+    "passed": true,
+    "detail": [
+     "silent_A: arbiter/A-only 0.535 (95% CI 0.531-0.538) <= 0.6",
+     "sun_A: arbiter/A-only 0.562 (95% CI 0.557-0.567) <= 0.6"
+    ]
+   },
+   {
+    "id": "K3-fault-elsewhere",
+    "passed": true,
+    "detail": [
+     "silent_B: arbiter/A-only 1.003 (95% CI 1.002-1.006) <= 1.02",
+     "silent_C: arbiter/A-only 1.019 (95% CI 1.012-1.029) <= 1.02"
+    ]
+   },
+   {
+    "id": "K4-A-and-B",
+    "passed": false,
+    "detail": [
+     "two_faults: arbiter/A-only 0.509 (95% CI 0.506-0.512) <= 0.8",
+     "two_faults: arbiter/tc-always 1.004 (95% CI 1.003-1.006) <= 1.0"
+    ]
+   },
+   {
+    "id": "K5-false-switches",
+    "passed": true,
+    "detail": [
+     "healthy: 307 / 576000 tile-frames switched = 0.00053 (95% CI 0.00048-0.00060) <= 0.01"
+    ]
+   },
+   {
+    "id": "K6-switch-when-A-faulted",
+    "passed": true,
+    "detail": [
+     "pooled over silent_A, sun_A, two_faults: 534885 / 540000 = 0.9905 (95% CI 0.9903-0.9908) >= 0.9",
+     "(reported) silent_A: 285309 / 288000 = 0.9907",
+     "(reported) sun_A: 142301 / 144000 = 0.9882",
+     "(reported) two_faults: 107275 / 108000 = 0.9933"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "K1-healthy",
+    "passed": true,
+    "detail": [
+     "healthy: arbiter/A-only 1.008 (95% CI 1.003-1.015) <= 1.02"
+    ]
+   },
+   {
+    "id": "K2-A-faulted",
+    "passed": true,
+    "detail": [
+     "silent_A: arbiter/A-only 0.544 (95% CI 0.541-0.548) <= 0.6",
+     "sun_A: arbiter/A-only 0.558 (95% CI 0.554-0.562) <= 0.6"
+    ]
+   },
+   {
+    "id": "K3-fault-elsewhere",
+    "passed": false,
+    "detail": [
+     "silent_B: arbiter/A-only 1.018 (95% CI 1.013-1.024) <= 1.02",
+     "silent_C: arbiter/A-only 1.047 (95% CI 1.038-1.060) <= 1.02"
+    ]
+   },
+   {
+    "id": "K4-A-and-B",
+    "passed": false,
+    "detail": [
+     "two_faults: arbiter/A-only 0.523 (95% CI 0.520-0.527) <= 0.8",
+     "two_faults: arbiter/tc-always 1.004 (95% CI 1.003-1.006) <= 1.0"
+    ]
+   },
+   {
+    "id": "K5-false-switches",
+    "passed": true,
+    "detail": [
+     "healthy: 202 / 576000 tile-frames switched = 0.00035 (95% CI 0.00031-0.00040) <= 0.01"
+    ]
+   },
+   {
+    "id": "K6-switch-when-A-faulted",
+    "passed": true,
+    "detail": [
+     "pooled over silent_A, sun_A, two_faults: 533252 / 540000 = 0.9875 (95% CI 0.9872-0.9878) >= 0.9",
+     "(reported) silent_A: 284491 / 288000 = 0.9878",
+     "(reported) sun_A: 141743 / 144000 = 0.9843",
+     "(reported) two_faults: 107018 / 108000 = 0.9909"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "K1-healthy",
+    "passed": true,
+    "detail": [
+     "healthy: arbiter/A-only 1.002 (95% CI 1.000-1.004) <= 1.02"
+    ]
+   },
+   {
+    "id": "K2-A-faulted",
+    "passed": true,
+    "detail": [
+     "silent_A: arbiter/A-only 0.524 (95% CI 0.520-0.528) <= 0.6",
+     "sun_A: arbiter/A-only 0.532 (95% CI 0.527-0.536) <= 0.6"
+    ]
+   },
+   {
+    "id": "K3-fault-elsewhere",
+    "passed": true,
+    "detail": [
+     "silent_B: arbiter/A-only 1.004 (95% CI 1.002-1.007) <= 1.02",
+     "silent_C: arbiter/A-only 1.011 (95% CI 1.009-1.015) <= 1.02"
+    ]
+   },
+   {
+    "id": "K4-A-and-B",
+    "passed": false,
+    "detail": [
+     "two_faults: arbiter/A-only 0.517 (95% CI 0.513-0.520) <= 0.8",
+     "two_faults: arbiter/tc-always 1.008 (95% CI 1.007-1.010) <= 1.0"
+    ]
+   },
+   {
+    "id": "K5-false-switches",
+    "passed": true,
+    "detail": [
+     "healthy: 347 / 576000 tile-frames switched = 0.00060 (95% CI 0.00054-0.00067) <= 0.01"
+    ]
+   },
+   {
+    "id": "K6-switch-when-A-faulted",
+    "passed": true,
+    "detail": [
+     "pooled over silent_A, sun_A, two_faults: 534102 / 540000 = 0.9891 (95% CI 0.9888-0.9894) >= 0.9",
+     "(reported) silent_A: 284902 / 288000 = 0.9892",
+     "(reported) sun_A: 142076 / 144000 = 0.9866",
+     "(reported) two_faults: 107124 / 108000 = 0.9919"
+    ]
+   }
+  ]
+ ],
+ "rmse": {
+  "healthy": {
+   "arbiter": 0.021022911194389232,
+   "A-only": 0.020941902605679533,
+   "equal": 0.0509397861040304,
+   "static": 0.02408243203006299,
+   "tc-always": 0.02199104283584158,
+   "oracle": 0.015540261427891748
+  },
+  "silent_A": {
+   "arbiter": 0.16047439620151668,
+   "A-only": 0.300627381471791,
+   "equal": 0.17656653897074606,
+   "static": 0.2469481363287632,
+   "tc-always": 0.15894998565914367,
+   "oracle": 0.13957559360745042
+  },
+  "sun_A": {
+   "arbiter": 0.10567139609062895,
+   "A-only": 0.1923099004473408,
+   "equal": 0.1176794553520047,
+   "static": 0.1575569905820168,
+   "tc-always": 0.10483213604925576,
+   "oracle": 0.0892935792716849
+  },
+  "silent_B": {
+   "arbiter": 0.021105815106148527,
+   "A-only": 0.020941902605679533,
+   "equal": 0.08328050056200549,
+   "static": 0.03303856624966615,
+   "tc-always": 0.024734134524919606,
+   "oracle": 0.016925859014887697
+  },
+  "silent_C": {
+   "arbiter": 0.021441035106280343,
+   "A-only": 0.020941902605679533,
+   "equal": 0.08414244174108011,
+   "static": 0.034214345010826284,
+   "tc-always": 0.02596877371399854,
+   "oracle": 0.017580954479076233
+  },
+  "two_faults": {
+   "arbiter": 0.10361769844475167,
+   "A-only": 0.20057977844979502,
+   "equal": 0.13076381898100817,
+   "static": 0.16640684150639357,
+   "tc-always": 0.10303321675721881,
+   "oracle": 0.09169667450544888
+  }
+ },
+ "rmse_per_seed": [
+  {
+   "healthy": {
+    "arbiter": 0.019831963327842934,
+    "A-only": 0.019777788567292304,
+    "equal": 0.04693770550211833,
+    "static": 0.023098795228573325,
+    "tc-always": 0.021682111704773382,
+    "oracle": 0.015137670978438426
+   },
+   "silent_A": {
+    "arbiter": 0.15361877206593563,
+    "A-only": 0.2873905671814213,
+    "equal": 0.1655617775850294,
+    "static": 0.23585681113941845,
+    "tc-always": 0.15220711559951025,
+    "oracle": 0.13557637129840747
+   },
+   "sun_A": {
+    "arbiter": 0.10247469641710547,
+    "A-only": 0.1824871937987584,
+    "equal": 0.10956010042115726,
+    "static": 0.1494361986891307,
+    "tc-always": 0.10183494094715989,
+    "oracle": 0.0872504932968137
+   },
+   "silent_B": {
+    "arbiter": 0.01984688441897091,
+    "A-only": 0.019777788567292304,
+    "equal": 0.07467131875097048,
+    "static": 0.02986062794894577,
+    "tc-always": 0.02428285143165982,
+    "oracle": 0.01650365830098164
+   },
+   "silent_C": {
+    "arbiter": 0.020161167085792596,
+    "A-only": 0.019777788567292304,
+    "equal": 0.07580885720794052,
+    "static": 0.030907224786004026,
+    "tc-always": 0.0256691264128085,
+    "oracle": 0.017096353050335984
+   },
+   "two_faults": {
+    "arbiter": 0.09814789364105082,
+    "A-only": 0.19287083370677108,
+    "equal": 0.12180719043112699,
+    "static": 0.15969988276592814,
+    "tc-always": 0.0977220810558894,
+    "oracle": 0.0890500109895833
+   }
+  },
+  {
+   "healthy": {
+    "arbiter": 0.01919423408295258,
+    "A-only": 0.019040351257632676,
+    "equal": 0.053187910837640455,
+    "static": 0.023572308008643333,
+    "tc-always": 0.021843245333412104,
+    "oracle": 0.014973980509563282
+   },
+   "silent_A": {
+    "arbiter": 0.16184860362811623,
+    "A-only": 0.2973475426650487,
+    "equal": 0.17530272664824986,
+    "static": 0.2442391108054238,
+    "tc-always": 0.16027073822819937,
+    "oracle": 0.1375618836959796
+   },
+   "sun_A": {
+    "arbiter": 0.10608222149790625,
+    "A-only": 0.1899655851979355,
+    "equal": 0.11717301625433989,
+    "static": 0.1556014956264108,
+    "tc-always": 0.10544380937756459,
+    "oracle": 0.0877024227295738
+   },
+   "silent_B": {
+    "arbiter": 0.019380565147466507,
+    "A-only": 0.019040351257632676,
+    "equal": 0.0835311057552345,
+    "static": 0.03143964815942441,
+    "tc-always": 0.025182657652772892,
+    "oracle": 0.01618390846739694
+   },
+   "silent_C": {
+    "arbiter": 0.019942161736455286,
+    "A-only": 0.019040351257632676,
+    "equal": 0.08418433948200937,
+    "static": 0.03250813587145761,
+    "tc-always": 0.026398017318551167,
+    "oracle": 0.01672195098857333
+   },
+   "two_faults": {
+    "arbiter": 0.10383763109124758,
+    "A-only": 0.19836909839324388,
+    "equal": 0.13018435079250018,
+    "static": 0.16448248661639264,
+    "tc-always": 0.10341373236584107,
+    "oracle": 0.09001893270668343
+   }
+  },
+  {
+   "healthy": {
+    "arbiter": 0.023752115564585886,
+    "A-only": 0.02370641174051335,
+    "equal": 0.052464115049209836,
+    "static": 0.025508479993560956,
+    "tc-always": 0.02244051158840986,
+    "oracle": 0.016466025652519256
+   },
+   "silent_A": {
+    "arbiter": 0.16571782608188865,
+    "A-only": 0.3164199238953757,
+    "equal": 0.18811028649411546,
+    "static": 0.26013259599840394,
+    "tc-always": 0.16413889926459008,
+    "oracle": 0.14539537369595568
+   },
+   "sun_A": {
+    "arbiter": 0.10837357026285978,
+    "A-only": 0.20386464619952796,
+    "equal": 0.12574749020715897,
+    "static": 0.1671215513449774,
+    "tc-always": 0.10714745966277169,
+    "oracle": 0.09282061389730098
+   },
+   "silent_B": {
+    "arbiter": 0.02380884640862717,
+    "A-only": 0.02370641174051335,
+    "equal": 0.09084973224436813,
+    "static": 0.037343433179167884,
+    "tc-always": 0.02472871027736052,
+    "oracle": 0.01803231764302423
+   },
+   "silent_C": {
+    "arbiter": 0.023978980093032533,
+    "A-only": 0.02370641174051335,
+    "equal": 0.09168350812036516,
+    "static": 0.03872762285178151,
+    "tc-always": 0.025833549029881945,
+    "oracle": 0.01885101983183061
+   },
+   "two_faults": {
+    "arbiter": 0.10860303695636431,
+    "A-only": 0.21011255287776875,
+    "equal": 0.13968740899416823,
+    "static": 0.17468591741018788,
+    "tc-always": 0.10771966439927523,
+    "oracle": 0.09587245508058821
+   }
+  }
+ ],
+ "cnn_per_frame": {
+  "healthy": {
+   "arbiter": 27.35077777777778,
+   "A-only": 27.35108333333333,
+   "equal": 26.626611111111114,
+   "static": 26.472916666666666,
+   "tc-always": 26.53922222222222,
+   "oracle": 25.891055555555557
+  },
+  "silent_A": {
+   "arbiter": 29.574944444444444,
+   "A-only": 38.39786111111111,
+   "equal": 36.47188888888889,
+   "static": 37.93699999999999,
+   "tc-always": 29.360333333333333,
+   "oracle": 27.90180555555556
+  },
+  "sun_A": {
+   "arbiter": 28.401444444444447,
+   "A-only": 32.26038888888889,
+   "equal": 30.77113888888889,
+   "static": 31.412222222222223,
+   "tc-always": 27.7995,
+   "oracle": 26.68616666666667
+  },
+  "silent_B": {
+   "arbiter": 27.350916666666667,
+   "A-only": 27.35108333333333,
+   "equal": 33.26258333333333,
+   "static": 28.702611111111114,
+   "tc-always": 27.113916666666668,
+   "oracle": 26.010277777777777
+  },
+  "silent_C": {
+   "arbiter": 27.351388888888888,
+   "A-only": 27.35108333333333,
+   "equal": 33.42322222222222,
+   "static": 28.889,
+   "tc-always": 27.200583333333338,
+   "oracle": 26.09597222222222
+  },
+  "two_faults": {
+   "arbiter": 28.317416666666663,
+   "A-only": 32.07816666666667,
+   "equal": 33.609611111111114,
+   "static": 32.41925,
+   "tc-always": 28.096888888888888,
+   "oracle": 26.98216666666667
+  }
+ },
+ "thresholds": {
+  "static": {
+   "A": 0.0006602236554814974,
+   "B": 0.0036430007116565227,
+   "C": 0.003407719632090186
+  },
+  "tc_ref": {
+   "A": 0.00020381301298152057,
+   "B": 0.0017748905751445619,
+   "C": 0.0012365487062342892
+  },
+  "k_arb": 0.8678405553732529,
+  "tau_s": 11.273065658663434,
+  "tau_m": 0.11606638916557671,
+  "tau_mg": 0.19510111030625532,
+  "tau_d": 0.042500353492602644
+ }
+}

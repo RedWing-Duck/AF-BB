@@ -1,0 +1,10 @@
+[seed 0] noise_ind: 262 s
+[seed 0] specular_cm: 264 s
+[seed 0] sun_cm: 255 s
+[seed 1] healthy: 251 s
+[seed 1] specular_ind: 253 s
+[seed 1] sun_ind: 251 s
+[seed 1] interference: 249 s
+[seed 2] noise_cm: 255 s
+[seed 2] scatter_cm: 309 s
+[seed 2] internal: 251 s

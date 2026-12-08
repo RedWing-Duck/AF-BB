@@ -1,0 +1,53 @@
+{"cell": "s25_rho6_dark_n2", "seconds": 90.0, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 536}
+{"cell": "s25_rho0_dark_n2", "seconds": 90.4, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 535}
+{"cell": "s25_rho3_dark_n2", "seconds": 91.0, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 536}
+{"cell": "s25_rho9_dark_n2", "seconds": 91.1, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 536}
+{"cell": "s15_rho6_dark_n2", "seconds": 92.9, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 537}
+{"cell": "s15_rho3_dark_n2", "seconds": 92.8, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 537}
+{"cell": "s15_rho9_dark_n2", "seconds": 92.6, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 537}
+{"cell": "s15_rho0_dark_n2", "seconds": 94.0, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 536}
+{"cell": "s40_rho6_dark_n2", "seconds": 88.7, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 537}
+/home/user/AF-BB/agreed_scene/pipeline.py:69: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)                       # (3, 8, 8)
+/home/user/AF-BB/agreed_scene/pipeline.py:77: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)
+{"cell": "s40_rho3_dark_n2", "seconds": 89.6, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 538}
+/home/user/AF-BB/agreed_scene/pipeline.py:69: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)                       # (3, 8, 8)
+/home/user/AF-BB/agreed_scene/pipeline.py:77: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)
+{"cell": "s40_rho0_dark_n2", "seconds": 89.4, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 538}
+/home/user/AF-BB/agreed_scene/pipeline.py:69: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)                       # (3, 8, 8)
+/home/user/AF-BB/agreed_scene/pipeline.py:77: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)
+{"cell": "s40_rho9_dark_n2", "seconds": 90.7, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 538}
+/home/user/AF-BB/agreed_scene/pipeline.py:69: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)                       # (3, 8, 8)
+/home/user/AF-BB/agreed_scene/pipeline.py:77: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)
+/home/user/AF-BB/agreed_scene/pipeline.py:69: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)                       # (3, 8, 8)
+/home/user/AF-BB/agreed_scene/pipeline.py:77: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)
+{"cell": "s25_rho6_5klx_n2", "seconds": 74.8, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 537}
+/home/user/AF-BB/agreed_scene/pipeline.py:69: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)                       # (3, 8, 8)
+/home/user/AF-BB/agreed_scene/pipeline.py:77: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)
+{"cell": "s25_rho3_5klx_n2", "seconds": 75.5, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 538}
+/home/user/AF-BB/agreed_scene/pipeline.py:69: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)                       # (3, 8, 8)
+/home/user/AF-BB/agreed_scene/pipeline.py:77: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)
+/home/user/AF-BB/agreed_scene/pipeline.py:69: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)                       # (3, 8, 8)
+/home/user/AF-BB/agreed_scene/pipeline.py:77: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(fr.dist[..., 0], 1)
+{"cell": "s25_rho0_5klx_n2", "seconds": 76.4, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 538}
+{"cell": "s25_rho9_5klx_n2", "seconds": 76.1, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 538}
+{"cell": "s25_rho6_dark_n1", "seconds": 87.7, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 538}
+{"cell": "s25_rho3_dark_n1", "seconds": 86.7, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 539}
+{"cell": "s25_rho9_dark_n1", "seconds": 87.0, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 538}
+{"cell": "s25_rho0_dark_n1", "seconds": 87.5, "checks": {"agree_le_n": true, "overlap_le_total": true, "finite_sums": true, "cov_form_only_on_varied": true, "no_nan_in_calibration": true, "deterministic": true, "csv_round_trip": true}, "peak_rss_mb": 538}
+children's peak resident memory: 655 MB

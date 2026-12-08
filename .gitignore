@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+
+# Study A pilot arrays (throwaway seeds; not analysed)
+drafts/agreed_scene_pilot/
+
+# Study A arrays (checksums in results/agreed_scene/MANIFEST_npz.txt; in history at 09922b4)
+results/agreed_scene/*.npz
+
+# Study A2 pilot arrays (throwaway seeds; not analysed)
+drafts/agreed_scene_a2_pilot/
+# Study A2 arrays (checksum manifest when the run is done)
+results/agreed_scene_a2/*.npz

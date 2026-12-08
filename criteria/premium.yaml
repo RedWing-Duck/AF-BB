@@ -1,0 +1,206 @@
+# AF-BB PREMIUM-SENSOR COMPARISON. Committed before any run; no amendments after the run starts; results final.
+# Code: usecases/premium.py (commit 7d2e913; reuses usecases/gate.py, blackbox.py, region.py, tof*.py unchanged).
+usecase: premium
+
+question: >
+  Can three inexpensive depth cameras running the frozen arbiter match or beat a documented safety-rated ToF camera on
+  fault tolerance, using only their raw agreement?
+
+source: >
+  Premium baseline modelled from the SICK safeVisionary2 technical information, document 8027550, dated 2026-07-28,
+  Tables 11 and 13 and section 4.5.2, as cited in the study prompt. Every documented value below is the value the prompt
+  quotes from that document. The document itself could not be read from this environment (the network policy refuses
+  the SICK hosts), so the values are NOT verified against the document here. The prompt does not say which value is in
+  which of Tables 11 / 13 or section 4.5.2; the source column therefore names the group. Values marked ASSUMPTION are
+  modelling choices made here (the document, as quoted, does not give them).
+
+parameters:       # [value, source]
+  premium_noise_bright_2m: ["1 sigma 2 mm", "document (prompt): bright surfaces at 2 m"]
+  premium_noise_dark_2m: ["1 sigma 12 mm", "document (prompt): dark, 4% remission, at 2 m"]
+  premium_noise_8m: ["1 sigma 5 mm", "document (prompt): at 8 m; taken as bright (ASSUMPTION: the prompt names no remission)"]
+  bright_remission: ["90%", "ASSUMPTION (the prompt says only 'bright')"]
+  premium_noise_model: ["sigma = 2 mm x (r / 2 m)^0.661 x (0.9 / rho)^0.575, capped at 0.5 m", "ASSUMPTION: the power law through the three documented points; rho = albedo x cos(incidence) (Lambertian), r = range; exact at the three points (unit test)"]
+  premium_systematic: ["+/-20 mm (+/-40 mm at 8 m)", "document (prompt)"]
+  premium_systematic_model: ["bound 20 mm up to 2 m, linear to 40 mm at 8 m; per camera per trial a constant factor U(-1, 1) x bound(range)", "ASSUMPTION (the document gives bounds, not a distribution or a range dependence)"]
+  frame_rate: ["30 Hz", "document (prompt)"]
+  response_time: ["64 ms", "document (prompt)"]
+  camera_level_detection_delay: ["2 frames (64 ms / 33.3 ms, rounded up): a camera-level error takes effect from the 3rd fault frame; the camera's pixels are used as normal before that", "ASSUMPTION (the response time is documented; its use for fault latency is not)"]
+  safety_map_ambient: ["pixels invalid in ambient light above 10 klx", "document (prompt)"]
+  ambient_mapping: ["the sunlight condition (s = 16, as sun_A in earlier studies) is taken to be above 10 klx: every sunlit pixel is flagged", "ASSUMPTION"]
+  safety_map_under_exposure: ["under-/over-exposure flagged", "document (prompt)"]
+  under_exposure_model: ["flagged where the modelled 1 sigma exceeds 50 mm / 3 = 16.7 mm (the 4%-at-2 m point, 12 mm, stays valid)", "ASSUMPTION (no threshold documented)"]
+  over_exposure_model: ["flagged where remission / range^2 exceeds a 100% target at 0.2 m (never reached in this scene, including the retroreflective obstacle)", "ASSUMPTION"]
+  safety_map_isolated: ["isolated pixels that disagree with 3 or 4 of their 4 neighbours flagged", "document (prompt)"]
+  isolated_model: ["'disagree' = |difference| > 50 mm (the safety accuracy); neighbours outside the image count as agreeing", "ASSUMPTION (no threshold documented)"]
+  safety_map_min_range: ["range below 200 mm flagged", "document (prompt)"]
+  contamination_and_internal: ["contamination error and internal device faults mark the whole camera invalid (the system must stop or fall back); internal faults via the safety counter", "document (prompt)"]
+  silent_per_manual: ["specular surfaces (reflected background distance), scattered light from nearby bright objects, object edges: NOT caught by the safety map", "document (prompt)"]
+  safety_accuracy: ["50 mm", "document (prompt): the premium's documented safety accuracy; used as the silent-error threshold and the dual agreement tolerance"]
+  multi_camera_interference: ["undocumented", "document (prompt): not documented; the fraction the safety map catches is swept at 0, 50 and 100%"]
+  dual_rule: ["two premium cameras; a pixel is used only if both mark it valid and they agree within 50 mm", "prompt (SICK's route to PL d)"]
+  dual_geometry: ["second camera 5 cm to the left (camera B's offset), reprojected into the first camera's view exactly as B into A's (RA1 leak filter); output = mean of the two", "ASSUMPTION (mounting and output rule not documented)"]
+  dual_camera_level: ["a camera-level error on either camera stops the dual (no pixel then has both cameras valid)", "follows from the dual rule"]
+  resolution: ["64 x 48 for every camera (the study's existing resolution)", "prompt: the comparison is about fault handling, not pixel count"]
+
+cheap_cameras: >
+  cameras A (reference, 1x), B (5 cm left, 2x), C (5 cm right, 1.5x), the current noise model (sigma = base x 0.01 /
+  amplitude, amplitude = 18 x albedo x cos / range^2, capped at 0.5 m), no confidence output, no systematic error (the
+  current model has none; see limitations).
+
+noise_in_mm:      # reported first, so both are on one scale (usecases.premium --characterise, code 7d2e913, results/premium_characterisation.json)
+  reference_points_1sigma_mm:   # A / B / C / premium
+    bright_90pct_2m: [2.5, 4.9, 3.7, 2.0]
+    dark_4pct_2m: [55.6, 111.1, 83.3, 12.0]
+    bright_90pct_8m: [39.5, 79.0, 59.3, 5.0]
+    wall_60pct_3m: [8.3, 16.7, 12.5, 3.3]
+    dark_4pct_4m: [222.2, 444.4, 333.3, 19.0]
+  healthy_scene_1sigma_mm_p10_p50_p90:   # this study's room and path, every pixel of frames 0-59, 20 trials, seed 41
+    A: [5.9, 14.5, 33.6]
+    B: [11.9, 29.0, 67.1]
+    C: [8.7, 21.7, 50.7]
+    premium: [3.5, 4.3, 7.4]
+  note: >
+    the cheap camera A matches the premium on a bright surface at 2 m (2.5 vs 2.0 mm) but is 4.6x noisier on dark
+    surfaces and 8x at 8 m; in this scene its median 1 sigma is 3.3x the premium's (B 6.7x, C 5.0x).
+
+clock: >
+  every arm runs at 30 Hz: 60 frames (2 s); faults in frames 15-44 (1 s); every metric over frames 15-44. The platform
+  moves at the earlier studies' speed (the path advances 1/3 of an earlier 10 Hz frame per frame; path time 10 + k/3,
+  so the fault window covers path times 15-24.7, around the moving chair's crossing at 20). The frozen arbiter is
+  defined per frame (TC EWMA rate per frame, per-frame switch test), so it is unchanged; its thresholds are re-derived
+  with its frozen calibration procedure on this clock (below).
+
+arbiter: >
+  the frozen final arbiter (gate.arbiter, REPORT_ARBITER.md, final per REPORT_SWEEP.md): camera A by default; per 8x8
+  region, TC fusion of the valid cameras while v_A > k v_B and v_A > k v_C; drop-invalid fusion; change-triggered CNN
+  scheduling on 8x8 tiles. Calibration: gate.calibrate's procedure (healthy static scene, seed 31, 200 trials; k_arb =
+  99th percentile over frames k >= 5 of the per-frame max over regions of min(v_A / v_B, v_A / v_C); tau_d = median
+  tile mean |arbiter_k - arbiter_k-1| over frames k >= 6; static A = mean squared error of A) run over the same path
+  segment on the 30 Hz clock (120 frames), committed as results/premium_calibration.json before the run.
+
+seeds_note: "3 NEW CNN seeds (follow-up recipe, healthy data, trained and committed before the run) and 3 NEW trial seeds; none used before (precision-relay 20260925-20261803; AF-BB 20262001-20263303)"
+seeds:
+  - {cnn: 20263401, trials: 20263501}
+  - {cnn: 20263402, trials: 20263502}
+  - {cnn: 20263403, trials: 20263503}
+trials_per_seed: 300
+
+arms:
+  premium-single: "one premium camera P1 at camera A's pose, raw depth, its safety map; flagged pixels withheld; camera-level error -> stop"
+  premium-dual: "P1 and P2 (dual rule above); f0 / f50 / f100 = safety-map catch fraction of interference stripes (they differ only in the interference condition; elsewhere premium-dual = f0)"
+  cheap-arbiter: "cameras A, B, C with the frozen arbiter and its CNN scheduling (the frozen design); every pixel output; never stops (no camera-level signal)"
+  context: "cheap-arbiter-raw (the arbiter's fused depth before the CNN; the premium outputs raw depth); cheap-A-only (camera A alone with the CNN)"
+  cnn: "the CNN is used only by the cheap arms, as in the frozen design; the premium arms output raw depth"
+  pose: "every arm uses the same estimated pose of A (1 cm, 0.3 deg noise per frame) for reprojection, as in earlier studies"
+
+conditions:       # faults in frames 15-44; 'ind' = camera A and the premium's P1 only; 'cm' = every camera of every arm
+  healthy: "no fault"
+  noise_ind: >
+    silent noise fault as in earlier studies (silent_A): extra noise std 16 x 0.01 / amplitude over the whole image, on A
+    and P1 only; the premium gets the SAME absolute extra noise (metres) as A (the same disturbance). Not flagged by
+    any rule except where the isolated-pixel check sees it.
+  noise_ind_rel: >
+    sensitivity, not in any criterion: as noise_ind, but the premium's extra noise is 16 x its own healthy sigma (the
+    cheap arms are identical to noise_ind).
+  noise_cm: "noise_ind on every camera of every arm (a common cause, e.g. a shared supply or overheating; independent draws per camera)"
+  specular_cm: >
+    a wet (specular) floor patch, world x 1.7-2.9 m, y 1.9-3.1 m, appears in frames 15-44: a ray hitting it returns the
+    reflected surface's distance (camera -> floor -> reflected surface; ray cast), with amplitude from reflectance 0.5 x
+    the reflected surface's albedo x cos over that path. All cameras (each from its own pose). Silent for every arm.
+  specular_ind: "the same patch, but only A and P1 receive the specular return (the 5 cm offset puts B, C and P2 off the specular angle: they see the diffuse floor)"
+  scatter_cm: >
+    in frames 15-44 the moving obstacle carries a retroreflective marking (return x 30 its diffuse albedo, all
+    cameras); every camera's optics scatter 2% of each bright pixel's return into the pixels around it (kernel exp(-r /
+    2 px), r <= 7 px): a pixel receives stray signal at the obstacle's range and its measured range is the amplitude-
+    weighted mix (pulled toward the obstacle). Silent for every arm.
+  scatter_ind: "the same marking, but only A and P1 scatter (the others' optics scatter nothing)"
+  sun_ind: "sunlight s = 16 on the right half of A's and P1's images (as sun_A); premium: flagged (visible); cheap: silent extra noise"
+  sun_cm: "the same on every camera (each on its own image's right half)"
+  contamination: >
+    a contaminated front window on A and P1: returned amplitude x 0.5 and a window return of amplitude 0.05 at range 0
+    mixed into every pixel (pulls every pixel short). Premium: camera-level error after the detection delay (stop).
+    Cheap: silent.
+  internal: >
+    internal fault in A and P1: the camera repeats its frame 14 output (frozen image) in frames 15-44. Premium: flagged
+    via the safety counter after the detection delay (stop). Cheap: silent.
+  interference: >
+    mutual interference in multi-camera arms: in every frame each image row of each camera is, with probability 0.1, a
+    stripe with a depth offset N(0, 0.2 m) constant along the row. Applied to A, B, C and to the dual's P1 and P2;
+    premium-single has no second emitter, so its camera is unaffected; cheap-A-only is camera A as it is in the
+    3-camera system (affected). The premium safety map catches each stripe with probability f = 0, 0.5 or 1.
+  not_run: >
+    common-mode contamination and internal faults (the prompt names one camera); object-edge errors (flying or mixed
+    pixels) are not modelled for any camera (see limitations).
+  one_camera_choice: >
+    in the independent versions the cheap arm's faulted camera is A, the camera the arbiter outputs by default: the
+    hard case for the arbiter (faults on B or C are in REPORT_ARBITER.md: 1.010 and 1.024 x A alone on the fresh
+    perfection-test seeds).
+
+fault_size:       # characterisation, true depth without noise, A's view, frames 15-44 (results/premium_characterisation.json)
+  specular: "patch covers 15.1% of A's pixels; 14.9% have a specular range error above 50 mm"
+  scatter: "9.6% of A's pixels have a mixing error above 50 mm (obstacle halo)"
+  contamination: "97.4% of A's pixels have a bias above 50 mm"
+  interference: "10% of rows per camera per frame; 80.3% of stripes have |offset| > 50 mm"
+
+metrics:          # frames 15-44; paired bootstrap 95% CIs over trials (1000 resamples, seed 1); per seed reported
+  silent_error_rate: "output pixels passed as usable with |error| > 50 mm / output pixels passed as usable"
+  coverage: "usable pixels / pixels of the frames on which the system operates"
+  availability: "frames on which the system can keep operating (not stopped by a camera-level error) / frames"
+  rmse: "RMSE over usable pixels; separately within 2 px (Chebyshev) of a true depth edge and interior"
+  affected_and_handled: >
+    affected = pixels of the output-view camera (A for the cheap arms, P1 for the premium arms) where the fault is
+    present: noise: all; sun: the sunlit half; specular, scatter, contamination: fault bias > 50 mm; internal: |held
+    frame - truth| > 50 mm; interference: stripe pixels with |offset| > 50 mm. Handled = withheld (premium arms,
+    including stopped frames) or in a switched region (cheap-arbiter, cheap-arbiter-raw); cheap-A-only handles nothing.
+  time_to_detect: >
+    per trial, the first fault frame on which the arm handles >= 50% of that frame's affected pixels, in frames after
+    onset (0 = the first fault frame) and ms at 30 Hz (x 33.3 ms); median over the trials that reach it; the count
+    that never reach it in frames 15-44.
+  false_handling: "handled share of pixels outside the affected mask; healthy: the arbiter's switched region-frames"
+  check_cost: >
+    FLOPs per frame, hand counts (usecases.premium.flops_per_frame): arbiter check (TC + switch, gate.flops_estimate),
+    reprojection per camera, the dual's check; the premium's internal diagnostics are not documented.
+
+criteria:         # point estimates decide; CIs and per-seed results reported
+  - id: P1-independent-silent
+    text: "in noise_ind, specular_ind and scatter_ind (each): cheap-arbiter silent error rate <= premium-single's (ratio <= 1)"
+  - id: P2-availability
+    text: "in contamination and internal (each): cheap-arbiter availability >= premium-single's"
+    note: >
+      passes by construction: the cheap arm has no camera-level signal and never stops (availability 1), while the
+      premium stops by specification. The informative numbers are the cheap-arbiter's silent error rate and RMSE while
+      it keeps operating, reported beside it.
+  - id: P3-healthy-accuracy
+    text: "healthy: cheap-arbiter RMSE / premium-single RMSE on usable pixels, reported (no pass/fail; premium expected more accurate)"
+  - id: P4-common-mode
+    text: >
+      noise_cm, specular_cm, scatter_cm, sun_cm: every arm reported. Pre-registered expectation (from the prompt): no
+      arm catches them (the arbiter cannot detect faults all cameras share); 'catches' = handles >= 50% of the affected
+      pixels over the window. Noted now: sun_cm is a visible fault for the premium arms (flagged by the ambient rule),
+      so the expectation is not expected to hold for them there; the isolated-pixel rule may also withhold noisy pixels
+      in noise_cm.
+  - id: P5-cheap-vs-dual
+    text: "every metric for cheap-arbiter vs premium-dual in every condition (and all three f in interference), reported"
+
+outputs: "results/premium_characterisation.json, premium_calibration.json, premium_seed<i>_<condition>.json, premium.{json,md}; REPORT_PREMIUM.md; REPRODUCIBILITY.md updated; then stop"
+
+limitations:      # stated now; the report repeats them
+  - "simulation only; the premium is a model built from the prompt's quoted values plus the assumptions above, not the device, and the document was not checked here"
+  - "resolution: every camera at 64 x 48; the real premium's resolution is not modelled, so the comparison is about fault handling, not pixel count"
+  - "diagnostic coverage: how much of each fault the real safety map catches is undocumented beyond the quoted list; thresholds (isolated pixels, under-exposure) and the interference catch fraction are assumptions or swept"
+  - "common-mode faults: the arbiter uses agreement between cameras and cannot, by design, detect a fault all cameras share"
+  - "the cheap model has no systematic error and the premium has one (+/-20-40 mm); real inexpensive cameras have larger systematic errors, which favours the cheap arms here"
+  - "object-edge errors (flying or mixed pixels), listed by the manual as silent, are not modelled for any camera; edge error comes only from reprojection"
+  - "fault magnitudes (patch, scatter, window return, interference) are single chosen values; their characterisation is above"
+
+prior_knowledge: >
+  Seen before this file was written: every earlier AF-BB report (in particular REPORT_ARBITER.md and
+  REPORT_PERFECTION.md), and the model characterisation above (noise and fault sizes on true depth; model properties,
+  no arm run). No arm has been run; the new code has run only in unit tests (harness/tests/test_premium.py, including a
+  2-trial interference run with an untrained CNN whose metrics were not printed) and --characterise before this commit.
+
+# Pre-run note (committed before the CNN training, the calibration and the real run; not an amendment):
+smoke_test: >
+  one dry run at code 7d2e913, `--run --dry --jobs 0:healthy,0:scatter_cm --trials 50 --cnn-override 20263001` (a
+  development-seed CNN, not a study CNN; the dry run computed its own calibration, not printed or saved). It printed
+  timing only (41 s and 51 s per condition for 50 trials); no metric or threshold was printed or saved.

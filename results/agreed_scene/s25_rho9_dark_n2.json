@@ -1,0 +1,75 @@
+{
+ "cell": "s25_rho9_dark_n2",
+ "spacing": 0.025,
+ "rho": 0.9,
+ "light": "dark",
+ "n_max": 2,
+ "merge": 0.6,
+ "group": 0,
+ "role": "primary",
+ "trials": 1000,
+ "seed_base": 20264100,
+ "frames": 60,
+ "cal_frames": 300,
+ "scenes": [
+  "board_white_30",
+  "board_white_50",
+  "board_white_100",
+  "board_white_150",
+  "board_white_200",
+  "board_gray_30",
+  "board_gray_50",
+  "board_gray_100",
+  "board_gray_150",
+  "board_gray_200",
+  "angled_50",
+  "angled_100",
+  "step_50",
+  "step_100",
+  "desk"
+ ],
+ "groups": [
+  "flat",
+  "varied",
+  "desk"
+ ],
+ "modes": [
+  "first",
+  "all"
+ ],
+ "forms": [
+  "difference",
+  "covariance"
+ ],
+ "sizes": [
+  64,
+  16,
+  4,
+  1
+ ],
+ "windows": [
+  1,
+  3,
+  5,
+  15,
+  30
+ ],
+ "rel_edges": [
+  -Infinity,
+  -1.0,
+  -0.5,
+  -0.3,
+  -0.1,
+  0.0,
+  0.1,
+  0.3,
+  0.5,
+  1.0,
+  2.0,
+  Infinity
+ ],
+ "seconds": 1223.8599286079407,
+ "code_commit": "daac9db2766bee15832aa3fef4b1c17166f12261",
+ "criteria_commit": "daac9db2766bee15832aa3fef4b1c17166f12261",
+ "code_dirty": false
+}

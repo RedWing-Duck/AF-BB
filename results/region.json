@@ -1,0 +1,772 @@
+{
+ "criteria_commit": "52c83bc104fd2aab874a9c022a0c6b4d28fec2b5",
+ "code_commits": [
+  "629606b952258431269742690adf670a727c1fe7"
+ ],
+ "calibration": {
+  "criteria_commit": "52c83bc104fd2aab874a9c022a0c6b4d28fec2b5",
+  "code_commit": "52c83bc104fd2aab874a9c022a0c6b4d28fec2b5",
+  "thresholds": {
+   "static": {
+    "A": 0.0006602236554814974,
+    "B": 0.0036430007116565227,
+    "C": 0.003407719632090186
+   },
+   "tc_ref": {
+    "A": 0.00020381301298152057,
+    "B": 0.0017748905751445619,
+    "C": 0.0012365487062342892
+   },
+   "k_arb": 0.8678405553732529,
+   "tau_s": 11.273065658663434,
+   "tau_m": 0.11606638916557671,
+   "tau_mg": 0.19510111030625532,
+   "tau_d": 0.042500353492602644,
+   "tau_e": 0.31006277355124584,
+   "k_ref": 1.7728258855839671,
+   "k": {
+    "tile4": 2.4145548302106556,
+    "tile8": 0.8678405553732529,
+    "tile16": 0.42553016929738013,
+    "win3": 6.771543442802257,
+    "win5": 3.0438578205355316,
+    "win9": 1.1175884738301538,
+    "tile8+edge": 1.3309058344271891,
+    "win3+edge": 7.593328860062611,
+    "tile8+startup": 11.019798752380707,
+    "tile8+edge+startup": 10.943984717036683,
+    "win3+startup": 313.3594101644996,
+    "win3+edge+startup": 257.0213320965339
+   },
+   "calibration_refusals": 2
+  }
+ },
+ "outcome": [
+  {
+   "id": "R1-improves",
+   "passed": false,
+   "detail": [
+    "tile4: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+    "tile16: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+    "win3: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+    "win5: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+    "win9: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+    "sizes meeting R1: none"
+   ]
+  },
+  {
+   "id": "R2-3x3",
+   "passed": false,
+   "detail": [
+    "win3 meets R1: False",
+    "noise: healthy false switches win3 0.00004 vs tile8 0.00050; k win3 6.772 vs tile8 0.8678",
+    "edges: healthy RMSE near edges win3/tile8 0.991 (0.986-0.996)",
+    "interior: healthy interior RMSE win3/tile8 1.000 (1.000-1.000)",
+    "isolation: A-faulted pixel-frames switched win3 0.6977 vs tile8 0.9891",
+    "onset: silent_A frames 10-12 RMSE win3/tile8 1.447 (1.441-1.452)",
+    "onset: sun_A frames 10-12 RMSE win3/tile8 1.371 (1.359-1.384)",
+    "onset: silent_B frames 10-12 RMSE win3/tile8 0.959 (0.948-0.969)",
+    "onset: silent_C frames 10-12 RMSE win3/tile8 0.889 (0.872-0.904)",
+    "onset: two_faults frames 10-12 RMSE win3/tile8 1.504 (1.493-1.513)"
+   ]
+  },
+  {
+   "id": "R3-best",
+   "passed": false,
+   "detail": [
+    "no size beats 8x8 by the R1 rule"
+   ]
+  },
+  {
+   "id": "prediction-1",
+   "passed": false,
+   "detail": [
+    "3x3 noisiest: (false switches 0.00004 > 0.00050 OR k 6.772 > 0.8678) AND healthy edge RMSE ratio 0.991 > 1"
+   ]
+  },
+  {
+   "id": "prediction-2",
+   "passed": true,
+   "detail": [
+    "sizes among win5, win9, tile16 with RMSE < tile8 in both silent_A and sun_A: ['tile16']"
+   ]
+  },
+  {
+   "id": "E1-tile8",
+   "passed": false,
+   "detail": [
+    "tile8+edge vs tile8: silent_A 1.539, sun_A 1.485 (<= 0.95); healthy false switches 0.00095 vs 0.00050 (+ <= 0.001)"
+   ]
+  },
+  {
+   "id": "E1-win3",
+   "passed": false,
+   "detail": [
+    "win3+edge vs win3: silent_A 1.034, sun_A 1.027 (<= 0.95); healthy false switches 0.00011 vs 0.00004 (+ <= 0.001)"
+   ]
+  },
+  {
+   "id": "E2-edge-closes-gap",
+   "passed": false,
+   "detail": [
+    "healthy: win3/tile8 0.996 -> win3+edge/tile8 0.998",
+    "silent_A: win3/tile8 1.575 -> win3+edge/tile8 1.628",
+    "sun_A: win3/tile8 1.505 -> win3+edge/tile8 1.546",
+    "closes = win3+edge <= tile8 in all three"
+   ]
+  },
+  {
+   "id": "E3-startup",
+   "passed": null,
+   "detail": [
+    "tile8+startup / tile8: healthy 0.996, silent_A 1.611, sun_A 1.545, silent_B 0.992, silent_C 0.977, two_faults 1.724; refused 2604 / 5400 trials",
+    "win3+startup / win3: healthy 1.000, silent_A 1.190, sun_A 1.211, silent_B 1.000, silent_C 0.999, two_faults 1.164; refused 2604 / 5400 trials",
+    "tile8+edge+startup / tile8+edge: healthy 0.994, silent_A 1.042, sun_A 1.042, silent_B 0.989, silent_C 0.984, two_faults 1.060; refused 2604 / 5400 trials",
+    "win3+edge+startup / win3+edge: healthy 0.998, silent_A 1.151, sun_A 1.179, silent_B 0.996, silent_C 0.996, two_faults 1.103; refused 2604 / 5400 trials"
+   ]
+  }
+ ],
+ "per_seed": [
+  [
+   {
+    "id": "R1-improves",
+    "passed": false,
+    "detail": [
+     "tile4: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "tile16: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "win3: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "win5: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "win9: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "sizes meeting R1: none"
+    ]
+   },
+   {
+    "id": "R2-3x3",
+    "passed": false,
+    "detail": [
+     "win3 meets R1: False",
+     "noise: healthy false switches win3 0.00004 vs tile8 0.00053; k win3 6.772 vs tile8 0.8678",
+     "edges: healthy RMSE near edges win3/tile8 0.994 (0.987-0.999)",
+     "interior: healthy interior RMSE win3/tile8 1.000 (1.000-1.000)",
+     "isolation: A-faulted pixel-frames switched win3 0.7065 vs tile8 0.9906",
+     "onset: silent_A frames 10-12 RMSE win3/tile8 1.472 (1.464-1.482)",
+     "onset: sun_A frames 10-12 RMSE win3/tile8 1.352 (1.331-1.373)",
+     "onset: silent_B frames 10-12 RMSE win3/tile8 0.980 (0.970-0.989)",
+     "onset: silent_C frames 10-12 RMSE win3/tile8 0.932 (0.921-0.944)",
+     "onset: two_faults frames 10-12 RMSE win3/tile8 1.561 (1.547-1.575)"
+    ]
+   },
+   {
+    "id": "R3-best",
+    "passed": false,
+    "detail": [
+     "no size beats 8x8 by the R1 rule"
+    ]
+   },
+   {
+    "id": "prediction-1",
+    "passed": false,
+    "detail": [
+     "3x3 noisiest: (false switches 0.00004 > 0.00053 OR k 6.772 > 0.8678) AND healthy edge RMSE ratio 0.994 > 1"
+    ]
+   },
+   {
+    "id": "prediction-2",
+    "passed": true,
+    "detail": [
+     "sizes among win5, win9, tile16 with RMSE < tile8 in both silent_A and sun_A: ['tile16']"
+    ]
+   },
+   {
+    "id": "E1-tile8",
+    "passed": false,
+    "detail": [
+     "tile8+edge vs tile8: silent_A 1.570, sun_A 1.473 (<= 0.95); healthy false switches 0.00107 vs 0.00053 (+ <= 0.001)"
+    ]
+   },
+   {
+    "id": "E1-win3",
+    "passed": false,
+    "detail": [
+     "win3+edge vs win3: silent_A 1.025, sun_A 1.016 (<= 0.95); healthy false switches 0.00010 vs 0.00004 (+ <= 0.001)"
+    ]
+   },
+   {
+    "id": "E2-edge-closes-gap",
+    "passed": false,
+    "detail": [
+     "healthy: win3/tile8 0.997 -> win3+edge/tile8 0.998",
+     "silent_A: win3/tile8 1.620 -> win3+edge/tile8 1.660",
+     "sun_A: win3/tile8 1.526 -> win3+edge/tile8 1.550",
+     "closes = win3+edge <= tile8 in all three"
+    ]
+   },
+   {
+    "id": "E3-startup",
+    "passed": null,
+    "detail": [
+     "tile8+startup / tile8: healthy 0.997, silent_A 1.628, sun_A 1.537, silent_B 0.997, silent_C 0.981, two_faults 1.765; refused 996 / 1800 trials",
+     "win3+startup / win3: healthy 1.000, silent_A 1.157, sun_A 1.170, silent_B 1.000, silent_C 0.999, two_faults 1.137; refused 996 / 1800 trials",
+     "tile8+edge+startup / tile8+edge: healthy 0.997, silent_A 1.032, sun_A 1.039, silent_B 0.990, silent_C 0.984, two_faults 1.049; refused 996 / 1800 trials",
+     "win3+edge+startup / win3+edge: healthy 0.999, silent_A 1.129, sun_A 1.152, silent_B 0.995, silent_C 0.997, two_faults 1.079; refused 996 / 1800 trials"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "R1-improves",
+    "passed": false,
+    "detail": [
+     "tile4: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "tile16: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "win3: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "win5: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "win9: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "sizes meeting R1: none"
+    ]
+   },
+   {
+    "id": "R2-3x3",
+    "passed": false,
+    "detail": [
+     "win3 meets R1: False",
+     "noise: healthy false switches win3 0.00003 vs tile8 0.00035; k win3 6.772 vs tile8 0.8678",
+     "edges: healthy RMSE near edges win3/tile8 0.983 (0.968-0.995)",
+     "interior: healthy interior RMSE win3/tile8 1.000 (1.000-1.000)",
+     "isolation: A-faulted pixel-frames switched win3 0.6898 vs tile8 0.9876",
+     "onset: silent_A frames 10-12 RMSE win3/tile8 1.428 (1.418-1.438)",
+     "onset: sun_A frames 10-12 RMSE win3/tile8 1.373 (1.351-1.396)",
+     "onset: silent_B frames 10-12 RMSE win3/tile8 0.905 (0.876-0.935)",
+     "onset: silent_C frames 10-12 RMSE win3/tile8 0.794 (0.757-0.832)",
+     "onset: two_faults frames 10-12 RMSE win3/tile8 1.470 (1.452-1.488)"
+    ]
+   },
+   {
+    "id": "R3-best",
+    "passed": false,
+    "detail": [
+     "no size beats 8x8 by the R1 rule"
+    ]
+   },
+   {
+    "id": "prediction-1",
+    "passed": false,
+    "detail": [
+     "3x3 noisiest: (false switches 0.00003 > 0.00035 OR k 6.772 > 0.8678) AND healthy edge RMSE ratio 0.983 > 1"
+    ]
+   },
+   {
+    "id": "prediction-2",
+    "passed": false,
+    "detail": [
+     "sizes among win5, win9, tile16 with RMSE < tile8 in both silent_A and sun_A: none"
+    ]
+   },
+   {
+    "id": "E1-tile8",
+    "passed": false,
+    "detail": [
+     "tile8+edge vs tile8: silent_A 1.528, sun_A 1.489 (<= 0.95); healthy false switches 0.00061 vs 0.00035 (+ <= 0.001)"
+    ]
+   },
+   {
+    "id": "E1-win3",
+    "passed": false,
+    "detail": [
+     "win3+edge vs win3: silent_A 1.041, sun_A 1.033 (<= 0.95); healthy false switches 0.00009 vs 0.00003 (+ <= 0.001)"
+    ]
+   },
+   {
+    "id": "E2-edge-closes-gap",
+    "passed": false,
+    "detail": [
+     "healthy: win3/tile8 0.993 -> win3+edge/tile8 0.995",
+     "silent_A: win3/tile8 1.558 -> win3+edge/tile8 1.622",
+     "sun_A: win3/tile8 1.496 -> win3+edge/tile8 1.546",
+     "closes = win3+edge <= tile8 in all three"
+    ]
+   },
+   {
+    "id": "E3-startup",
+    "passed": null,
+    "detail": [
+     "tile8+startup / tile8: healthy 0.992, silent_A 1.589, sun_A 1.528, silent_B 0.982, silent_C 0.955, two_faults 1.707; refused 528 / 1800 trials",
+     "win3+startup / win3: healthy 0.999, silent_A 1.181, sun_A 1.200, silent_B 1.000, silent_C 0.998, two_faults 1.156; refused 528 / 1800 trials",
+     "tile8+edge+startup / tile8+edge: healthy 0.998, silent_A 1.047, sun_A 1.041, silent_B 0.997, silent_C 0.994, two_faults 1.061; refused 528 / 1800 trials",
+     "win3+edge+startup / win3+edge: healthy 0.998, silent_A 1.135, sun_A 1.161, silent_B 0.996, silent_C 0.996, two_faults 1.095; refused 528 / 1800 trials"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "R1-improves",
+    "passed": false,
+    "detail": [
+     "tile4: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "tile16: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "win3: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "win5: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "win9: does not meet R1 (silent_A FAIL, sun_A FAIL, healthy ok, silent_B ok, silent_C ok, false_switches ok)",
+     "sizes meeting R1: none"
+    ]
+   },
+   {
+    "id": "R2-3x3",
+    "passed": false,
+    "detail": [
+     "win3 meets R1: False",
+     "noise: healthy false switches win3 0.00006 vs tile8 0.00060; k win3 6.772 vs tile8 0.8678",
+     "edges: healthy RMSE near edges win3/tile8 0.995 (0.989-1.000)",
+     "interior: healthy interior RMSE win3/tile8 1.000 (1.000-1.000)",
+     "isolation: A-faulted pixel-frames switched win3 0.6968 vs tile8 0.9892",
+     "onset: silent_A frames 10-12 RMSE win3/tile8 1.442 (1.431-1.452)",
+     "onset: sun_A frames 10-12 RMSE win3/tile8 1.387 (1.367-1.406)",
+     "onset: silent_B frames 10-12 RMSE win3/tile8 0.985 (0.977-0.991)",
+     "onset: silent_C frames 10-12 RMSE win3/tile8 0.936 (0.924-0.947)",
+     "onset: two_faults frames 10-12 RMSE win3/tile8 1.486 (1.468-1.503)"
+    ]
+   },
+   {
+    "id": "R3-best",
+    "passed": false,
+    "detail": [
+     "no size beats 8x8 by the R1 rule"
+    ]
+   },
+   {
+    "id": "prediction-1",
+    "passed": false,
+    "detail": [
+     "3x3 noisiest: (false switches 0.00006 > 0.00060 OR k 6.772 > 0.8678) AND healthy edge RMSE ratio 0.995 > 1"
+    ]
+   },
+   {
+    "id": "prediction-2",
+    "passed": true,
+    "detail": [
+     "sizes among win5, win9, tile16 with RMSE < tile8 in both silent_A and sun_A: ['tile16']"
+    ]
+   },
+   {
+    "id": "E1-tile8",
+    "passed": false,
+    "detail": [
+     "tile8+edge vs tile8: silent_A 1.522, sun_A 1.491 (<= 0.95); healthy false switches 0.00117 vs 0.00060 (+ <= 0.001)"
+    ]
+   },
+   {
+    "id": "E1-win3",
+    "passed": false,
+    "detail": [
+     "win3+edge vs win3: silent_A 1.036, sun_A 1.032 (<= 0.95); healthy false switches 0.00014 vs 0.00006 (+ <= 0.001)"
+    ]
+   },
+   {
+    "id": "E2-edge-closes-gap",
+    "passed": false,
+    "detail": [
+     "healthy: win3/tile8 0.998 -> win3+edge/tile8 1.001",
+     "silent_A: win3/tile8 1.551 -> win3+edge/tile8 1.607",
+     "sun_A: win3/tile8 1.495 -> win3+edge/tile8 1.543",
+     "closes = win3+edge <= tile8 in all three"
+    ]
+   },
+   {
+    "id": "E3-startup",
+    "passed": null,
+    "detail": [
+     "tile8+startup / tile8: healthy 0.998, silent_A 1.616, sun_A 1.567, silent_B 0.996, silent_C 0.989, two_faults 1.707; refused 1080 / 1800 trials",
+     "win3+startup / win3: healthy 1.000, silent_A 1.230, sun_A 1.257, silent_B 1.000, silent_C 0.999, two_faults 1.196; refused 1080 / 1800 trials",
+     "tile8+edge+startup / tile8+edge: healthy 0.990, silent_A 1.046, sun_A 1.046, silent_B 0.982, silent_C 0.977, two_faults 1.070; refused 1080 / 1800 trials",
+     "win3+edge+startup / win3+edge: healthy 0.997, silent_A 1.187, sun_A 1.218, silent_B 0.996, silent_C 0.995, two_faults 1.133; refused 1080 / 1800 trials"
+    ]
+   }
+  ]
+ ],
+ "rmse": {
+  "healthy": {
+   "tile4": 0.02094973604774231,
+   "tile8": 0.021022911194389232,
+   "tile16": 0.020940840080289524,
+   "win3": 0.020947150030307785,
+   "win5": 0.0209556025317894,
+   "win9": 0.020941881957874796,
+   "tile8+edge": 0.021125752719430325,
+   "tile8+startup": 0.020943733972311033,
+   "tile8+edge+startup": 0.021004573263825016,
+   "win3+edge": 0.02098644862973437,
+   "win3+startup": 0.02094286740131394,
+   "win3+edge+startup": 0.02094352452219354
+  },
+  "silent_A": {
+   "tile4": 0.2224407272841537,
+   "tile8": 0.16047439620151668,
+   "tile16": 0.15830463632829894,
+   "win3": 0.2526737974142014,
+   "win5": 0.22883082252423892,
+   "win9": 0.16421422533014332,
+   "tile8+edge": 0.2469311800073315,
+   "tile8+startup": 0.2584639977802671,
+   "tile8+edge+startup": 0.2572974140815932,
+   "win3+edge": 0.26132729475090766,
+   "win3+startup": 0.30080791147524394,
+   "win3+edge+startup": 0.3008449230810112
+  },
+  "sun_A": {
+   "tile4": 0.1378088868487782,
+   "tile8": 0.10567139609062895,
+   "tile16": 0.10544939821436773,
+   "win3": 0.15902814763973463,
+   "win5": 0.14309109983570753,
+   "win9": 0.10790550472687518,
+   "tile8+edge": 0.1568979862430638,
+   "tile8+startup": 0.1632259954074949,
+   "tile8+edge+startup": 0.16350613692403343,
+   "win3+edge": 0.16335732922986523,
+   "win3+startup": 0.19251814840341375,
+   "win3+edge+startup": 0.19253774822426234
+  },
+  "silent_B": {
+   "tile4": 0.020945817594973992,
+   "tile8": 0.021105815106148527,
+   "tile16": 0.020946109365930984,
+   "win3": 0.020944625033301894,
+   "win5": 0.02094197235760296,
+   "win9": 0.02094200980954447,
+   "tile8+edge": 0.02132242573290327,
+   "tile8+startup": 0.020941902605679533,
+   "tile8+edge+startup": 0.021079939460178804,
+   "win3+edge": 0.021028736701801887,
+   "win3+startup": 0.020941921814160956,
+   "win3+edge+startup": 0.020942057216227536
+  },
+  "silent_C": {
+   "tile4": 0.020972226656141537,
+   "tile8": 0.021441035106280343,
+   "tile16": 0.02098406382589933,
+   "win3": 0.020968753116221327,
+   "win5": 0.020954805684794627,
+   "win9": 0.020942468022934497,
+   "tile8+edge": 0.02138933606688391,
+   "tile8+startup": 0.020941902605679533,
+   "tile8+edge+startup": 0.021037476790627303,
+   "win3+edge": 0.021031930153426283,
+   "win3+startup": 0.0209419138724124,
+   "win3+edge+startup": 0.020941931427474428
+  },
+  "two_faults": {
+   "tile4": 0.15520378020641898,
+   "tile8": 0.10361769844475167,
+   "tile16": 0.10315031104886527,
+   "win3": 0.17237439065963606,
+   "win5": 0.15888734190050866,
+   "win9": 0.10766378779804248,
+   "tile8+edge": 0.1701376484224834,
+   "tile8+startup": 0.1786699018409594,
+   "tile8+edge+startup": 0.18036639120973402,
+   "win3+edge": 0.18187455301149744,
+   "win3+startup": 0.2006179632410768,
+   "win3+edge+startup": 0.20065667062338596
+  }
+ },
+ "rmse_edge": {
+  "healthy": {
+   "tile4": 0.029288278137957733,
+   "tile8": 0.029541728754121366,
+   "tile16": 0.02926212489638565,
+   "win3": 0.02928000289180158,
+   "win5": 0.02930901600875792,
+   "win9": 0.02926216832215592,
+   "tile8+edge": 0.029874013116060347,
+   "tile8+startup": 0.029264307715393695,
+   "tile8+edge+startup": 0.02947142303556317,
+   "win3+edge": 0.029409623095068796,
+   "win3+startup": 0.029263883709669772,
+   "win3+edge+startup": 0.029266363618534807
+  },
+  "silent_A": {
+   "tile4": 0.3305305259159407,
+   "tile8": 0.2864647981320464,
+   "tile16": 0.2895263986013117,
+   "win3": 0.363256162579304,
+   "win5": 0.33396663449923647,
+   "win9": 0.29031261083753934,
+   "tile8+edge": 0.36129857428003764,
+   "tile8+startup": 0.36049827001686063,
+   "tile8+edge+startup": 0.3669458247401118,
+   "win3+edge": 0.3706470909011423,
+   "win3+startup": 0.3862285174833985,
+   "win3+edge+startup": 0.38630444009644266
+  },
+  "sun_A": {
+   "tile4": 0.22309095925530376,
+   "tile8": 0.20080251182857206,
+   "tile16": 0.20295856842283466,
+   "win3": 0.2458517495273489,
+   "win5": 0.22715602645105087,
+   "win9": 0.20379221696356928,
+   "tile8+edge": 0.2411162164117778,
+   "tile8+startup": 0.24529744430793884,
+   "tile8+edge+startup": 0.24554317563201236,
+   "win3+edge": 0.24728613365178864,
+   "win3+startup": 0.26273884646828255,
+   "win3+edge+startup": 0.2627754371432824
+  },
+  "silent_B": {
+   "tile4": 0.02927577296385139,
+   "tile8": 0.029824586978634087,
+   "tile16": 0.029267506178815576,
+   "win3": 0.02927102873539148,
+   "win5": 0.029262353873537948,
+   "win9": 0.029262518894285744,
+   "tile8+edge": 0.03012446261707415,
+   "tile8+startup": 0.029262226506274677,
+   "tile8+edge+startup": 0.029598726872530665,
+   "win3+edge": 0.02950370871240558,
+   "win3+startup": 0.02926224590560819,
+   "win3+edge+startup": 0.02926250477184242
+  },
+  "silent_C": {
+   "tile4": 0.029366702049906532,
+   "tile8": 0.030869163479307554,
+   "tile16": 0.029299092946281816,
+   "win3": 0.029355180879555978,
+   "win5": 0.029306790030897697,
+   "win9": 0.029262264882276068,
+   "tile8+edge": 0.03016479624941521,
+   "tile8+startup": 0.029262226506274677,
+   "tile8+edge+startup": 0.02949883097489543,
+   "win3+edge": 0.029455216021878606,
+   "win3+startup": 0.02926224504033343,
+   "win3+edge+startup": 0.029262241009721312
+  },
+  "two_faults": {
+   "tile4": 0.1972640678321564,
+   "tile8": 0.1632438211456251,
+   "tile16": 0.17120486471827184,
+   "win3": 0.21165475167043596,
+   "win5": 0.19564490579078375,
+   "win9": 0.16515065565838308,
+   "tile8+edge": 0.21669228445208719,
+   "tile8+startup": 0.21036146387209712,
+   "tile8+edge+startup": 0.221484276395091,
+   "win3+edge": 0.2224955562366942,
+   "win3+startup": 0.22134634725635202,
+   "win3+edge+startup": 0.22145823274294435
+  }
+ },
+ "rmse_int": {
+  "healthy": {
+   "tile4": 0.01816161540985251,
+   "tile8": 0.018161326325509694,
+   "tile16": 0.018159659126384477,
+   "win3": 0.018161329480915197,
+   "win5": 0.01816143662436887,
+   "win9": 0.018161155078140576,
+   "tile8+edge": 0.018170235726713863,
+   "tile8+startup": 0.01816294925841064,
+   "tile8+edge+startup": 0.018164318728399,
+   "win3+edge": 0.018163989587574314,
+   "win3+startup": 0.01816186772645541,
+   "win3+edge+startup": 0.01816178252922897
+  },
+  "silent_A": {
+   "tile4": 0.18417646744025332,
+   "tile8": 0.10532773255965758,
+   "tile16": 0.098808710697748,
+   "win3": 0.2147417918499318,
+   "win5": 0.1922522446776831,
+   "win9": 0.1097569391556235,
+   "tile8+edge": 0.20704437859574604,
+   "tile8+startup": 0.2244184251242104,
+   "tile8+edge+startup": 0.2199645640473856,
+   "win3+edge": 0.22429399909750733,
+   "win3+startup": 0.27424174692955183,
+   "win3+edge+startup": 0.2742650772611589
+  },
+  "sun_A": {
+   "tile4": 0.10478251796881484,
+   "tile8": 0.05980832819775634,
+   "tile16": 0.05737036529155118,
+   "win3": 0.1270402312467877,
+   "win5": 0.11123375942194799,
+   "win9": 0.06215723415892306,
+   "tile8+edge": 0.1260609157864634,
+   "tile8+startup": 0.13384694306397704,
+   "tile8+edge+startup": 0.13416021993629362,
+   "win3+edge": 0.13309418313640697,
+   "win3+startup": 0.16953320780966505,
+   "win3+edge+startup": 0.16954649703234814
+  },
+  "silent_B": {
+   "tile4": 0.01816116774500734,
+   "tile8": 0.018162168922200028,
+   "tile16": 0.018165059855990547,
+   "win3": 0.018161424952759703,
+   "win5": 0.018161208629391478,
+   "win9": 0.018161193843391626,
+   "tile8+edge": 0.018351225503348646,
+   "tile8+startup": 0.01816116068130472,
+   "tile8+edge+startup": 0.018220383264502156,
+   "win3+edge": 0.01818589807310402,
+   "win3+startup": 0.01816118046006946,
+   "win3+edge+startup": 0.018161268662225713
+  },
+  "silent_C": {
+   "tile4": 0.01816136399916596,
+   "tile8": 0.018202640749979782,
+   "tile16": 0.018206964281045207,
+   "win3": 0.01816115765605823,
+   "win5": 0.0181612129376625,
+   "win9": 0.018161966289747995,
+   "tile8+edge": 0.018431936229599797,
+   "tile8+startup": 0.01816116068130472,
+   "tile8+edge+startup": 0.018200691598956868,
+   "win3+edge": 0.018210997224986702,
+   "win3+startup": 0.018161169281382943,
+   "win3+edge+startup": 0.018161196484387805
+  },
+  "two_faults": {
+   "tile4": 0.14222916557756093,
+   "tile8": 0.08120706338957609,
+   "tile16": 0.07602431932064006,
+   "win3": 0.1605808110433698,
+   "win5": 0.14782722131572731,
+   "win9": 0.08665434838579446,
+   "tile8+edge": 0.15575287343751867,
+   "tile8+startup": 0.16945076522537733,
+   "tile8+edge+startup": 0.16802041137599572,
+   "win3+edge": 0.16971303028184845,
+   "win3+startup": 0.19486078319423905,
+   "win3+edge+startup": 0.1948779199014595
+  }
+ },
+ "rmse_onset": {
+  "healthy": {
+   "tile4": 0.023330223033908765,
+   "tile8": 0.023329558015007284,
+   "tile16": 0.023329743795717894,
+   "win3": 0.023330534670172747,
+   "win5": 0.02333011136649428,
+   "win9": 0.023330041648571456,
+   "tile8+edge": 0.02450819949890405,
+   "tile8+startup": 0.023330007100042127,
+   "tile8+edge+startup": 0.023838269449650045,
+   "win3+edge": 0.023603202887775086,
+   "win3+startup": 0.023330007100042127,
+   "win3+edge+startup": 0.023330213696302535
+  },
+  "silent_A": {
+   "tile4": 0.31914521176447264,
+   "tile8": 0.24361806278245599,
+   "tile16": 0.23543102242026423,
+   "win3": 0.3523980547960349,
+   "win5": 0.3196532328770758,
+   "win9": 0.25639444998468225,
+   "tile8+edge": 0.3709346521760979,
+   "tile8+startup": 0.35310698625111414,
+   "tile8+edge+startup": 0.3744559095971419,
+   "win3+edge": 0.38118231357187626,
+   "win3+startup": 0.4050947021967858,
+   "win3+edge+startup": 0.4051239306281682
+  },
+  "sun_A": {
+   "tile4": 0.18982441202203024,
+   "tile8": 0.14932694222208653,
+   "tile16": 0.14381344957977385,
+   "win3": 0.20476220766432246,
+   "win5": 0.19255834917732959,
+   "win9": 0.1619687157598807,
+   "tile8+edge": 0.21349921411253242,
+   "tile8+startup": 0.20880926078963913,
+   "tile8+edge+startup": 0.21538971859705075,
+   "win3+edge": 0.2179902156416819,
+   "win3+startup": 0.2303357546310556,
+   "win3+edge+startup": 0.23035098745723476
+  },
+  "silent_B": {
+   "tile4": 0.023332083016404333,
+   "tile8": 0.024317972345133377,
+   "tile16": 0.0233712094848625,
+   "win3": 0.02333032753489744,
+   "win5": 0.023330171049790342,
+   "win9": 0.023331219943240285,
+   "tile8+edge": 0.025185561960685998,
+   "tile8+startup": 0.023330007100042127,
+   "tile8+edge+startup": 0.024161467661862873,
+   "win3+edge": 0.023914297128186233,
+   "win3+startup": 0.023330007100042127,
+   "win3+edge+startup": 0.023331375132218314
+  },
+  "silent_C": {
+   "tile4": 0.023335770014946154,
+   "tile8": 0.026244545957762752,
+   "tile16": 0.023692420385493778,
+   "win3": 0.023331510760400964,
+   "win5": 0.023330540681953824,
+   "win9": 0.023330007100042127,
+   "tile8+edge": 0.02493365445316481,
+   "tile8+startup": 0.023330007100042127,
+   "tile8+edge+startup": 0.023807155550876473,
+   "win3+edge": 0.023885389508382683,
+   "win3+startup": 0.023330007100042127,
+   "win3+edge+startup": 0.0233302367827309
+  },
+  "two_faults": {
+   "tile4": 0.2182083493878969,
+   "tile8": 0.16333936024153248,
+   "tile16": 0.15811893817452344,
+   "win3": 0.24562549711044032,
+   "win5": 0.21683811051685103,
+   "win9": 0.1706892727351502,
+   "tile8+edge": 0.259299240254792,
+   "tile8+startup": 0.24529614028681276,
+   "tile8+edge+startup": 0.2652213225846084,
+   "win3+edge": 0.2680891871671699,
+   "win3+startup": 0.28366853998550945,
+   "win3+edge+startup": 0.28369901662175356
+  }
+ },
+ "false_switches": {
+  "tile4": 0.00013440393518518519,
+  "tile8": 0.0004953703703703704,
+  "tile16": 0.0013564814814814815,
+  "win3": 3.997576678240741e-05,
+  "win5": 6.754557291666667e-05,
+  "win9": 0.0001801124855324074,
+  "tile8+edge": 0.0009496527777777778,
+  "tile8+startup": 0.00012847222222222223,
+  "tile8+edge+startup": 0.0002534722222222222,
+  "win3+edge": 0.00010887767650462963,
+  "win3+startup": 2.8935185185185184e-06,
+  "win3+edge+startup": 3.662109375e-06
+ },
+ "isolation": {
+  "tile4": 0.8439116809116809,
+  "tile8": 0.9891244855967078,
+  "tile16": 0.9998711617600506,
+  "win3": 0.6977082344096233,
+  "win5": 0.8253077417695474,
+  "win9": 0.9793857134377968,
+  "tile8+edge": 0.768312519784742,
+  "tile8+startup": 0.5516148306426084,
+  "tile8+edge+startup": 0.627201962646407,
+  "win3+edge": 0.653746953149731,
+  "win3+startup": 0.004498684314656537,
+  "win3+edge+startup": 0.0063124901076289965
+ },
+ "flops": {
+  "tile4": 87168,
+  "tile8": 84000,
+  "tile16": 83208,
+  "win3": 371712,
+  "win5": 814080,
+  "win9": 2362368,
+  "tile8+edge": 194592,
+  "tile8+startup": 111648,
+  "tile8+edge+startup": 222240,
+  "win3+edge": 556032,
+  "win3+startup": 399360,
+  "win3+edge+startup": 583680
+ }
+}

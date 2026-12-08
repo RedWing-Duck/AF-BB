@@ -1,0 +1,93 @@
+# AF-BB PHASE B: black box, sensors with no confidence output. SINGLE-SEED FIRST PASS. Committed before
+# any run of it (smoke tests, if any, disclosed below before the real run). No amendments after the run
+# starts. Runs only because Phase A passed A1 and A2 (REPORT_AGREE_CONFIRM.md). Code: usecases/blackbox.py.
+usecase: agree_blackbox
+
+question: >
+  When sensors report nothing about their own quality (cheap sensors, mixed vendors), how much does
+  agreement-based precision recover?
+
+changes_from_phase_a:   # minimal
+  no_confidence: >
+    no amplitude, no ambient: every fusion method sees depth only (the oracle alone sees the true noise).
+    The CNN, which took an amplitude image, gets instead each method's own estimate of its fused noise
+    (K_N / sigma, as Phase A's ct-agree already did). The +/-20% confidence miscalibration of the realism
+    model has nothing left to act on and is dropped.
+  camera_c: >
+    camera C mounted 5 cm on the other side of A (A's lateral axis, same orientation; B stays 5 cm to A's
+    left), rendered from its own pose and reprojected into A's view with the same code as B
+    (tof_twosensor.reproject: nearest point wins, RA1 leak filter, estimated pose = A's estimated pose + the
+    known offset; invalid pixels take A's value, as for B in the realism study).
+  noise: "healthy model noise: A 1x, B 2x (as before), C 1.5x camera A's (three different sensors)"
+  unchanged: >
+    scene, path, slow moving chair, pose error, faults in frames 10-29 of 40, change-triggered scheduling on
+    the method's own fused image, CNN on exactly 24 of 48 tiles, fused raw depth on skipped tiles.
+
+conditions:     # all faults silent now (no confidence exists); level 16 (x K_N / amplitude; sunlight s = 16)
+  healthy: "no fault"
+  silent_A: "noise increase on all of A, 16 K_N / amplitude"
+  silent_B: "noise increase on all of B, 16 K_N / amplitude"
+  silent_C: "noise increase on all of C, 16 K_N / amplitude"
+  sun_A: "sunlight on A's right half, s = 16 (the shot-noise model as before; no longer reported)"
+  intermittent_B: "noise increase on all of B at 16, on/off in segments of 3-8 frames within frames 10-29, starting on (realism schedule)"
+  two_faults: "two cameras at once in different regions: A's left third (16) AND B's right half (16 x g, g rising 0 -> 2 from centre to right edge), the realism two_silent pattern"
+
+methods:
+  equal: "equal weights on A, B, C (what you do with no confidence information)"
+  static: >
+    static calibration: inverse-variance weights fixed per camera from healthy data. Frozen procedure:
+    healthy run, seed 31, 200 trials, map only (no chair), frames k >= 5; each camera's mean squared error
+    against A's truth in A's view over all its valid pixels (B, C after reprojection, so it includes
+    misregistration).
+  agree-2: "agreement fusion, cameras A and B only: tof_twosensor.Agreement, unchanged (frozen, as Phase A)"
+  grubbs-2: "Grubbs fusion, cameras A and B only: tof_twosensor.GrubbsFusion, unchanged (as Phase A)"
+  tc-3: >
+    triple collocation, cameras A, B, C: per tile, d_XY = the winsorized EWMA of (X - Y)^2 with the same
+    estimator and windows as agreement fusion (Agreement._update: tof_followup.Relay, first frame = tile
+    mean); v_A = (d_AB + d_AC - d_BC) / 2, v_B = (d_AB + d_BC - d_AC) / 2, v_C = (d_AC + d_BC - d_AB) / 2,
+    floored at 1e-6 m^2; per-tile inverse-variance weights over the three cameras.
+  oracle: "per-pixel inverse-variance weights from each camera's TRUE noise std (upper bound; zero weight where B or C has no valid reprojection)"
+  cnn_noise_input: >
+    equal: sqrt(v_A + v_B + v_C) / 3 with the static variances; static: sqrt(1 / sum(1 / v_X)); agree-2,
+    grubbs-2: as in Phase A; tc-3: sqrt(1 / sum(1 / v_X)) per tile; oracle: the true fused std.
+
+seed: {cnn: 20262201, trials: 20262301}     # new; none used before (precision-relay 20260925-20261803, Phase A 20262001-20262103)
+cnn_training: "trained before the run with the follow-up recipe (healthy single-camera data) and committed as models/tof_fu_cnn_s20262201.pt"
+trials: 300
+
+metrics: >
+  per-pixel RMSE over frames 10-29 in A's view; ratios with 95% paired bootstrap CIs over trials (1000
+  resamples, seed 1). Identification (B3): on every tile-frame of frames 10-29 in the single-camera fault
+  conditions (silent_A, silent_B, silent_C, sun_A, intermittent_B) where the faulted camera is actually
+  faulted (its fault adds noise to a pixel of the tile in that frame: for B and C, a valid reprojected
+  pixel; intermittent: only "on" frames), triple collocation names the camera with the largest v_X / v_X,ref,
+  where v_X,ref = the mean of tc-3's v_X over all tiles and frames k >= 5 of the static calibration run.
+  Correct if it names the faulted camera; Wilson 95% CI. Reported, not criteria: chair misses, per-condition
+  identification and which camera was named, CPU.
+pass_rule: "point estimates, seed 0 only (single-seed first pass)"
+
+criteria:
+  - {id: B1-faults, text: "every faulted condition (silent_A, silent_B, silent_C, sun_A, intermittent_B, two_faults): tc-3 RMSE <= 0.8 x equal AND <= 0.8 x static"}
+  - {id: B2-healthy, text: "healthy: tc-3 RMSE <= 1.05 x static"}
+  - {id: B3-identify, text: "tc-3 names the faulted camera in >= 90% of tile-frames during single-camera faults (pooled over the five single-camera conditions)"}
+  - {id: B4-two-faults, text: "two_faults: tc-3 RMSE <= agree-2 RMSE"}
+  - {id: B5-vs-oracle, text: "every condition (all seven): tc-3 RMSE <= 1.2 x oracle"}
+
+output: "results/blackbox_first_pass_<condition>.json, results/blackbox_first_pass.{json,md}; FIRST_PASS_BLACKBOX.md; then stop for review"
+
+known_before_run: >
+  From writing the unit tests (harness/tests/test_blackbox.py; synthetic data or single frames, no CNN, no
+  full run): (1) RA1's leak filter invalidates many pixels of a reprojected camera under a strong silent
+  fault: in one frame of silent_C (level 16) only 43% of C's pixels had a valid reprojection (A's value is
+  used elsewhere), against about 95% noise-free. This is the realism model unchanged: the same happened to B
+  in the realism study and Phase A. It hides part of a B or C fault from every method, and B3 counts only
+  valid faulted pixels. (2) Triple collocation's estimate for a much quieter camera is a small difference of
+  large pairwise terms: with synthetic stds 1 / 5 / 5 cm its fused error was worse than camera A alone,
+  where the best possible gain is only 4%. The unit test uses 2 / 4 / 4 cm instead.
+
+# Pre-run note (committed before the real run; not an amendment to the design or criteria):
+smoke_test: >
+  one dry run, `--first-pass --dry --trials 2 --cnn-override 20261009` (a precision-relay CNN retrained in
+  the AF-BB setup check, not the study CNN), to check that calibration and all seven conditions execute.
+  It prints timing only (calibration 25 s; about 6 s per condition for 2 trials); no metrics or calibration
+  values were printed or saved.

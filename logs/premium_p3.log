@@ -1,0 +1,9 @@
+[seed 0] noise_cm: 264 s
+[seed 0] scatter_cm: 307 s
+[seed 0] internal: 250 s
+[seed 1] noise_ind_rel: 247 s
+[seed 1] scatter_ind: 279 s
+[seed 1] contamination: 248 s
+[seed 2] noise_ind: 247 s
+[seed 2] specular_cm: 261 s
+[seed 2] sun_cm: 246 s

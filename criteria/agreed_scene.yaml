@@ -1,0 +1,185 @@
+# PRE-REGISTERED. Approved by the user on 2026-09-30 with nine changes (listed under approval_changes), committed before
+# the real run. Only the pilot (50 trials per cell, throwaway seeds, timing and consistency checks only) ran before it.
+
+study: agreed_scene          # Study A, Focus 1
+title: "Minimum information three identical 8x8 ToF sensors need to build a scene they agree on"
+scope: >
+  Healthy conditions only. No sonar, no fault injection, no arbiter, no combining rules, no robot, no firmware.
+  Static scenes. Every number in the report comes from the real run described here.
+code: agreed_scene/ (params, geometry, scenes, schema, sensor, pipeline, run); tests agreed_scene/tests (12, written first)
+code_commit: 7dc5ccd   # the runner records git HEAD and the criteria commit, and refuses a dirty agreed_scene/ or criteria file
+
+# --------------------------------------------------------------------------------------------------------------------
+sensor:                     # every value read from sensors/vl53l5cx_params.yaml (ST DS13754 Rev 13); field cited
+  fov_deg: {value: 45, field: geometry.fov_horizontal_deg}          # vertical 45 too (geometry.fov_vertical_deg)
+  zones: {value: [8, 8], field: geometry.zones}
+  zone_order: {value: row_major, field: geometry.zone_order}
+  image_flipped: {value: true, field: geometry.image_flipped}        # zone 0 sees the top-right of the scene
+  frame_rate_hz: {value: 15, field: timing.frame_rate_hz_8x8}
+  range_mm: {value: [20, 4000], field: [range.min_mm, range.max_mm]} # readings outside are invalid
+  noise_sigma: >
+    1 sigma = accuracy spec / 2.7 (accuracy_spec comment: a 2.7-sigma bound). <= 200 mm: 15 mm / 2.7
+    (accuracy_spec.short_20_200mm_8x8_gray.dark_mm; the 5 klx value is also 15 mm). Above 200 mm a share of range:
+    dark 5% white and grey; 5 klx 8% white, 11% grey (accuracy_spec.long_201_4000mm_8x8). Matches
+    noise_sigma_derived.
+  max_range: >
+    Typical maximum range at 90% detection by reflectance, light and zone (max_range_mm_8x8.<white_88pct|gray_17pct>.
+    <inner|corner>.<dark_typ|ambient5klx_typ>). White 88%, grey 17% nominal / 13% measured at 940 nm (the file's
+    comment); the model uses 0.88 and 0.13.
+  detection_basis: {value: 0.90, field: detection.detection_rate_basis}
+  reflectance_interpolation: "power law in reflectance through the grey and white points (sigma % and max range)"
+  light: "dark (primary) and 5 klx (a STRESS CONDITION, sensitivity only)"
+
+assumptions:                # the datasheet does not give these; each is a stated modelling choice
+  targets_per_zone_N: "2 (primary), closest first; N = 1 as a sensitivity. UM2884 (ULD driver) not reachable here."
+  merge_distance_m: "0.6 (UNVERIFIED: UM2884, where the ULD's target settings are defined, is not reachable here): a zone's sub-ray returns form separate targets where consecutive sorted ranges differ by more. Sensitivity: 0.3 m."
+  zone_footprint: "each zone sampled by 8 x 8 sub-rays; a target's distance is the signal-weighted (albedo cos / r^2) mean of its sub-rays"
+  target_reflectance: "sum over its sub-rays of albedo x cos(incidence) / 64 (a partial target returns less)"
+  detection_probability: "1 up to 0.8 x max range, linear to 0.90 at max range, to 0 at 1.1 x max range"
+  corner_zones: "the 4 corner zones use the corner max ranges"
+  status_codes: "5 valid, 255 no target (ULD codes not verified)"
+  invalid: "an undetected target is reported as no target (empty distance, status 255), never as zero"
+  signal_ambient: "model units (100 x reflectance / r^2; ambient 0 dark, 1 at 5 klx), not device-calibrated"
+  reported_sigma: "the sensor's sigma field = the model sigma of that target"
+  distance_kind: "sensors report radial distance; the pipeline detects radial vs plane from flat-wall data"
+  frames: "independent, synchronous across the three sensors; no temporal noise correlation; no crosstalk between sensors"
+  shared_error: >
+    e = sigma (sqrt(1 - rho) z_own + sqrt(rho) z_shared), z_shared common to the three sensors for the same device
+    zone, target slot and frame (after the lens flip the same device zone of each sensor looks the same way).
+    rho in {0, 0.3, 0.6, 0.9}.
+
+rig:
+  layout: "three parallel sensors in a row: A in the middle, B spacing to the left, C spacing to the right"
+  spacing_cm: {primary: 2.5, sensitivity: [1.5, 4.0]}
+  misalignment: "yaw and pitch per sensor ~ U(-1, 1) deg, fixed per trial (A included)"
+
+scenes:                     # static only
+  boards: "flat matte boards, white (0.88) and grey (0.13), 2 x 2 m, perpendicular, at 30, 50, 100, 150, 200 cm (10 scenes)"
+  angled: "white board turned 45 deg about the vertical axis at 50 and 100 cm"
+  step: "two white half-boards, the right half 30 cm farther, at 50 and 100 cm (edge on A's zone-column boundary)"
+  desk: "usecases/desk.py geometry: tabletop, table edge 0.6 m, box 0.45 m ahead 10 cm right, mug 0.30 m ahead 15 cm left, wall 1.3 m; sensors 8 cm above the table, pitched 5 deg down"
+  groups: {flat: 10 boards, varied: [angled_50, angled_100, step_50, step_100], desk: [desk]}
+  frames_per_scene: 60      # 4 s at 15 Hz: two 30-frame windows
+
+# --------------------------------------------------------------------------------------------------------------------
+pipeline:                   # accepts recorded data in the same schema; nothing depends on the simulator
+  input_schema: >
+    one row per sensor, frame and zone: sensor, frame_counter, timestamp_ms, zone (device ID), n_targets; per target
+    slot t in 0..3: distance_mm_t, status_t, sigma_mm_t, signal_kcps_t; ambient_kcps. Invalid slots are empty.
+    agreed_scene/schema.py; simulated data are written in exactly this schema.
+  calibration: >
+    per trial, before the scenes: 300 frames (20 s) of a flat white wall at 1 m perpendicular to the rig, same rho,
+    light and N as the cell. Distance kind: plane fits to each sensor's time-averaged first targets under radial and
+    plane hypotheses, smaller summed residual wins. Misalignment: each sensor's plane normal gives yaw and pitch.
+    Frozen for all scenes of the trial.
+  reprojection: >
+    B's and C's first (or all) targets become 3-D points along their zone-centre rays, are moved into A's frame with
+    the frozen alignment and binned into A's zone grid; nearest point wins where several land in one zone. The value
+    compared is the distance A would report there if the surface is locally perpendicular to A's axis (x / the
+    zone-centre ray's forward component).
+  matching_all_targets: "each B/C target is paired with A's closest target in that zone and frame"
+  measures:
+    pair_agreement: "|d_i - d_j| <= 3 sqrt(sigma_i^2 + sigma_j^2) (reported sigma), first targets, per pair, on zone-frames valid on all three"
+    error_vs_truth: "reading - A's noise-free first target at that A zone (includes parallax / footprint error for B and C); and each sensor's own error in its own grid"
+    error_correlation: "3 x 3 correlation of the A-grid errors, after removing each zone's mean (the within-zone temporal correlation), pooled; trial-block bootstrap CIs"
+    disagreement_location: "edge (A's, B's or C's footprint straddles a depth edge > 5 cm), close (reading < 0.40 m), near max (> 0.8 x the max range for the reflectance implied by A's signal and the light), elsewhere; first match wins"
+    valid_overlap: "share of A zone-frames where A, B and C all report a first target"
+  grid:
+    decision_size_zones: [64, 16, 4, 1]    # 64 = the whole image, 1 = one zone
+    window_frames: [1, 3, 5, 15, 30]       # non-overlapping blocks
+    targets: [first, all]
+    agreement_unit: "per unit and pair: |mean difference| <= 3 sqrt(mean(sigma_i^2 + sigma_j^2) / n)"
+    agreement_met: "pooled share of agreeing (unit, pair) >= 0.90"
+    tc_difference_form: "v_X = (d_XY + d_XZ - d_YZ) / 2 with d the mean squared difference in the unit (>= 1 triple); all scenes. PRIMARY"
+    tc_covariance_form: "v_X = C_XX - C_XY C_XZ / C_YZ, centred per unit (>= 3 triples); depth-varied scenes and desk only"
+    tc_truth: >
+      two truths, every TC comparison reported against both: (1) the full error variance, the mean reported (true model)
+      sigma^2 of the unit's samples, own + shared: tc_met is judged on this one; (2) the own-error variance
+      (1 - rho) sigma^2, descriptive (what difference-form TC can see when the shared part is common to all three)
+    tc_met: "for every sensor, median |v_est / v_true - 1| <= 0.30 and at most 5% negative estimates, pooled over units"
+    operating_point: >
+      per rho: the grid point with the least information (size x window; ties: the shorter window, then first
+      targets before all targets) that meets (a) agreement, (b) TC, and (a) and (b) together. Reported pooled over
+      all scenes and per scene group. None is a possible answer.
+
+# --------------------------------------------------------------------------------------------------------------------
+cells:                      # spacing x rho x light x N
+  primary: "2.5 cm, dark, N = 2, rho in {0, 0.3, 0.6, 0.9}"      # 4 cells
+  sensitivity:
+    spacing: "1.5 and 4 cm, dark, N = 2, every rho"               # 8 cells
+    light_5klx_stress: "2.5 cm, 5 klx, N = 2, every rho"           # 4 cells
+    n1: "2.5 cm, dark, N = 1, every rho"                           # 4 cells
+    merge_0p3: "2.5 cm, dark, N = 2, merge distance 0.3 m, every rho; the primary cells' seeds (paired)"   # 4 cells
+  common_random_numbers: "a trial's draws depend on the seed base, the (spacing, light, N) group and the trial, not on rho"
+
+seeds:
+  trial_seed_base: 20264100  # SeedSequence([20264100, group, trial]); 20264xxx searched: unused in this repo and precision-relay's copied code
+  bootstrap_seed: 20264199
+  pilot_seed_base: 99990000  # throwaway; pilot only
+trials:
+  primary_per_cell: 1000     # 4 cells
+  sensitivity_per_cell: 300  # 20 cells
+  runtime_estimate: "10000 trials x 1.5-1.9 s (pilot) = about 5 CPU-hours, about 1.3 hours on 4 processes; about 100 MB of arrays"
+  parallel_processes: 4      # at most; peak memory per process recorded in REPRODUCIBILITY.md
+
+statistics:
+  ci: "95% percentile intervals from a trial-block bootstrap (2000 resamples of trials, bootstrap_seed)"
+
+# --------------------------------------------------------------------------------------------------------------------
+criteria:                   # proposed; judged on the primary cells
+  A1_agreement_rho0: >
+    At rho = 0, each pair (AB, AC, BC) agrees within 3 x sigma on >= 90% of zone-frames valid on all three, pooled
+    over all 15 scenes and trials. PASS if every pair's point estimate >= 0.90 (CIs reported). Also reported per
+    scene, per rho and per sensitivity cell.
+  A1_note: >
+    At rho = 0, pure Gaussian noise with honest sigma gives about 99.7% agreement within 3 sigma, so A1 mainly tests
+    geometry: alignment, parallax and zone footprints. On real data it will also test whether the reported sigma is
+    honest.
+  A2_disagreement_location: >
+    At rho = 0, disagreements concentrate at depth edges and close range: the disagreement rate in edge samples and in
+    close-range samples is each >= 2x the rate in 'elsewhere' samples, pooled over pairs, scenes and trials. PASS if
+    both ratios >= 2 and both CIs' lower bounds > 1. Absolute disagreement rates (with CIs) are reported for every
+    category (edge, close, near max, elsewhere) alongside the ratios, per pair too. If 'elsewhere' has zero
+    disagreements, its rate in the ratio is replaced by the upper 95% Wilson bound of that rate (the ratio is then a
+    lower bound).
+  A3_operating_point: "Descriptive, no pass / fail: the operating point (a), (b), (a+b) for every rho, pooled and per scene group, first vs all targets. RESULTS_A.md also reports the full pass / fail grid (size x window x targets, per rho) for (a), (b) and (a+b)."
+
+predictions:                # judged as stated; reported whatever they show
+  P1: "Agreement holds on flat matte targets at rho = 0: A1's rate on the flat group alone >= 0.90 for every pair."
+  P2: "Single-zone single-frame TC is unreliable: at size 1, window 1, rho = 0, tc_met fails (difference form)."
+  P3: "Frame windows recover it: at size 1 and rho = 0, some window <= 30 meets tc_met (difference form)."
+  P3_limitation: "Frames are modelled as independent. Real sensors likely have slowly varying (temporally correlated) errors, so the gain from frame windows may be smaller on hardware."
+  P4: "High rho makes the estimates look better: at rho = 0.9 the TC-estimated variances are about (1 - rho) = 0.1 of the true ones (the sensors look more precise than they are): the pooled median v_est / v_true (difference form, size 1, window 30) is lower at rho = 0.9 than at 0, for every sensor; and the rho = 0.9 pair agreement rate is >= that at rho = 0."
+
+# --------------------------------------------------------------------------------------------------------------------
+disclosures:                # things seen before the real run that bear on the outcome
+  - "Unit tests (noise-free): B and C reprojected onto A agree within 5 mm on a flat wall at 1 m; larger differences at 0.3 m; on the step target differences > 20 mm only in edge zones."
+  - "Unit test: misalignment estimates from 60 noisy frames of the wall spread 0.06-0.09 deg (sd over 20 seeds); the study calibrates on 300 frames."
+  - "Unit test: covariance-form TC on a flat target (constant truth) is unstable with heavy tails at small samples (at 30 samples the 99th percentile of |rel| is several times that with a varied truth) and converges at large samples."
+  - "Development check (one trial, step_100, rho 0, 30 frames, with a bug that swapped decision sizes 1 and 64): agreeing (unit, pair) counts 160 of 176 (size 1, window 30), 4958 of 5280 (size 1, window 1), 1 of 3 (size 64, window 30), 45 of 90 (size 64, window 1). Not used for any choice. The 90% agreement threshold (A1 and the grid's agreement_met) was set in the study document before this check was printed."
+  - "Pilot: timing and consistency checks only; no metric was computed or printed (see pilot section)."
+
+design_changes_before_the_run:
+  - "Reprojected value: along A's zone-centre ray assuming a locally perpendicular surface, not |p| (|p| was off by ~2% at the edge zones of a flat wall)."
+  - "Close range set to 0.40 m (was 0.30 m, below every reading of the 30 cm boards, which read 0.30-0.33 m radial). Decided before any metric was seen."
+  - "Near-max category uses the cell's light (was dark only)."
+
+pilot:
+  command: "python3 -m agreed_scene.run --pilot --jobs 4 --trials 50 (code fec1879)"
+  seeds: "throwaway base 99990000"
+  what_was_looked_at: "per cell: seconds, peak memory and pass / fail of the consistency checks; no metric computed or printed"
+  timing: "87-94 s per 50-trial cell dark, 75-76 s at 5 klx, 4 in parallel; peak memory 535-539 MB per worker, 655 MB children's peak"
+  checks: "all passed in all 20 cells: counts consistent, finite sums, covariance form only on depth-varied scenes, re-run trial identical, analysis identical after a CSV round trip, calibration finite"
+  merge_cells: "the merge-0.3 cells were added after the pilot; one of them ran 2 trials (code 7dc5ccd, throwaway seeds) to check that it runs and passes the consistency checks; no metric computed or printed"
+  observation: "at 5 klx some zones of the 1 m calibration wall never report in 300 frames (corner zones at the 1.0 m corner max range); they are dropped from the plane fit"
+
+approval_changes:           # the user's approval, 2026-09-30, applied before this file was committed
+  - "A1 approved; note added that pure noise gives ~99.7% at 3 sigma, so A1 mainly tests geometry, and on real data whether sigma is honest."
+  - "A2 approved; absolute disagreement rates for every category reported alongside the ratios; Wilson upper bound for a zero 'elsewhere' rate."
+  - "Operating point rule approved; the full pass / fail grid is reported in RESULTS_A.md."
+  - "Trials approved: 1000 per primary cell, 300 per sensitivity cell."
+  - "Covariance-form test worded as unstable with heavy tails at small samples, converging at large samples (the original premise overstated it)."
+  - "Sensitivity added: merge distance 0.3 m (2.5 cm, dark, N = 2, every rho, 300 trials); the 0.6 m value stated as unverified."
+  - "TC reported against two truths (full and own-error variance); tc_met judged on the full variance."
+  - "Limitation stated next to P3: independent frames; window gains may be smaller on hardware."
+  - "Disclosure: the 90% threshold was set before the development check was printed."

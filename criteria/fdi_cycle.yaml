@@ -1,0 +1,108 @@
+# AF-BB FAULT-MANAGEMENT CYCLE vs the soft-weighting arbiter. Committed before any run; no amendments after the run
+# starts; results final. Code: usecases/fdi.py (reuses usecases/gate.py, arbiter.py, blackbox2.py, blackbox.py, region.py
+# unchanged).
+usecase: fdi_cycle
+
+question: >
+  Does a full fault-management cycle (detect, isolate, exclude, monitor, recover) beat the soft-weighting arbiter, and
+  does it handle faults the arbiter can't, such as two cameras failing in the same region?
+
+setup: >
+  As the arbiter confirmation (criteria/arbiter_confirm.yaml, 8ca9128): cameras A (reference, 1x), B (5 cm left, 2x),
+  C (5 cm right, 1.5x); no confidence outputs; RA1 reprojection; drop-invalid fill rule; triple collocation (TC) on
+  8x8 regions (the frozen winsorized-EWMA estimator); change-triggered CNN scheduling on 8x8 tiles of each arm's own
+  fused image with the frozen tau_d; moving chair in every condition; RMSE over frames 10-39.
+
+seeds_note: >
+  By the user's instruction the arbiter confirmation's committed CNNs and trial seeds are REUSED, so both arms see
+  identical data and results compare across studies.
+seeds:
+  - {cnn: 20263001, trials: 20263101}
+  - {cnn: 20263002, trials: 20263102}
+  - {cnn: 20263003, trials: 20263103}
+trials_per_seed: 300
+
+arms:
+  arbiter: "the frozen confirmed design (gate.arbiter; k_arb); must reproduce the arbiter confirmation exactly in the shared conditions (regression check below)"
+  fdi-cycle:
+    nominal: "camera A alone (the arbiter's default), so the two arms differ only in how faults are handled"
+    detect_isolate: >
+      per 8x8 region, from the same TC variances as the arbiter. Camera A: isolated when v_A > k_arb v_B AND
+      v_A > k_arb v_C, the arbiter's statistic and factor exactly. Cameras B and C: the same statistic on variances
+      normalised by each camera's healthy TC level (Phase B calibration), n_X = v_X / v_X,ref: X is isolated when
+      n_X > k_bc n_Y for both others Y. If several cameras qualify, the one with the largest n_X. At most one camera
+      is excluded per region at a time.
+    why_not_k_arb_for_B_C: >
+      k_arb (about 0.87) was calibrated for raw v_A against the others, and A is the quietest camera. Camera B's
+      healthy variance is about 9x A's and 1.4x C's, so raw "B exceeds both others by k_arb" holds in almost every
+      healthy region-frame and B would be excluded nearly always. The normalised statistic removes the designed noise
+      difference; k_bc is calibrated with the same frozen procedure and target as k_arb.
+    exclude: >
+      fuse the remaining two cameras by inverse variance from their TC estimates (drop-invalid; at a pixel where
+      neither remaining camera is valid, the excluded camera's value). CNN noise input sqrt(1 / sum of precisions).
+    monitor: >
+      while a camera is excluded, the remaining pair's normalised disagreement d_YZ / (ref_Y + ref_Z) (d_YZ = the TC
+      estimator's winsorized EWMA of (Y - Z)^2 for that region) is compared with tau_YZ; above it, the region is
+      flagged "degraded" and outputs the remaining camera with the lower TC variance (if that camera is invalid at a
+      pixel, the other remaining camera; if both are invalid, the excluded camera). CNN noise input: that camera's
+      static-calibration std.
+    recover: "the excluded camera is readmitted after P = 10 consecutive frames in which its isolation condition does not hold"
+
+calibration: >
+  healthy data only, frozen procedure (static scene, seed 31, 200 trials, frames k >= 5): gate.calibrate unchanged
+  (k_arb, tau_d, static variances, TC levels). On the same data, each the 99th percentile of the per-frame max over
+  regions (1% per-frame target): k_bc = max over X in {B, C} of min over Y != X of n_X / n_Y; tau_pair[XY] =
+  d_XY / (ref_X + ref_Y) for each pair.
+
+conditions:        # faults level 16; moving chair in all
+  healthy: "no fault"
+  silent_A: "noise increase on all of A, frames 10-29"
+  sun_A: "sunlight on A's right half, s = 16, frames 10-29"
+  silent_B: "noise increase on all of B, frames 10-29"
+  silent_C: "noise increase on all of C, frames 10-29"
+  two_faults: "A's left third and B's right half (16 x g), frames 10-29, different regions (as the arbiter confirmation)"
+  double_same_region: "A's left third AND B's left third (each in its own image), level 16 each, frames 10-29: the same region at once"
+  intermittent_A: "noise increase on all of A, switching on/off in segments of 3-8 frames within frames 10-29, starting on (the project's intermittent schedule)"
+  recovery: >
+    noise increase on all of A in frames 10-19 only; the fault ends at frame 20. (A fault ending at frame 30, as in
+    silent_A, leaves 10 frames, fewer than P + 5 = 15, so readmission could not be measured there.)
+
+metrics:
+  rmse: "frames 10-39, all pixels; also pixels within 2 px (Chebyshev) of a TRUE depth edge vs interior; paired bootstrap 95% CIs over trials (1000 resamples, seed 1)"
+  region_faulted: "a region-frame has camera X faulted when X's fault adds noise to at least one pixel of the 8x8 region in that frame (B, C: a valid reprojected pixel)"
+  isolation_accuracy: >
+    region-frames with exactly one faulted camera X: fdi-cycle correct when X is the excluded camera; the arbiter's
+    analogue (A faults only) is the share of those region-frames switched. double_same_region: share of affected
+    region-frames where fdi-cycle excluded A or B, and the arbiter's switched share, reported.
+  frames_to_isolate: "per trial, single-camera fault conditions: first fault frame at which >= 50% of the faulted camera's affected regions exclude it (arbiter: are switched), minus the onset; never within the fault counted"
+  frames_to_readmit: "per trial: first frame at or after the fault's end at which no region excludes the faulted camera (arbiter: no region switched), minus the end frame; not by frame 39 counted"
+  false_exclusions: "healthy: excluded region-frames / all region-frames, frames 0-39 (arbiter: switched region-frames)"
+  flags: "double_same_region: flagged / affected region-frames (A and B both faulted in the region, frames 10-29); every other condition: flagged / all region-frames, frames 0-39"
+  flops: "estimated FLOPs per frame of each arm's checks (hand counts, fdi.flops_per_frame); wall-clock secondary"
+pass_rule: "point estimates pooled over 3 seeds x 300 trials; per-seed results reported"
+
+criteria:
+  - {id: F1-rmse, text: "fdi-cycle RMSE <= arbiter RMSE in every faulted condition (silent_A, sun_A, silent_B, silent_C, two_faults, double_same_region, intermittent_A, recovery), and <= 1.02x arbiter in healthy"}
+  - {id: F2-false-exclusions, text: "healthy: fdi-cycle excluded region-frames <= 1% of region-frames"}
+  - {id: F3-flag, text: "double_same_region: degraded flag on >= 90% of affected region-frames; flag rate <= 1% of region-frames in every other condition"}
+  - {id: F4-recovery, text: "recovery: A readmitted in every region within P + 5 = 15 frames of the fault ending, in >= 95% of trials"}
+  - {id: F5-intermittent, text: "intermittent_A: fdi-cycle RMSE <= arbiter RMSE"}
+
+regression_check: >
+  Not a criterion: in the six conditions shared with the arbiter confirmation (healthy, silent_A, sun_A, silent_B,
+  silent_C, two_faults) the arbiter arm's per-trial SSE must equal the arbiter confirmation's exactly.
+
+output: "results/fdi_calibration.json, results/fdi_seed<i>_<condition>.json, results/fdi.{json,md}; REPORT_FDI.md; then stop"
+
+prior_knowledge: >
+  Seen before this file was written: REPORT_ARBITER.md and REPORT_REGION.md on these exact seeds (the arbiter:
+  1.004x A alone healthy, 0.53-0.55x with A faulted, switches cluster at fault onsets, K3 failed on silent_C, 1.024).
+  The fdi-cycle and the new conditions (double_same_region, intermittent_A, recovery) have not been run on any data;
+  the new code has run only in unit tests (harness/tests/test_fdi.py) before this commit.
+
+# Pre-run note (committed before the calibration and the real run; not an amendment):
+dry_run: >
+  one dry run at code 3d3d8a3, `--run --dry --jobs 0:healthy,1:silent_A --trials 50` (the study's CNNs and trial
+  seeds; the arbiter's numbers on them are already public in REPORT_ARBITER.md). It printed timing (about 18 s per
+  condition for 50 trials) and the regression check only: arbiter per-trial SSE identical to the arbiter
+  confirmation: True, True. No fdi-cycle metric and no threshold was printed or saved.

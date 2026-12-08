@@ -1,0 +1,10 @@
+{
+ "cell": "b6_rho0.6_all",
+ "baseline": 0.06,
+ "rho": 0.6,
+ "mode": "all",
+ "trials": 100,
+ "seconds": 52.8541796207428,
+ "seed": 20265000,
+ "peak_rss_mb": 529
+}

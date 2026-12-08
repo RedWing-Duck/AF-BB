@@ -1,0 +1,126 @@
+# AF-BB PHASE C: agreement as arbiter and as a compute / model-update gate. FIRST PASS (seed 0, 300 trials).
+# Committed before any run of it; no amendments after the run starts; then stop for review.
+# Code: usecases/gate.py (reuses Phase B2's usecases/blackbox.py and blackbox2.py unchanged).
+usecase: agree_gate
+
+setting: >
+  Phase B2's sensors: cameras A (reference view, 1x noise), B (5 cm left, 2x), C (5 cm right, 1.5x); no confidence
+  outputs (depth only); B and C reprojected into A's view with the RA1 leak filter; drop-invalid fill rule; triple
+  collocation (TC) exactly as Phase B/B2 (winsorized pairwise EWMAs). Path, pose error (1 cm, 0.3 deg per frame),
+  40 frames at 10 Hz. Map renderer: tof.render of the known map (no chair) at A's estimated pose (the ToF
+  follow-up's renderer; already in AF-BB, see PROVENANCE.md). The CNN (tof.Denoiser, one per study, healthy-data
+  recipe) takes the arbiter's depth and a noise input; its compute is NOT fixed.
+
+arbiter:
+  default: "camera A alone"
+  switch: >
+    per tile, if TC's v_A > k_arb x v_B AND v_A > k_arb x v_C, that tile's output is TC fusion of the valid cameras
+    (drop-invalid rule, per-tile inverse-variance weights); re-evaluated every frame, so the tile returns to A as
+    soon as the condition clears.
+  k_arb: >
+    calibrated on healthy data for a 1% per-frame false-switch rate: the 99th percentile over healthy frames of
+    the per-frame max over tiles of min(v_A / v_B, v_A / v_C).
+  cnn_noise_input: "A tiles: sqrt(static variance of A); switched tiles: sqrt(1 / sum of TC precisions)"
+
+map:
+  representation: >
+    an image in A's view carried from frame to frame: the prediction P_k is the previous map image forward-warped
+    (tof_twosensor.warp_values, along its own geometry) from the previous to the current estimated pose; pixels
+    never rewritten (or warp holes) take the static map render at the current estimated pose. A tile can be
+    rewritten; a "rewritten" flag is carried by the same warp.
+  never_update: "P_k = the static map render at the current estimated pose (no memory)"
+  naive_update: "after every frame, all tiles are rewritten with the arbiter's raw fused depth"
+
+decision_table:   # per tile, per frame
+  sensors_disagree: "max over cameras of v_X / v_X,ref > tau_s (v_X,ref: TC's healthy levels, Phase B calibration)"
+  map_disagrees: "median over the tile's pixels of |arbiter depth - P_k| > tau_m"
+  a: "sensors agree with each other AND with the map: no CNN; output the arbiter's raw fused depth (the map is not output)"
+  b: >
+    sensors agree with each other but NOT with the map: run the CNN on the arbiter output. After M = 3 consecutive
+    such frames the world is taken to have changed: the CNN output is written into the map on that tile and the
+    counter restarts. Frames 1 to M-1 of a run (pending): CNN, no write.
+  c: "sensors disagree with each other (sensor fault): CNN on the arbiter output; the map is NOT updated; counter reset"
+  output_choice: >
+    the prompt says "output the map/fused raw depth" for (a); this design outputs the arbiter's raw fused depth
+    (as the skipped tiles of every earlier AF-BB phase), not the map, so an unmapped object that covers too little
+    of a tile to move its median is still in the output.
+
+methods:          # CNN input is always the arbiter's output, except always-on-A
+  always-on: "CNN on every tile, arbiter fusion, static map (reference)"
+  always-on-A: "CNN on every tile, camera A alone (for P6)"
+  change-triggered: >
+    CNN on tiles whose tile mean |arbiter_k - arbiter_k-1| (no warp, as the earlier studies) > tau_d; arbiter
+    raw depth elsewhere. tau_d = the median of that statistic over healthy tile-frames (about half the tiles, the
+    earlier studies' 50% budget). Frame 0: all tiles.
+  model-gate: >
+    CNN on tiles whose median |arbiter_k - warp(own previous output)| > tau_mg (forward model = own previous output
+    forward-warped along its own geometry to the current estimated pose, holes = current arbiter depth); no sensor
+    cross-check, no map. Frame 0: all tiles.
+  decision-table: "the full design above, with the updatable map"
+  dt-never: "ablation (i): decision table with the never-update map"
+  dt-naive: "ablation (ii): decision table with the naive-update map"
+  matched_compute: >
+    every method is also run at a budget equal to the decision-table's CNN usage in the same trial and frame
+    (K tiles): change-triggered@m = top-K by its frame-difference statistic; model-gate@m = top-K by its
+    model-disagreement statistic (with its own previous output); always-on@m = K random tiles (it has no
+    selection rule); dt-never@m and dt-naive@m = top-K by (their CNN tiles first, then their map-disagreement
+    statistic). The decision-table is its own matched version.
+
+thresholds: >
+  all calibrated on healthy data only, frozen procedure: healthy static scene (the map, no chair), seed 31, 200
+  trials, frames k >= 5 (k >= 6 for statistics that need a previous frame), no CNN. tau_s, tau_m and tau_mg are the
+  99th percentile of the per-frame max over tiles (1% per-frame false-alarm rate); tau_m uses the static map render;
+  tau_mg uses the previous frame's raw arbiter depth as the "previous output" (no CNN in the calibration run).
+  static variances and TC reference levels: Phase B's calibration (blackbox.calibrate).
+
+conditions:       # faults in frames 10-29, level 16 as Phase B/B2
+  healthy_static: "no fault; the world equals the map"
+  chair_moved: >
+    a 0.4 x 0.4 x 1.0 m chair (the moving-obstacle box, albedo 0.5) appears at frame 10 at D metres ahead of the camera's true
+    pose at frame 10 (D per trial variant, uniform 1.5-2.5 m, as the moving obstacle) and stays there (not in the map)
+  chair_moving: "the slow moving chair of every earlier phase (0.6 m/s across the view; never in the map)"
+  silent_A: "noise increase on all of A, 16 K_N / amplitude (not reported)"
+  silent_B: "noise increase on all of B, 16 K_N / amplitude"
+  sun_A: "sunlight on A's right half, s = 16 (no confidence output)"
+  silent_A_chair_moved: "silent_A and chair_moved at once"
+
+seed: {cnn: 20262601, trials: 20262701}      # new; none used before (precision-relay 20260925-20261803; AF-BB 20262001-20262503)
+cnn_training: "trained before the run with the follow-up recipe on healthy data; committed as models/tof_fu_cnn_s20262601.pt"
+trials: 300
+
+measures:
+  compute: >
+    CNN tile evaluations per frame (primary; mean over frames 0-39; always-on = 48); map tiles rewritten per frame;
+    estimated FLOPs per frame of the cheap checks and of one CNN tile (hand counts in gate.flops_estimate); wall-clock
+    of the robot-side estimator code only (TC, arbiter, map render, map warp/update, decision statistics, change and
+    model-gate statistics), timed separately from truth rendering and noise generation (secondary; numpy, batched).
+  accuracy: "depth RMSE over frames 10-39 in A's view; chair miss rate (a trial misses if on any frame the chair covers >= 20 px and the median error on it > 0.15 m)"
+  map: >
+    map error = RMSE of the prediction P_k (before the frame's write) against the true depth in A's view, all
+    pixels, per frame and over frames 10-39; frames to learn the moved chair = first frame k >= 10 at which the chair
+    covers >= 20 px and the median |P_k - truth| on its pixels <= 0.15 m, minus 10 (trials where the chair covers
+    < 20 px at frame 10 are excluded and counted); map corruption = map error vs the never-update ablation.
+  cis: "paired bootstrap 95% CIs over trials (1000 resamples, seed 1) for RMSE ratios; Wilson for proportions"
+pass_rule: "point estimates, seed 0 only (first pass)"
+
+criteria:
+  - {id: P1-healthy-static, text: "healthy_static: decision-table RMSE <= 1.05 x always-on AND decision-table CNN tile evaluations <= 60% of always-on's"}
+  - {id: P2-matched-compute, text: "every condition (all seven): decision-table RMSE <= change-triggered@m RMSE (change-triggered at the decision-table's compute)"}
+  - {id: P3-chair-learned, text: "chair_moved: the chair is learned into the decision-table's map within 10 frames of appearing in >= 95% of trials (with the chair visible at frame 10)"}
+  - {id: P4-no-map-corruption, text: "each sensor-fault condition (silent_A, silent_B, sun_A, silent_A_chair_moved): decision-table map RMSE <= 1.1 x dt-never map RMSE; dt-naive reported for contrast"}
+  - {id: P5-chair-misses, text: "every condition: decision-table chair miss rate <= always-on chair miss rate + 0.02"}
+  - {id: P6-arbiter, text: "always-on (arbiter) vs always-on-A: healthy_static RMSE <= 1.02x; each A-faulted condition (silent_A, sun_A, silent_A_chair_moved) RMSE <= 0.6x"}
+
+output: "results/gate_first_pass_<condition>.json, results/gate_first_pass.{json,md}; FIRST_PASS_GATE.md; then stop for review"
+
+prior_knowledge: >
+  Seen before this file was written: Phase B2 (REPORT_BLACKBOX.md): TC named the faulted camera in 98% of tile-frames;
+  TC fusion was about 0.5x A alone with A faulted and 1.12-1.24x A alone with B or C faulted; A alone was best when A
+  was healthy. That motivated the arbiter (A by default). The Phase C code has run only in unit tests
+  (harness/tests/test_gate.py, synthetic inputs) before this file was committed.
+
+# Pre-run note (committed before the real run; not an amendment to the design or criteria):
+smoke_test: >
+  one dry run, `--first-pass --dry --trials 2 --cnn-override 20262201` (Phase B's CNN, not the study CNN), to check
+  that calibration and all seven conditions execute. It prints timing only (calibration 148 s; about 7 s per
+  condition for 2 trials); no metrics or thresholds were printed or saved.

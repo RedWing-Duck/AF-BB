@@ -1,0 +1,10 @@
+{"k": {"box25": {"1": 3.088088102667856, "5": 3.0917479776039047, "15": 3.134843758723878}, "box15": {"1": 3.1006098977100693, "5": 3.099037217990831, "15": 3.144851378513665}, "row25": {"1": 2.896685100070974, "5": 2.8975411327128815, "15": 2.940756909923406}}, "cal_seconds": 15.2}
+/home/user/AF-BB/curiosity/box_edges/box_edges.py:158: RuntimeWarning: All-NaN slice encountered
+  v0, s0 = np.nanmedian(d["dist"][0, ..., 0]), np.nanmedian(d["sigma"][0, ..., 0])
+/home/user/AF-BB/curiosity/box_edges/box_edges.py:158: RuntimeWarning: All-NaN slice encountered
+  v0, s0 = np.nanmedian(d["dist"][0, ..., 0]), np.nanmedian(d["sigma"][0, ..., 0])
+/home/user/AF-BB/curiosity/box_edges/box_edges.py:158: RuntimeWarning: All-NaN slice encountered
+  v0, s0 = np.nanmedian(d["dist"][0, ..., 0]), np.nanmedian(d["sigma"][0, ..., 0])
+/home/user/AF-BB/curiosity/box_edges/box_edges.py:158: RuntimeWarning: All-NaN slice encountered
+  v0, s0 = np.nanmedian(d["dist"][0, ..., 0]), np.nanmedian(d["sigma"][0, ..., 0])
+{"k": {"box25": {"1": 3.088088102667856, "5": 3.0917479776039047, "15": 3.134843758723878}, "box15": {"1": 3.1006098977100693, "5": 3.099037217990831, "15": 3.144851378513665}, "row25": {"1": 2.896685100070974, "5": 2.8975411327128815, "15": 2.940756909923406}}, "cpu_seconds": {"box25": 369.4565134048462, "box15": 356.09877824783325, "row25": 210.61842894554138}, "wall_seconds": 252.4761610031128}

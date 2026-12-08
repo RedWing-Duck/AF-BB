@@ -1,0 +1,4 @@
+noise_ind affected px 4608000 withheld share 0.856 {'under': 0.0, 'over': 0.0, 'minr': 0.0, 'iso': 0.856}
+noise_cm affected px 4608000 withheld share 0.856 {'under': 0.0, 'over': 0.0, 'minr': 0.0, 'iso': 0.856}
+specular_ind affected px 673160 withheld share 0.482 {'under': 0.001, 'over': 0.0, 'minr': 0.0, 'iso': 0.482}
+scatter_ind affected px 461630 withheld share 0.443 {'under': 0.0, 'over': 0.0, 'minr': 0.0, 'iso': 0.443}

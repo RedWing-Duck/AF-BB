@@ -1,0 +1,5 @@
+/home/user/AF-BB/usecases/equal_count.py:195: RuntimeWarning: invalid value encountered in divide
+  gap0 = np.abs(read["S0"] - n0) / n0                                  # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/equal_count.py:227: RuntimeWarning: invalid value encountered in divide
+  gA = np.abs(read[nm] - nA) / nA; gB = np.abs(read[nm] - nB) / nB       # fractions of range
+EXIT 0 wall 906 s peak_rss 1104 MB cmd python3 -m usecases.equal_count --calibrate --dry

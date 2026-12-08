@@ -1,0 +1,59 @@
+{
+ "cell": "triangle_rho0",
+ "layout": "triangle",
+ "rho": 0.0,
+ "trials": 300,
+ "seed_base": 20264300,
+ "scenes": [
+  "board_white_30",
+  "board_white_50",
+  "board_white_100",
+  "board_white_150",
+  "board_white_200",
+  "board_gray_30",
+  "board_gray_50",
+  "board_gray_100",
+  "board_gray_150",
+  "board_gray_200",
+  "angled_50",
+  "angled_100",
+  "step_50",
+  "step_100",
+  "desk",
+  "angledh_50",
+  "angledh_100"
+ ],
+ "groups": [
+  "flat",
+  "angled_v",
+  "angled_h",
+  "step",
+  "desk"
+ ],
+ "arms": [
+  "perp",
+  "slope_data",
+  "slope_truth"
+ ],
+ "frames": 60,
+ "seconds": 1190.7539541721344,
+ "units_columns": [
+  "trial",
+  "arm",
+  "scene",
+  "zone",
+  "block",
+  "vA",
+  "vB",
+  "vC",
+  "tA",
+  "tB",
+  "tC",
+  "n",
+  "edge_truth",
+  "edge_data"
+ ],
+ "code_commit": "355b8ce755119c71c7b091dc24302fc0fc14ddbe",
+ "code_dirty": false,
+ "criteria_commit": "355b8ce755119c71c7b091dc24302fc0fc14ddbe"
+}

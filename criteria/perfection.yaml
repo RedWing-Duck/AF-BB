@@ -1,0 +1,82 @@
+# AF-BB PERFECTION TEST: how far is the arbiter from perfect? Committed before any run; no amendments after the run
+# starts; results final. Code: usecases/perfection.py (reuses usecases/gate.py, fdi.py, blackbox2.py, blackbox.py,
+# region.py unchanged).
+usecase: perfection
+
+question: >
+  How much of the arbiter's remaining error comes from imperfect fault-finding, how much from imperfect weighting, and
+  how much from noise and misalignment that no decision rule can remove?
+
+seeds_note: >
+  the fresh seeds pre-registered for sweep Part 2 and never used (Part 2 was skipped): CNNs trained with the follow-up
+  recipe on healthy data and committed before the run. The arbiter arm is therefore also an independent replication of
+  the arbiter confirmation.
+seeds:
+  - {cnn: 20263201, trials: 20263301}
+  - {cnn: 20263202, trials: 20263302}
+  - {cnn: 20263203, trials: 20263303}
+trials_per_seed: 300
+
+setup: >
+  the frozen arbiter exactly as in REPORT_ARBITER.md (final per REPORT_SWEEP.md): cameras A (reference, 1x), B (5 cm
+  left, 2x), C (5 cm right, 1.5x), no confidence outputs, RA1 reprojection, drop-invalid fusion, TC on 8x8 regions,
+  k_arb and tau_d from gate.calibrate (healthy, seed 31, 200 trials), change-triggered CNN scheduling on 8x8 tiles of each
+  arm's own fused image, moving chair in every condition.
+
+arms:             # the ladder; each rung removes one source of error
+  arbiter: "the frozen final design (gate.arbiter)"
+  oracle-region: >
+    identical to the arbiter except the switch decision: a region is switched exactly in the frames where at least one of
+    camera A's pixels in it is truly faulted (its fault adds noise there), and not otherwise. Switched regions use TC
+    fusion of the valid cameras with the TC estimates, as the arbiter. (Removes fault-finding and timing errors.)
+  oracle-pixel: "as oracle-region, but the switch is decided per pixel: exactly A's truly faulted pixels. (Removes the cost of deciding per region.)"
+  oracle-pixel-truew: >
+    as oracle-pixel, but switched pixels fuse the valid cameras with inverse TRUE noise variances: each camera's model
+    noise std at that pixel including any fault (B, C reprojected into A's view with the same reprojection; invalid
+    cameras dropped). Reprojection misalignment is not part of the true noise. (Removes weight-estimation error.)
+  error-oracle: >
+    blackbox2.ErrorOracle unchanged: per-pixel inverse-variance weights from each camera's actual squared error against
+    ground truth in A's view (EWMA at the relay's rate, current frame included), every pixel, no switching; includes
+    misalignment. An unrealizable floor.
+  context: "A-only (camera A alone); tc-always (TC fusion on every pixel)"
+  scope: >
+    like the arbiter, the oracle switches respond only to camera A's faults (the arbiter only ever leaves camera A); in
+    conditions where A is healthy (silent_B, silent_C) they never switch and equal A-only.
+  cnn_noise_input: "A pixels sqrt(static variance of A); fused pixels sqrt(1 / sum of the precisions used); error-oracle as in Phase B2"
+
+conditions: >
+  healthy, silent_A, sun_A, silent_B, silent_C, two_faults (as the arbiter confirmation) and intermittent_A, recovery (as
+  criteria/fdi_cycle.yaml). Faulted = all but healthy (7).
+
+metrics: >
+  per-pixel RMSE over frames 10-39 in A's view; separately for pixels within 2 px (Chebyshev) of a TRUE depth edge and
+  interior pixels; onset leak = RMSE over the first 3 fault frames (frames 10-12 in every condition); for arbiter,
+  oracle-region and oracle-pixel the switched fraction of A's truly faulted pixels (pixel-frames); arbiter healthy
+  switched region-frames. Ratios with paired bootstrap 95% CIs over trials (trial x condition units when pooled over the
+  7 faulted conditions; 1000 resamples, seed 1). Per seed reported.
+
+readings:         # pre-registered; reported per condition and pooled over the faulted conditions
+  G1-fault-finding: "arbiter / oracle-region. If <= 1.05 in every faulted condition: fault-finding is essentially solved"
+  G2-region: "oracle-region / oracle-pixel"
+  G3-weighting: "oracle-pixel / oracle-pixel-truew"
+  G4-floor: "oracle-pixel-truew / error-oracle (mostly misalignment and edges)"
+  largest_gap: "the conclusion names the gap with the largest pooled-faulted ratio (all pixels) as the largest remaining gap"
+
+replication_check:   # pass/fail, pooled over 3 seeds x 300 trials
+  - "healthy: arbiter RMSE <= 1.02 x A-only"
+  - "silent_A and sun_A (each): arbiter RMSE <= 0.6 x A-only"
+  - "healthy: arbiter switched region-frames <= 1%"
+
+output: "results/perfection_calibration.json, results/perfection_seed<i>_<condition>.json, results/perfection.{json,md}; REPORT_PERFECTION.md; REPRODUCIBILITY.md updated; then stop"
+
+prior_knowledge: >
+  Seen before this file was written: every earlier AF-BB report, in particular REPORT_ARBITER.md, REPORT_REGION.md,
+  REPORT_FDI.md and REPORT_SWEEP.md on the development seeds (20263001-3), where the error oracle was 1.13-1.35x better
+  than the arbiter and switches clustered at fault onsets. No arm has been run on these fresh seeds; the new code has run
+  only in unit tests (harness/tests/test_perfection.py) before this commit.
+
+# Pre-run note (committed before the calibration and the real run; not an amendment):
+smoke_test: >
+  one dry run, `--run --dry --jobs 0:healthy,0:silent_A --trials 2 --cnn-override 20263001` (a development-seed CNN, not
+  a study CNN), to check that every arm executes. It printed timing only (about 5 s per condition for 2 trials); no
+  metric or threshold was printed or saved.

@@ -1,0 +1,85 @@
+# VL53L5CX sensor parameters for simulation (zone8 mode)
+# Source: STMicroelectronics datasheet DS13754, Rev 13, September 2024
+#   https://www.st.com/resource/en/datasheet/vl53l5cx.pdf
+# Values marked "datasheet" are copied from the tables named.
+# Values marked "derived" are our own conversions; check before use.
+
+source:
+  document: DS13754
+  revision: 13
+  date: 2024-09
+  section_refs: "Tables 1, 2, 15, 20, 21; Sections 7.1.3, 7.2.1, 7.4"
+
+geometry:                       # datasheet, Table 2 (detection volume)
+  zones: [8, 8]                 # 64 zones; 4x4 mode also available
+  fov_horizontal_deg: 45
+  fov_vertical_deg: 45
+  fov_diagonal_deg: 65
+  zone_angle_deg: 5.625         # derived: 45 / 8
+  image_flipped: true           # datasheet 7.1.3: lens flips image horizontally and vertically;
+                                # zone 0 (bottom-left of SPAD array) sees top-right of scene
+  zone_order: row_major         # datasheet 7.1.2: zone IDs increment along a row first
+
+timing:                         # datasheet, Table 1 and Table 20 conditions
+  frame_rate_hz_8x8: 15         # all 8x8 accuracy/range specs are at 15 Hz continuous
+  frame_rate_hz_max: 60         # 4x4 mode maximum; 8x8 specs quoted at 15 Hz
+
+range:                          # datasheet, Table 1
+  min_mm: 20
+  max_mm: 4000
+
+# Maximum ranging distance, 8x8, continuous mode, 15 Hz (datasheet Table 20)
+# Based on 90% detection rate; target fills full FoV; no cover glass; 23 C.
+# Ambient 5 klx = 2 W/m^2 at 940 nm on target.
+max_range_mm_8x8:
+  white_88pct:
+    inner:  {dark_typ: 3500, dark_min: 2600, ambient5klx_typ: 1100, ambient5klx_min: 950}
+    corner: {dark_typ: 3100, dark_min: 1700, ambient5klx_typ: 1000, ambient5klx_min: 800}
+  gray_17pct:                   # measured 13% at 940 nm
+    inner:  {dark_typ: 1300, dark_min: 900, ambient5klx_typ: 800, ambient5klx_min: 600}
+    corner: {dark_typ: 1100, dark_min: 600, ambient5klx_typ: 650, ambient5klx_min: 400}
+
+# Range accuracy, continuous mode (datasheet Table 21)
+# Spec is a 2.7-sigma bound: 99.3% of measurements within it.
+accuracy_spec:
+  short_20_200mm_8x8_gray: {dark_mm: 15, ambient5klx_mm: 15}
+  long_201_4000mm_8x8:
+    white_88pct: {dark_pct: 5, ambient5klx_pct: 8}
+    gray_17pct:  {dark_pct: 5, ambient5klx_pct: 11}
+
+# derived: 1-sigma noise = spec / 2.7
+noise_sigma_derived:
+  short_20_200mm_mm: 5.6
+  long_201_4000mm_pct_of_range:
+    white_dark: 1.85
+    white_ambient5klx: 2.96
+    gray_dark: 1.85
+    gray_ambient5klx: 4.07
+
+detection:
+  detection_rate_basis: 0.90    # datasheet 7.2.1: max range specs assume 90% valid returns;
+                                # up to 10% of measurements may be outside spec near max range
+  multitarget_per_zone: true    # datasheet Features: multitarget detection in each zone
+  per_zone_outputs_note: "Status, signal, ambient, sigma, and target count come from the ULD driver (UM2884), not this datasheet."
+
+temperature:
+  range_offset_drift_mm_per_C: 0.05   # datasheet 7.4: typical, with periodic autocalibration
+  operating_C: [-30, 85]
+
+power:                          # datasheet Table 15, continuous mode, 4x4 or 8x8
+  continuous_mW: {2V8_1V8: 216, 2V8_2V8: 266, 3V3_3V3: 313}
+
+interface:                      # datasheet Table 1, Table 3
+  i2c_khz: [400, 1000]
+  i2c_address_8bit: 0x52
+  multi_sensor_addressing: "Hold other sensors' LPn low, set new address one at a time"
+
+emitter:
+  wavelength_nm: 940
+  laser_class: 1                # datasheet Section 9
+
+# Assumptions the datasheet does NOT cover (simulation must state its own choices):
+# - partial-zone targets and depth edges within a zone (datasheet targets fill 100% of FoV)
+# - glass, mirrors, specular surfaces, black absorbers
+# - interference between multiple VL53L5CX sensors
+# - behavior with cover glass (datasheet tests are without it)

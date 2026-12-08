@@ -1,0 +1,9 @@
+{
+ "criteria_commit": "eeb3c5f2f366fe34d82099f2fb8ff4f5eb77b0cc",
+ "code_commit": "a96d35ac8179f0dd4890c480e8343b58cb32943f",
+ "thresholds": {
+  "k_arb": 0.8601877934158587,
+  "static_A": 0.0006658713601078845,
+  "tau_d": 0.029921632963614293
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "cell": "b10_rho0",
+ "baseline": 0.1,
+ "rho": 0.0,
+ "mode": "eye",
+ "trials": 100,
+ "seconds": 53.56477451324463,
+ "seed": 20265000,
+ "peak_rss_mb": 528
+}

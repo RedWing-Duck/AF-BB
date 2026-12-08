@@ -1,0 +1,305 @@
+{
+ "criteria_commit": "8e4f8a9928a6838c96bfea1a54654b81db2dc289",
+ "code_commits": [
+  "47c8bb2528390e3aaa4192baf690635da9007610"
+ ],
+ "calibration": {
+  "criteria_commit": "8e4f8a9928a6838c96bfea1a54654b81db2dc289",
+  "code_commit": "8e4f8a9928a6838c96bfea1a54654b81db2dc289",
+  "thresholds": {
+   "static": {
+    "A": 0.0006602236554814974,
+    "B": 0.0036430007116565227,
+    "C": 0.003407719632090186
+   },
+   "tc_ref": {
+    "A": 0.00020381301298152057,
+    "B": 0.0017748905751445619,
+    "C": 0.0012365487062342892
+   },
+   "k_arb": 0.8678405553732529,
+   "tau_s": 11.273065658663434,
+   "tau_m": 0.11606638916557671,
+   "tau_mg": 0.19510111030625532,
+   "tau_d": 0.042500353492602644,
+   "k_bc": 2.9032551306010714,
+   "tau_pair": {
+    "ab": 4.708173304922327,
+    "ac": 4.9994642328864645,
+    "bc": 5.616194641046388
+   }
+  }
+ },
+ "outcome": [
+  {
+   "id": "F1-rmse",
+   "passed": false,
+   "detail": [
+    "silent_A: fdi/arbiter 1.061 (95% CI 1.058-1.063) <= 1.0",
+    "sun_A: fdi/arbiter 1.056 (95% CI 1.054-1.059) <= 1.0",
+    "silent_B: fdi/arbiter 1.172 (95% CI 1.161-1.184) <= 1.0",
+    "silent_C: fdi/arbiter 1.288 (95% CI 1.270-1.307) <= 1.0",
+    "two_faults: fdi/arbiter 1.081 (95% CI 1.076-1.085) <= 1.0",
+    "double_same_region: fdi/arbiter 0.992 (95% CI 0.992-0.993) <= 1.0",
+    "intermittent_A: fdi/arbiter 1.131 (95% CI 1.125-1.136) <= 1.0",
+    "recovery: fdi/arbiter 1.097 (95% CI 1.092-1.102) <= 1.0",
+    "healthy: fdi/arbiter 1.031 (95% CI 1.025-1.039) <= 1.02"
+   ]
+  },
+  {
+   "id": "F2-false-exclusions",
+   "passed": false,
+   "detail": [
+    "healthy: 52398 / 1728000 region-frames excluded = 0.03032 (95% CI 0.03007-0.03058) <= 0.01"
+   ]
+  },
+  {
+   "id": "F3-flag",
+   "passed": false,
+   "detail": [
+    "double_same_region: flagged 207091 / 323999 affected region-frames = 0.6392 (95% CI 0.6375-0.6408) >= 0.9",
+    "healthy: flag false positives 102 / 1728000 = 0.00006 <= 0.01",
+    "silent_A: flag false positives 135452 / 1728000 = 0.07839 <= 0.01",
+    "sun_A: flag false positives 44929 / 1728000 = 0.02600 <= 0.01",
+    "silent_B: flag false positives 1234 / 1728000 = 0.00071 <= 0.01",
+    "silent_C: flag false positives 3589 / 1728000 = 0.00208 <= 0.01",
+    "two_faults: flag false positives 73888 / 1728000 = 0.04276 <= 0.01",
+    "intermittent_A: flag false positives 64136 / 1728000 = 0.03712 <= 0.01",
+    "recovery: flag false positives 68665 / 1728000 = 0.03974 <= 0.01"
+   ]
+  },
+  {
+   "id": "F4-recovery",
+   "passed": false,
+   "detail": [
+    "recovery: A readmitted in every region within 15 frames of the fault ending in 840 / 900 trials = 0.9333 (95% CI 0.9151-0.9479) >= 0.95; not readmitted by frame 39 in 30"
+   ]
+  },
+  {
+   "id": "F5-intermittent",
+   "passed": false,
+   "detail": [
+    "intermittent_A: fdi/arbiter 1.131 (95% CI 1.125-1.136) <= 1.0"
+   ]
+  }
+ ],
+ "per_seed": [
+  [
+   {
+    "id": "F1-rmse",
+    "passed": false,
+    "detail": [
+     "silent_A: fdi/arbiter 1.054 (95% CI 1.049-1.060) <= 1.0",
+     "sun_A: fdi/arbiter 1.041 (95% CI 1.036-1.045) <= 1.0",
+     "silent_B: fdi/arbiter 1.206 (95% CI 1.190-1.221) <= 1.0",
+     "silent_C: fdi/arbiter 1.348 (95% CI 1.317-1.381) <= 1.0",
+     "two_faults: fdi/arbiter 1.086 (95% CI 1.078-1.093) <= 1.0",
+     "double_same_region: fdi/arbiter 0.997 (95% CI 0.996-0.999) <= 1.0",
+     "intermittent_A: fdi/arbiter 1.109 (95% CI 1.099-1.119) <= 1.0",
+     "recovery: fdi/arbiter 1.088 (95% CI 1.079-1.098) <= 1.0",
+     "healthy: fdi/arbiter 1.027 (95% CI 1.019-1.037) <= 1.02"
+    ]
+   },
+   {
+    "id": "F2-false-exclusions",
+    "passed": false,
+    "detail": [
+     "healthy: 15995 / 576000 region-frames excluded = 0.02777 (95% CI 0.02735-0.02820) <= 0.01"
+    ]
+   },
+   {
+    "id": "F3-flag",
+    "passed": false,
+    "detail": [
+     "double_same_region: flagged 69456 / 108000 affected region-frames = 0.6431 (95% CI 0.6402-0.6460) >= 0.9",
+     "healthy: flag false positives 3 / 576000 = 0.00001 <= 0.01",
+     "silent_A: flag false positives 44537 / 576000 = 0.07732 <= 0.01",
+     "sun_A: flag false positives 14568 / 576000 = 0.02529 <= 0.01",
+     "silent_B: flag false positives 331 / 576000 = 0.00057 <= 0.01",
+     "silent_C: flag false positives 1045 / 576000 = 0.00181 <= 0.01",
+     "two_faults: flag false positives 24521 / 576000 = 0.04257 <= 0.01",
+     "intermittent_A: flag false positives 21467 / 576000 = 0.03727 <= 0.01",
+     "recovery: flag false positives 22664 / 576000 = 0.03935 <= 0.01"
+    ]
+   },
+   {
+    "id": "F4-recovery",
+    "passed": false,
+    "detail": [
+     "recovery: A readmitted in every region within 15 frames of the fault ending in 279 / 300 trials = 0.9300 (95% CI 0.8954-0.9538) >= 0.95; not readmitted by frame 39 in 10"
+    ]
+   },
+   {
+    "id": "F5-intermittent",
+    "passed": false,
+    "detail": [
+     "intermittent_A: fdi/arbiter 1.109 (95% CI 1.099-1.119) <= 1.0"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "F1-rmse",
+    "passed": false,
+    "detail": [
+     "silent_A: fdi/arbiter 1.074 (95% CI 1.069-1.078) <= 1.0",
+     "sun_A: fdi/arbiter 1.070 (95% CI 1.066-1.074) <= 1.0",
+     "silent_B: fdi/arbiter 1.259 (95% CI 1.244-1.272) <= 1.0",
+     "silent_C: fdi/arbiter 1.331 (95% CI 1.304-1.359) <= 1.0",
+     "two_faults: fdi/arbiter 1.095 (95% CI 1.087-1.102) <= 1.0",
+     "double_same_region: fdi/arbiter 0.994 (95% CI 0.993-0.995) <= 1.0",
+     "intermittent_A: fdi/arbiter 1.152 (95% CI 1.143-1.160) <= 1.0",
+     "recovery: fdi/arbiter 1.110 (95% CI 1.102-1.117) <= 1.0",
+     "healthy: fdi/arbiter 1.025 (95% CI 1.016-1.034) <= 1.02"
+    ]
+   },
+   {
+    "id": "F2-false-exclusions",
+    "passed": false,
+    "detail": [
+     "healthy: 18194 / 576000 region-frames excluded = 0.03159 (95% CI 0.03114-0.03204) <= 0.01"
+    ]
+   },
+   {
+    "id": "F3-flag",
+    "passed": false,
+    "detail": [
+     "double_same_region: flagged 68651 / 108000 affected region-frames = 0.6357 (95% CI 0.6328-0.6385) >= 0.9",
+     "healthy: flag false positives 47 / 576000 = 0.00008 <= 0.01",
+     "silent_A: flag false positives 45718 / 576000 = 0.07937 <= 0.01",
+     "sun_A: flag false positives 15166 / 576000 = 0.02633 <= 0.01",
+     "silent_B: flag false positives 491 / 576000 = 0.00085 <= 0.01",
+     "silent_C: flag false positives 1331 / 576000 = 0.00231 <= 0.01",
+     "two_faults: flag false positives 24851 / 576000 = 0.04314 <= 0.01",
+     "intermittent_A: flag false positives 21383 / 576000 = 0.03712 <= 0.01",
+     "recovery: flag false positives 23196 / 576000 = 0.04027 <= 0.01"
+    ]
+   },
+   {
+    "id": "F4-recovery",
+    "passed": false,
+    "detail": [
+     "recovery: A readmitted in every region within 15 frames of the fault ending in 279 / 300 trials = 0.9300 (95% CI 0.8954-0.9538) >= 0.95; not readmitted by frame 39 in 9"
+    ]
+   },
+   {
+    "id": "F5-intermittent",
+    "passed": false,
+    "detail": [
+     "intermittent_A: fdi/arbiter 1.152 (95% CI 1.143-1.160) <= 1.0"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "F1-rmse",
+    "passed": false,
+    "detail": [
+     "silent_A: fdi/arbiter 1.054 (95% CI 1.049-1.059) <= 1.0",
+     "sun_A: fdi/arbiter 1.057 (95% CI 1.052-1.062) <= 1.0",
+     "silent_B: fdi/arbiter 1.086 (95% CI 1.066-1.111) <= 1.0",
+     "silent_C: fdi/arbiter 1.213 (95% CI 1.180-1.249) <= 1.0",
+     "two_faults: fdi/arbiter 1.063 (95% CI 1.056-1.071) <= 1.0",
+     "double_same_region: fdi/arbiter 0.987 (95% CI 0.986-0.988) <= 1.0",
+     "intermittent_A: fdi/arbiter 1.129 (95% CI 1.121-1.139) <= 1.0",
+     "recovery: fdi/arbiter 1.092 (95% CI 1.084-1.101) <= 1.0",
+     "healthy: fdi/arbiter 1.039 (95% CI 1.027-1.053) <= 1.02"
+    ]
+   },
+   {
+    "id": "F2-false-exclusions",
+    "passed": false,
+    "detail": [
+     "healthy: 18209 / 576000 region-frames excluded = 0.03161 (95% CI 0.03116-0.03207) <= 0.01"
+    ]
+   },
+   {
+    "id": "F3-flag",
+    "passed": false,
+    "detail": [
+     "double_same_region: flagged 68984 / 107999 affected region-frames = 0.6387 (95% CI 0.6359-0.6416) >= 0.9",
+     "healthy: flag false positives 52 / 576000 = 0.00009 <= 0.01",
+     "silent_A: flag false positives 45197 / 576000 = 0.07847 <= 0.01",
+     "sun_A: flag false positives 15195 / 576000 = 0.02638 <= 0.01",
+     "silent_B: flag false positives 412 / 576000 = 0.00072 <= 0.01",
+     "silent_C: flag false positives 1213 / 576000 = 0.00211 <= 0.01",
+     "two_faults: flag false positives 24516 / 576000 = 0.04256 <= 0.01",
+     "intermittent_A: flag false positives 21286 / 576000 = 0.03695 <= 0.01",
+     "recovery: flag false positives 22805 / 576000 = 0.03959 <= 0.01"
+    ]
+   },
+   {
+    "id": "F4-recovery",
+    "passed": false,
+    "detail": [
+     "recovery: A readmitted in every region within 15 frames of the fault ending in 282 / 300 trials = 0.9400 (95% CI 0.9072-0.9617) >= 0.95; not readmitted by frame 39 in 11"
+    ]
+   },
+   {
+    "id": "F5-intermittent",
+    "passed": false,
+    "detail": [
+     "intermittent_A: fdi/arbiter 1.129 (95% CI 1.121-1.139) <= 1.0"
+    ]
+   }
+  ]
+ ],
+ "regression": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "rmse": {
+  "healthy": {
+   "arbiter": 0.021022911194389232,
+   "fdi": 0.021685120893979663
+  },
+  "silent_A": {
+   "arbiter": 0.16047439620151668,
+   "fdi": 0.1702293573794106
+  },
+  "sun_A": {
+   "arbiter": 0.10567139609062895,
+   "fdi": 0.11161112222194822
+  },
+  "silent_B": {
+   "arbiter": 0.021105815106148527,
+   "fdi": 0.02474493019528059
+  },
+  "silent_C": {
+   "arbiter": 0.021441035106280343,
+   "fdi": 0.027625352660766902
+  },
+  "two_faults": {
+   "arbiter": 0.10361769844475167,
+   "fdi": 0.11196628568109623
+  },
+  "double_same_region": {
+   "arbiter": 0.19873359374290636,
+   "fdi": 0.1972239625662073
+  },
+  "intermittent_A": {
+   "arbiter": 0.12958823943934875,
+   "fdi": 0.14651857512096056
+  },
+  "recovery": {
+   "arbiter": 0.12507448436928922,
+   "fdi": 0.13721734257649482
+  }
+ }
+}

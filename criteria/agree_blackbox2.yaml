@@ -1,0 +1,78 @@
+# AF-BB PHASE B2: corrected black-box design. Committed before any run of it; frozen; no amendments after
+# the run starts; results are final whatever they show. 3 NEW seeds x 300 trials. Code: usecases/blackbox2.py,
+# which reuses usecases/blackbox.py (Phase B) unchanged.
+usecase: agree_blackbox2
+base: "criteria/agree_blackbox.yaml (Phase B, commit 1e4480e): everything not listed under changes is kept"
+
+changes_from_phase_b:   # only these
+  fill_rule: >
+    where a camera has no valid reprojection at a pixel, that camera is dropped at that pixel and the remaining
+    valid cameras are fused (weights renormalised over them); if only one camera is valid (A is always valid),
+    it is used as is. Applied in every method's fusion step: equal = mean of the valid cameras; static =
+    inverse-variance over the valid cameras with the static variances; tc-3 = triple collocation's per-tile
+    inverse-variance weights renormalised per pixel over the valid cameras. agree-2 and grubbs-2 (A, B) already
+    fuse to A alone where B is invalid (Phase B's input holds A's value there, which gives A + A), i.e. they
+    already follow this rule; their code is unchanged. The variance estimators (triple collocation's pairwise
+    EWMAs, agreement, Grubbs) keep Phase B's inputs unchanged (B and C hold A's value where invalid).
+  oracle: >
+    redefined: per-pixel inverse-variance weights from each camera's ACTUAL squared error against the ground
+    truth in A's view (so it includes reprojection error), EWMA over frames at the relay estimator's per-frame
+    rate (a_n = 1 - 0.98^64, the same window as agreement fusion and triple collocation), updated with the
+    current frame where the camera is valid (so it partly sees the current noise draw), floored at 1e-6 m^2;
+    fill rule as above. CNN noise input: sqrt(1 / sum of the valid weights). Reported as a reference, NOT a
+    strict bound.
+  new_baselines:
+    A-only: "camera A alone (fused = A); CNN noise input sqrt(static variance of A)"
+    B-only, C-only: >
+      that camera alone in A's view where it has a valid reprojection, A's value elsewhere (no other data exists
+      there); CNN noise input sqrt(its static variance), A's where invalid. Used only for best-hindsight.
+    best-hindsight: >
+      best single camera in hindsight: per trial, the lowest per-trial squared error (frames 10-29) of A-only,
+      B-only and C-only, chosen after the fact; RMSE from the sum of those per-trial minima.
+  all_single_camera_runs: "same pipeline as every method: change-triggered scheduling on its own image, CNN on 24 of 48 tiles, raw depth on skipped tiles"
+
+kept_from_phase_b: >
+  sensors with no confidence output (fusion sees depth only); cameras A (1x), B (2x, 5 cm left), C (1.5x, 5 cm
+  right) with reprojection and the RA1 leak filter; conditions healthy, silent_A, silent_B, silent_C, sun_A,
+  intermittent_B, two_faults (level 16); methods equal, static (frozen calibration: seed 31, 200 healthy trials),
+  agree-2, grubbs-2, tc-3; the CNN noise input of those methods; triple collocation's named-camera rule and its
+  healthy reference levels (same calibration run); scheduling; metrics; bootstrap.
+
+seeds:          # new; none used before (precision-relay 20260925-20261803; AF-BB 20262001-20262301)
+  - {cnn: 20262401, trials: 20262501}
+  - {cnn: 20262402, trials: 20262502}
+  - {cnn: 20262403, trials: 20262503}
+cnn_training: "trained before the run with the follow-up recipe on healthy data; committed as models/tof_fu_cnn_s<seed>.pt before the run"
+trials_per_seed: 300
+
+metrics: >
+  per-pixel RMSE over frames 10-29 in A's view; ratios with 95% paired bootstrap CIs over trials (1000
+  resamples, seed 1). Fault isolation (C3) exactly as Phase B's B3: on tile-frames of frames 10-29 in the
+  single-camera fault conditions (silent_A, silent_B, silent_C, sun_A, intermittent_B) where the faulted camera
+  is actually faulted, triple collocation names the camera with the largest v_X / v_X,ref; Wilson 95% CI.
+pass_rule: "point estimates pooled over 3 seeds x 300 trials; per-seed results and CIs reported for every criterion"
+
+criteria:
+  - {id: C1-faults, text: "every faulted condition (silent_A, silent_B, silent_C, sun_A, intermittent_B, two_faults; A faulted included): tc-3 RMSE <= 0.8 x equal AND <= 0.9 x static"}
+  - {id: C2-healthy, text: "healthy: tc-3 RMSE <= 1.05 x static"}
+  - {id: C3-isolation, text: "tc-3 names the faulted camera in >= 90% of tile-frames during single-camera faults (pooled over the five single-camera conditions)"}
+  - {id: C4-two-faults, text: "two_faults: tc-3 RMSE <= agree-2 RMSE"}
+  - {id: C5-vs-A-alone, text: "every condition (all seven): tc-3 RMSE <= A-only RMSE (fusion must beat the single reference camera)"}
+  - {id: C6-report, text: "no pass/fail: tc-3 RMSE ratio to the error oracle and to best-hindsight, every condition"}
+
+output: "results/blackbox2_seed<i>_<condition>.json, results/blackbox2.{json,md}; REPORT_BLACKBOX.md; then stop for review"
+
+prior_knowledge: >
+  Seen before this file was written (disclosed): the Phase B first pass (FIRST_PASS_BLACKBOX.md; seed CNN
+  20262201 / trials 20262301) and its post-hoc raw-fusion diagnostic (diagnostics/blackbox_posthoc.log, 50
+  trials of that seed, no CNN). In it: ~13% of pixels have B or C invalid (about 55% under a silent fault on B);
+  with the old fill rule those pixels carried 92-94% of tc-3's squared error when A was faulted; A alone had raw
+  RMSE 0.0245 m healthy vs tc-3 0.0227 m. The new rules were chosen by the user from that report. The new code
+  (fill rule, error oracle, single-camera baselines) has run only in unit tests (harness/tests/test_blackbox2.py,
+  synthetic images) before this file was committed.
+
+# Pre-run note (committed before the real run; not an amendment to the design or criteria):
+smoke_test: >
+  one dry run, `--run --dry --trials 2 --cnn-override 20262201` (Phase B's CNN, not a B2 study CNN), to check
+  that calibration and all seven conditions execute. It prints timing only (calibration 24 s; about 7 s per
+  condition for 2 trials); no metrics were printed or saved.

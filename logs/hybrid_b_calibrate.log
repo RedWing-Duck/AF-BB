@@ -1,0 +1,5 @@
+/home/user/AF-BB/usecases/tof_twosensor.py:124: RuntimeWarning: invalid value encountered in cast
+  u = np.rint(-q[..., 1] / xs * O.F_PIX + W / 2 - 0.5).astype(int)
+/home/user/AF-BB/usecases/tof_twosensor.py:125: RuntimeWarning: invalid value encountered in cast
+  v = np.rint(-q[..., 2] / xs * O.F_PIX + H / 2 - 0.5).astype(int)
+calibration 162 s

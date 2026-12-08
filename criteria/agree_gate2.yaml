@@ -1,0 +1,84 @@
+# AF-BB PHASE C2: arbiter + compute gate with motion-corrected reuse. FIRST PASS (new seed, 300 trials).
+# Committed before any run of it; frozen; no amendments after the run starts; then stop for review.
+# Code: usecases/gate2.py (reuses usecases/gate.py and Phase B/B2 code unchanged).
+usecase: agree_gate2
+base: "criteria/agree_gate.yaml (Phase C, commit ee3c50f): everything not listed under changes is kept"
+
+kept_from_phase_c: >
+  cameras A (reference, 1x), B (5 cm left, 2x), C (5 cm right, 1.5x); no confidence outputs; drop-invalid fill rule;
+  triple collocation; the arbiter (camera A by default, a tile switches to TC fusion when v_A > k_arb v_B and
+  v_A > k_arb v_C); the frozen healthy calibration (gate.calibrate: seed 31, 200 trials; k_arb, tau_s, tau_m, tau_d;
+  it is deterministic, so the thresholds equal Phase C's); the scene, path, pose error and fault model (faults in
+  frames 10-29, level 16); the CNN noise input; change-triggered as in Phase C; RMSE over frames 10-39; FLOP counting
+  (gate.flops_estimate). The Phase C naive and never-update map results stay the record; they are not re-run.
+
+changes_from_phase_c:   # only these
+  reuse: >
+    in the decision table, a tile where the sensors agree with each other (TC: max_X v_X / v_X,ref <= tau_s) AND
+    with the static map (tile median |arbiter - static render| <= tau_m) outputs the previous frame's output
+    forward-warped by the robot's estimated motion (tof_twosensor.warp_values along the previous output's own
+    geometry, from the previous to the current estimated pose of A; warp holes take the current arbiter depth),
+    instead of raw depth. The previous output on such a tile is itself the last CNN evaluation carried forward by
+    successive warps (chained), since every tile starts with a CNN evaluation at frame 0.
+  refresh: >
+    every tile gets a fresh CNN evaluation at least every N frames: an agreeing tile whose last CNN evaluation was
+    N frames ago is evaluated (so it is reused on at most N - 1 consecutive frames). N in {4, 8, 16}, all three run
+    and reported.
+  no_map_updating: "the map is the static render at A's estimated pose, used only for the agreement check; nothing is written"
+  cnn_tiles: >
+    sensors disagree (c) or sensors agree but not with the map (b): CNN on the arbiter output that frame (as Phase C);
+    refresh: CNN; otherwise reuse. Frame 0: CNN everywhere.
+  metrics_dropped: "chair-miss metric dropped"
+  conditions: "the chair-moved variants dropped; the moving chair kept; silent_A with the moving chair added"
+
+methods:
+  always-on: "CNN on every tile, arbiter fusion"
+  always-on-A: "CNN on every tile, camera A alone (for G4)"
+  change-triggered: "as Phase C: CNN on tiles whose tile mean |arbiter_k - arbiter_k-1| > tau_d, raw arbiter depth elsewhere"
+  dt-reuse-N4, dt-reuse-N8, dt-reuse-N16: "the decision table with reuse and refresh period N"
+  keyframe-N4, keyframe-N8, keyframe-N16: >
+    deep-feature-flow-style baseline: CNN on every tile on keyframes (frames k with k mod N = 0), and on the frames
+    in between the previous frame's output forward-warped by the estimated motion (same warp, holes = current
+    arbiter depth); no sensor or map checks.
+
+conditions:       # faults in frames 10-29
+  healthy_static: "no fault; the world equals the map"
+  chair_moving: "the slow moving chair of every earlier phase (never in the map)"
+  silent_A: "noise increase on all of A, 16 K_N / amplitude (not reported)"
+  silent_B: "noise increase on all of B, 16 K_N / amplitude"
+  sun_A: "sunlight on A's right half, s = 16 (no confidence output)"
+  silent_A_chair_moving: "silent_A and the moving chair at once"
+
+seed: {cnn: 20262801, trials: 20262901}      # new; none used before (precision-relay 20260925-20261803; AF-BB 20262001-20262701)
+cnn_training: "trained before the run with the follow-up recipe on healthy data; committed as models/tof_fu_cnn_s20262801.pt"
+trials: 300
+
+measures: >
+  depth RMSE over frames 10-39 in A's view; paired bootstrap 95% CIs over trials (1000 resamples, seed 1). CNN tile
+  evaluations per frame (mean over frames 0-39; always-on = 48) and estimated FLOPs per frame for every method
+  (Phase C's hand counts for the checks, one warp of the previous output = 0.15 MFLOP, plus CNN tiles x 1.41 MFLOP);
+  decision-table case shares; wall-clock of the robot-side code (secondary).
+pass_rule: "point estimates, this seed only (first pass)"
+
+criteria:
+  - {id: G1-healthy, text: "healthy_static: for at least one N in {4, 8, 16}, dt-reuse-N RMSE <= 1.05 x always-on AND its CNN tile evaluations <= 40% of always-on's (both for the same N)"}
+  - {id: G2-vs-keyframe-reuse, text: "every condition and every N: dt-reuse-N RMSE <= keyframe-N RMSE (the fault-aware gate must beat plain reuse at the same N)"}
+  - {id: G3-faults, text: "every fault condition (silent_A, silent_B, sun_A, silent_A_chair_moving) and every N: dt-reuse-N RMSE <= 1.05 x always-on"}
+  - {id: G4-arbiter, text: "always-on (arbiter) vs always-on-A: healthy_static <= 1.02x; each A-faulted condition (silent_A, sun_A, silent_A_chair_moving) <= 0.6x"}
+interpretation: >
+  G1 says "for at least one pre-registered N"; G2 and G3 do not, so they must hold for every N. Reported per N in
+  any case.
+
+output: "results/gate2_first_pass_<condition>.json, results/gate2_first_pass.{json,md}; FIRST_PASS_GATE2.md; then stop for review"
+
+prior_knowledge: >
+  Seen before this file was written: Phase C (FIRST_PASS_GATE.md, seed CNN 20262601 / trials 20262701). Always-on
+  0.0191 m vs raw-depth decision table 0.0253 m on healthy frames; the decision table used 0.08 CNN tiles per frame
+  there, and 26 / 13 tiles under silent_A / silent_B; the arbiter was 1.000x A alone healthy and 0.48-0.56x with A
+  faulted. The Phase C2 code has run only in unit tests (harness/tests/test_gate2.py) before this file was committed.
+
+# Pre-run note (committed before the real run; not an amendment to the design or criteria):
+smoke_test: >
+  one dry run, `--first-pass --dry --trials 2 --cnn-override 20262601` (Phase C's CNN, not the study CNN), to check
+  that calibration and all six conditions execute. It prints timing only (calibration 146 s; about 7 s per condition
+  for 2 trials); no metrics or thresholds were printed or saved.

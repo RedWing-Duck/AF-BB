@@ -1,0 +1,7 @@
+[seed 0] healthy: 136 s
+[seed 0] silent_A: 134 s
+[seed 0] sun_A: 136 s
+[seed 0] silent_B: 136 s
+[seed 0] silent_C: 136 s
+[seed 0] two_faults: 138 s
+[seed 0] double_same_region: 142 s

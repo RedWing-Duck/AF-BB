@@ -1,0 +1,114 @@
+# AF-BB VALIDITY OUTPUT vs VOTING. Committed before any run; no amendments after the run starts; results final.
+# Code: usecases/validity.py (commit 710690f; reuses premium.py, hybrid.py, hybrid_b.py unchanged).
+usecase: validity
+
+question: >
+  With a validity output, does the arbiter offer a better trade-off than standard 2-of-3 voting, meaning more coverage at
+  the same silent error rate?
+
+setup: >
+  REPORT_HYBRID_B.md's setup exactly (criteria/premium_arbiter_b.yaml, final 5f8f2a0): the premium model and parameters
+  (the values quoted from SICK document 8027550; the user states they were checked against the document, which this
+  environment cannot read), the 30 Hz clock (faults in frames 15-44, metrics over 15-44), the 13 conditions, the cheap
+  camera model, the same random draws in the same order, the third premium camera P3 from its own generator. Two triples:
+  cheap (A, B, C) and premium (P1, P2, P3 in the cheap layout, A's pose / 5 cm left / 5 cm right). The premium triple uses
+  the interference catch fraction f0 only (REPORT_HYBRID_B.md's primary). All arms output raw depth (no CNN).
+
+seeds_note: "REPORT_HYBRID_B.md's seeds (the premium study's trial seeds), by the user's instruction"
+seeds:
+  - {cnn: 20263401, trials: 20263501}
+  - {cnn: 20263402, trials: 20263502}
+  - {cnn: 20263403, trials: 20263503}
+trials_per_seed: 300
+
+regression_check: >
+  per-trial rows (every metric) equal to results/hybrid_b_seed<i>_<condition>.json, all 39 files, for premium-single,
+  premium-dual-f0/f50/f100, cheap-A, cheap-arbiter, cheap-vote-t50 (= cheap-triple-vote), premium-triple-ref (-f0),
+  premium-triple-arbiter (-f0), premium-vote-t50 (= premium-triple-vote-f0). Recorded per file; reported.
+
+arms:             # per triple
+  ref: "the reference camera alone (cheap-A; premium-triple-ref: P1's safety-valid pixels, stops on a P1 camera-level error)"
+  vote-t: "median of the valid cameras, used only if >= 2 valid cameras agree within t; t = 25, 50, 100, 200 mm (t = 50 mm is REPORT_HYBRID_B.md's vote)"
+  arbiter: "the frozen arbiter exactly as in REPORT_HYBRID_B.md (cheap: gate.arbiter, k 0.8602; premium: k_3P 42.38, P1 where valid and not switched, else TC-weighted fusion of the valid cameras)"
+  arbiter-validity-t: >
+    the arbiter's output plus a validity output, tau_v = 25, 50, 100, 200 mm.
+    Pixel validity. Per 8x8 region, the isolated camera: A if the frozen switch test fires (v_A > k v_B and v_A > k v_C);
+    otherwise B (or C) if the same test with the same k fires for it (both: the one with the larger variance); otherwise
+    none. The cameras the arbiter trusts at a pixel, and the rule: (i) output fused (A isolated, or A unusable at the
+    pixel): the usable ones of B, C -- invalid if neither is usable, or if both are and they differ by more than tau_v;
+    (ii) B or C isolated: A and the other one -- invalid if the other is usable and differs from A by more than tau_v;
+    (iii) no camera isolated ("no camera can be isolated"): invalid if at least two cameras are usable and no two of them
+    agree within tau_v ("all three disagree"; with two usable cameras, the pair disagrees).
+    Camera-level flag. Camera c's frame is 'high' when its TC variance exceeds k_c x ref_c in >= 50% of the 48 regions;
+    the camera is flagged after 3 consecutive high frames and unflagged after 3 consecutive frames that are not high
+    (counting from frame 5, after the TC warm-up). A flagged camera is unusable: dropped from the output (the arbiter's
+    rule with the remaining cameras) and from the trusted sets. Fewer than two unflagged cameras: 'degraded', the system
+    stops for that frame (availability). The TC statistic itself is the frozen one (it keeps every camera's values).
+    Usable = valid (premium: safety map and reprojection; cheap: reprojection) and not flagged.
+  baselines: "premium-single, premium-dual-f0/f50/f100 (regression check; reported)"
+
+calibration: >
+  the frozen procedure on hybrid_b.calibrate's healthy data exactly (static scene, seed 31, 200 trials, the 30 Hz clock,
+  120 frames, the same generators and draws), per triple: ref_c = mean TC variance of camera c over region-frames k >= 5;
+  k_c = 99th percentile over the 200 calibration trials of each trial's maximum, over cameras and frames k >= 5, of the
+  3-frame running minimum of the 24th largest of the 48 regional ratios v_c / ref_c -- i.e. the smallest factor that flags
+  a camera in about 1% of healthy calibration trials (W2's unit). k_cheap (0.8602) and k_3P (42.38) are REPORT_HYBRID_B.md's;
+  k_3P is recomputed on the same data and must be equal. Committed as results/validity_calibration.json before the run.
+
+metrics: >
+  as REPORT_HYBRID_B.md (premium.metrics, frames 15-44): silent error rate (usable pixels with |error| > 50 mm / usable
+  pixels), coverage (usable pixels / pixels of operating frames), availability, RMSE on usable pixels (edge / interior),
+  handled share and time to detect; camera flags per trial: the first frame >= 15 at which the reference camera (A / P1) is
+  flagged, whether any camera is flagged in frames 5-59, flagged frames per camera in 15-44, degraded frames. Pooled
+  trade-off points: silent error rate and coverage pooled over the POOL conditions (trial x condition units). Paired
+  bootstrap 95% CIs over trials (1000 resamples, seed 1); per seed reported; point estimates decide.
+pool: >
+  the independent silent-fault and camera-level-fault conditions: noise_ind, specular_ind, scatter_ind, contamination,
+  internal (noise_ind_rel, a sensitivity, is not pooled).
+
+tradeoff_sweep: >
+  arbiter-validity at tau_v 25, 50, 100, 200 mm and the vote at 25, 50, 100, 200 mm; silent error rate and coverage per
+  condition and pooled; plots of coverage against silent error rate, one curve per method, per triple (pooled:
+  results/validity_tradeoff.png; per condition: results/validity_tradeoff_<triple>_conditions.png), with the plain arbiter
+  and the reference camera as single points.
+
+criteria:         # each evaluated separately for the cheap and the premium triple (W1-cheap, W1-premium, ...)
+  - id: W1
+    text: >
+      pooled over POOL: take the tau_v whose arbiter-validity silent error rate is closest (absolute difference) to the
+      50 mm vote's; arbiter-validity coverage at that tau_v >= 1.05 x the 50 mm vote's coverage
+  - id: W2
+    text: >
+      the reference camera (A / P1) is flagged within 3 frames of onset (first flag at a frame k with 0 <= k - 15 <= 3;
+      the 3-frame rule makes k = 17 the earliest) in >= 95% of contamination trials AND >= 95% of internal (frozen-image)
+      trials (each condition separately); AND in healthy, trials in which any camera is flagged at any frame 5-59 <= 1%
+  - id: W3
+    text: "healthy: arbiter-validity RMSE (usable pixels) at W1's tau_v <= 1.02 x its own reference camera's (all tau_v reported)"
+  - id: W4
+    text: >
+      reported: whether any arbiter-validity setting lies above the vote's curve (pooled over POOL) -- its coverage exceeds
+      the vote curve's coverage at its silent error rate (the vote points sorted by silent rate, joined linearly, flat beyond
+      the last point; below the vote's lowest silent rate, only if it beats that point's coverage). The report states
+      plainly if none does.
+
+outputs: "results/validity_calibration.json, validity_seed<i>_<condition>.json, validity.{json,md}, validity_tradeoff*.png; REPORT_VALIDITY.md; then stop"
+
+limitations: >
+  as REPORT_PREMIUM.md §9, REPORT_HYBRID.md §8 and REPORT_HYBRID_B.md §9 (simulation; 64 x 48, where the premium's
+  isolated-pixel rule flags edge and halo pixels; undocumented diagnostic coverage; no systematic error in the cheap model;
+  no edge flying pixels; single fault magnitudes; independent faults always on the reference camera; k_3P = 42 from the
+  premium systematic-error model). The flag calibration uses the static healthy scene; the study's scenes include the
+  moving obstacle, so the healthy false-flag rate in the study can differ from the calibrated 1%.
+
+prior_knowledge: >
+  Seen before this file was written: every earlier AF-BB report, in particular all of REPORT_HYBRID_B.md's results on these
+  seeds (the 50 mm vote beat the arbiter on silent errors in every condition, the arbiter kept more pixels). No
+  arbiter-validity arm and no vote at 25, 100 or 200 mm has been run on the study seeds; the new code has run only in unit
+  tests (harness/tests/test_validity.py: 2-trial runs of contamination and interference on a non-study seed with
+  placeholder thresholds, checking the regression and monotonicity; no metric was printed) before this commit.
+
+# Pre-run note (committed before the calibration and the real run; not an amendment):
+smoke_test: >
+  one dry run at code 710690f, `--run --dry --jobs 0:healthy,1:internal --trials 50` with placeholder flag thresholds (no
+  calibration file existed). It printed timing (43 s and 42 s per condition for 50 trials) and the regression check on the
+  first 50 trials (True, True). No metric of any new arm, and no threshold, was printed or saved.

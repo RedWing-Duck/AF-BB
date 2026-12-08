@@ -1,0 +1,9 @@
+{
+ "criteria_commit": "5f8f2a07f068efe20ea2d41c0a427b1cc9008c93",
+ "code_commit": "5f8f2a07f068efe20ea2d41c0a427b1cc9008c93",
+ "thresholds": {
+  "k_3P": 42.38189576848766,
+  "tau_cons": 0.20433,
+  "k_cheap": 0.8601877934158587
+ }
+}

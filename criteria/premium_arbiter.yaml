@@ -1,0 +1,108 @@
+# AF-BB PREMIUM + ARBITER HYBRID. Committed before any run; no amendments after the run starts; results final.
+# Code: usecases/hybrid.py (commit c58a1be; reuses usecases/premium.py and everything it uses, unchanged).
+usecase: premium_arbiter
+
+question: "Does adding cheap cameras and the arbiter to premium cameras reduce silent errors below what premium cameras achieve alone?"
+
+setup: >
+  REPORT_PREMIUM.md's setup exactly (criteria/premium.yaml, final at eeb3c5f; usecases/premium.py unchanged): the premium
+  model with all its documented and assumed parameters (values quoted from the prompt of that study, not verified
+  against SICK document 8027550), the 30 Hz clock (60 frames, faults in frames 15-44, metrics over 15-44), the 13
+  conditions (independent and common-mode versions; noise_ind_rel as a sensitivity), the fault models and sizes, the
+  cheap camera model (B 5 cm left, 2x; C 5 cm right, 1.5x; no confidence output), the same random draws in the same
+  order (premium.Sim, premium.Draws, per-chunk generator [trial seed, chunk start]).
+
+seeds_note: >
+  the premium study's trial seeds, reused by the user's instruction (so the premium arms can be checked per trial). The
+  premium study's CNNs (20263401-3) are listed for completeness; no arm here uses a CNN (all arms output raw depth, as
+  the premium arms do), so the runner does not load them.
+seeds:
+  - {cnn: 20263401, trials: 20263501}
+  - {cnn: 20263402, trials: 20263502}
+  - {cnn: 20263403, trials: 20263503}
+trials_per_seed: 300
+
+regression_check: >
+  premium-single and premium-dual-f0/f50/f100 must reproduce REPORT_PREMIUM.md exactly: every per-trial row (usable,
+  silent, SSE, edge/interior, operating frames, affected/handled counts, detection frame) equal to
+  results/premium_seed<i>_<condition>.json, all 39 files. Recorded per file; reported as pass/fail.
+
+arms:             # every arm outputs raw depth; f = interference catch fraction (0, 0.5, 1), differing only under interference
+  premium-single: "baseline, as REPORT_PREMIUM.md"
+  premium-dual: "baseline, as REPORT_PREMIUM.md (f0 is the primary; f50, f100 reported under interference)"
+  hybrid-P2C-respect: >
+    the premium camera (P1, as it is in a multi-camera system, i.e. with interference stripes under interference) is the
+    frozen arbiter's reference A; the premium study's cheap B and C (same offsets) are B and C. Pixels the premium's
+    safety map marks invalid stay withheld; a camera-level error on P1 (contamination, internal fault) stops the system
+    (as premium-single). On P1-valid pixels, per 8x8 region, the frozen switch test (TC, v_A > k v_B and v_A > k v_C)
+    moves switched pixels to TC-weighted fusion of the valid ones of B and C; a switched pixel with neither valid is
+    withheld.
+  hybrid-P2C-fill: >
+    as respect, but P1-invalid pixels are output as the B/C fusion (TC weights) where B and C are both valid and agree
+    within 50 mm (otherwise withheld). After a camera-level error on P1 every pixel is P1-invalid: the system falls back
+    to the filled B/C pixels and does not stop.
+  hybrid-2P1C: >
+    both premium cameras and one cheap camera: P1 as A, P2 (5 cm left, B's pose) as B, cheap C (5 cm right) as C. P2's
+    safety-map-invalid pixels are invalid (treated like reprojection gaps). Output rule as respect: P1-valid pixels, P1 by
+    default, switched regions -> TC-weighted fusion of the valid ones of P2 and C; P1-invalid withheld; camera-level error
+    on P1 stops (none of the conditions puts a camera-level error on P2).
+  tc_statistics: >
+    the frozen statistic: pairwise winsorized EWMAs per 8x8 region, invalid B/C pixels hold A's value (the frozen fill
+    rule); P1's flagged pixels enter with their measured value (the frozen statistic has no invalid reference pixels).
+  cnn: "not used by any arm (the CNN was trained on cheap-camera noise; the premium arms output raw depth)"
+
+calibration: >
+  k per camera set by the frozen procedure (gate.calibrate's k_arb: 99th percentile over frames k >= 5 of the per-frame
+  max over regions of min(v_A / v_B, v_A / v_C)), healthy static scene (the map, no chair), seed 31, 200 trials, the 30 Hz
+  clock over the same path segment as the premium study's calibration (120 frames), the cameras as simulated here
+  (premium.Sim healthy; systematic factors drawn per trial first): k_P2C (P1, B, C) and k_2P1C (P1, P2, C). Committed as
+  results/hybrid_calibration.json before the run. No tau_d or static variance (no CNN).
+
+metrics: >
+  as REPORT_PREMIUM.md (usecases.premium.metrics, frames 15-44): silent error rate (usable pixels with |error| > 50 mm /
+  usable pixels), coverage (usable / pixels of operating frames), availability (operating frames / frames), RMSE on usable
+  pixels (edge within 2 px vs interior), handled share of P1's affected pixels and time to detect (first frame with >= 50%
+  handled; frames and ms at 30 Hz); handled = the output does not take P1's value there (withheld, switched or filled);
+  false handling on unaffected pixels; switched and filled shares of usable pixels; check cost (hand-count FLOPs). Paired
+  bootstrap 95% CIs over trials (1000 resamples, seed 1); per seed reported; point estimates decide.
+
+criteria:
+  - id: H1-respect-vs-single
+    text: >
+      in noise_ind, specular_ind and scatter_ind (each): hybrid-P2C-respect silent error rate <= premium-single's (ratio <=
+      1) AND hybrid-P2C-respect coverage >= 0.98 x premium-single's coverage
+  - id: H2-healthy-rmse
+    text: "healthy: hybrid-P2C-respect RMSE (usable pixels) <= 1.02 x premium-single's"
+  - id: H3-2P1C-vs-dual
+    text: >
+      in every condition (all 13, including healthy and noise_ind_rel; interference with f0 for both): hybrid-2P1C silent
+      error rate <= premium-dual's AND hybrid-2P1C coverage >= premium-dual's
+  - id: H4-fill-gain-and-cost
+    text: "reported: hybrid-P2C-fill's coverage gain over respect and its silent-error cost, per condition (and availability)"
+  - id: H5-common-mode
+    text: >
+      noise_cm, specular_cm, scatter_cm, sun_cm: every arm reported. Pre-registered expectation: the cheap cameras add no
+      protection against faults all ToF cameras share, read as: for respect / single, fill / single and 2P1C / dual, the
+      upper 95% bound of the silent-error-rate ratio is not below 1 ("protection" if it is).
+
+outputs: "results/hybrid_calibration.json, hybrid_seed<i>_<condition>.json, hybrid.{json,md}; REPORT_HYBRID.md; then stop"
+
+limitations: >
+  as REPORT_PREMIUM.md §9 (simulation; premium values not verified against the document; 64 x 48 resolution, where the
+  premium's isolated-pixel rule withholds about half of the specular and scattered-light pixels; undocumented diagnostic
+  coverage; no systematic error in the cheap model; no edge flying pixels; single fault magnitudes; the faulted camera in
+  independent faults is always P1, the hybrid's reference).
+
+prior_knowledge: >
+  Seen before this file was written: every earlier AF-BB report, in particular all of REPORT_PREMIUM.md's results on
+  these seeds (premium-single and premium-dual per condition, the cheap arbiter's results and the post-hoc rule
+  diagnostic). No hybrid arm has been run; the new code has run only in unit tests (harness/tests/test_hybrid.py: 2-trial
+  runs of contamination and interference with placeholder thresholds, checking the premium arms' rows against
+  usecases.premium and the fill/respect relation; no hybrid metric was printed) before this commit.
+
+# Pre-run note (committed before the calibration and the real run; not an amendment):
+smoke_test: >
+  one dry run at code c58a1be, `--run --dry --jobs 0:healthy,1:scatter_ind --trials 50` with placeholder thresholds
+  (k 0.86 for both sets; no calibration file existed). It printed timing (28 s and 32 s per condition for 50 trials) and
+  the regression check on the first 50 trials (premium arms equal to the premium study's rows: True, True). No hybrid
+  metric or threshold was printed or saved.

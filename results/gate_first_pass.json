@@ -1,0 +1,335 @@
+{
+ "criteria_commit": "ee3c50f4a73bef72ae3f6b64ee050c8befb11e7f",
+ "code_commits": [
+  "7f5b86370de70a8f5ab3ce76ab3020a56cce7796"
+ ],
+ "criteria": [
+  {
+   "id": "P1-healthy-static",
+   "passed": false,
+   "detail": [
+    "RMSE decision-table/always-on 1.321 (95% CI 1.321-1.322) <= 1.05",
+    "CNN evaluations 0.08 / 48.00 per frame = 0.002 <= 0.6"
+   ]
+  },
+  {
+   "id": "P2-matched-compute",
+   "passed": false,
+   "detail": [
+    "healthy_static: decision-table/change-triggered@m 1.000 (95% CI 0.999-1.000) <= 1.0",
+    "chair_moved: decision-table/change-triggered@m 1.000 (95% CI 1.000-1.000) <= 1.0",
+    "chair_moving: decision-table/change-triggered@m 1.006 (95% CI 1.006-1.007) <= 1.0",
+    "silent_A: decision-table/change-triggered@m 1.000 (95% CI 1.000-1.000) <= 1.0",
+    "silent_B: decision-table/change-triggered@m 0.978 (95% CI 0.978-0.978) <= 1.0",
+    "sun_A: decision-table/change-triggered@m 1.003 (95% CI 1.002-1.003) <= 1.0",
+    "silent_A_chair_moved: decision-table/change-triggered@m 1.000 (95% CI 1.000-1.000) <= 1.0"
+   ]
+  },
+  {
+   "id": "P3-chair-learned",
+   "passed": true,
+   "detail": [
+    "chair_moved: learned within 10 frames in 300 / 300 trials with the chair visible at frame 10 = 1.000 (95% CI 0.987-1.000) >= 0.95 (0 trials: chair not visible at appearance, excluded)"
+   ]
+  },
+  {
+   "id": "P4-no-map-corruption",
+   "passed": true,
+   "detail": [
+    "silent_A: map RMSE decision-table 0.0975 / never-update 0.0975 = 1.000 <= 1.1 (naive-update 0.1738)",
+    "silent_B: map RMSE decision-table 0.0975 / never-update 0.0975 = 1.000 <= 1.1 (naive-update 0.1183)",
+    "sun_A: map RMSE decision-table 0.0975 / never-update 0.0975 = 1.000 <= 1.1 (naive-update 0.1442)",
+    "silent_A_chair_moved: map RMSE decision-table 0.6895 / never-update 0.7775 = 0.887 <= 1.1 (naive-update 0.4476)"
+   ]
+  },
+  {
+   "id": "P5-chair-misses",
+   "passed": true,
+   "detail": [
+    "healthy_static: decision-table 0.000 <= always-on 0.000 + 0.02",
+    "chair_moved: decision-table 0.000 <= always-on 0.000 + 0.02",
+    "chair_moving: decision-table 0.000 <= always-on 0.000 + 0.02",
+    "silent_A: decision-table 0.000 <= always-on 0.000 + 0.02",
+    "silent_B: decision-table 0.000 <= always-on 0.000 + 0.02",
+    "sun_A: decision-table 0.000 <= always-on 0.000 + 0.02",
+    "silent_A_chair_moved: decision-table 0.000 <= always-on 0.000 + 0.02"
+   ]
+  },
+  {
+   "id": "P6-arbiter",
+   "passed": true,
+   "detail": [
+    "healthy_static: always-on (arbiter)/always-on-A 1.000 (95% CI 1.000-1.000) <= 1.02",
+    "silent_A: always-on (arbiter)/always-on-A 0.478 (95% CI 0.476-0.479) <= 0.6",
+    "sun_A: always-on (arbiter)/always-on-A 0.497 (95% CI 0.495-0.498) <= 0.6",
+    "silent_A_chair_moved: always-on (arbiter)/always-on-A 0.562 (95% CI 0.558-0.565) <= 0.6"
+   ]
+  }
+ ],
+ "rmse": {
+  "healthy_static": {
+   "always-on": 0.019119224056308694,
+   "always-on-A": 0.019118358545271594,
+   "change-triggered": 0.0219898274152311,
+   "model-gate": 0.02527332831053663,
+   "decision-table": 0.025265744477465654,
+   "dt-never": 0.025265744477465654,
+   "dt-naive": 0.025184018816955533,
+   "always-on@m": 0.025273262853862718,
+   "change-triggered@m": 0.025277793838247277,
+   "model-gate@m": 0.02526820533668974,
+   "dt-never@m": 0.025265744477465654,
+   "dt-naive@m": 0.02526654041252207
+  },
+  "chair_moved": {
+   "always-on": 0.020113645798086267,
+   "always-on-A": 0.01919554369353847,
+   "change-triggered": 0.021813926356559533,
+   "model-gate": 0.02347090066455956,
+   "decision-table": 0.02377360330471898,
+   "dt-never": 0.024100409904118884,
+   "dt-naive": 0.023392227404982268,
+   "always-on@m": 0.023204967005896335,
+   "change-triggered@m": 0.023774908247383895,
+   "model-gate@m": 0.022772267615091407,
+   "dt-never@m": 0.023746896600637456,
+   "dt-naive@m": 0.02286422295528875
+  },
+  "chair_moving": {
+   "always-on": 0.019878120965201956,
+   "always-on-A": 0.019875330066464088,
+   "change-triggered": 0.02187939758848132,
+   "model-gate": 0.023721151796488545,
+   "decision-table": 0.024145801052891627,
+   "dt-never": 0.024246283569247497,
+   "dt-naive": 0.02380164611264249,
+   "always-on@m": 0.02336753612668567,
+   "change-triggered@m": 0.0239977036714409,
+   "model-gate@m": 0.02367765116311148,
+   "dt-never@m": 0.02409713949561569,
+   "dt-naive@m": 0.02368870587663194
+  },
+  "silent_A": {
+   "always-on": 0.14489571083161598,
+   "always-on-A": 0.3034409027941629,
+   "change-triggered": 0.14507128175957038,
+   "model-gate": 0.1606655382206286,
+   "decision-table": 0.14513082648531583,
+   "dt-never": 0.14513082648531583,
+   "dt-naive": 0.14512140872439291,
+   "always-on@m": 0.14538839787844993,
+   "change-triggered@m": 0.14512371446904804,
+   "model-gate@m": 0.14530621149145528,
+   "dt-never@m": 0.14513082648531583,
+   "dt-naive@m": 0.1451226499403423
+  },
+  "silent_B": {
+   "always-on": 0.019123435503693626,
+   "always-on-A": 0.019118358545271594,
+   "change-triggered": 0.021993698273234864,
+   "model-gate": 0.025277066641367862,
+   "decision-table": 0.022046141036290174,
+   "dt-never": 0.022046141036290174,
+   "dt-naive": 0.022008668359937318,
+   "always-on@m": 0.02309261503612706,
+   "change-triggered@m": 0.022545978340424294,
+   "model-gate@m": 0.02237233262676559,
+   "dt-never@m": 0.022046141036290174,
+   "dt-naive@m": 0.022039910744446608
+  },
+  "sun_A": {
+   "always-on": 0.09659364836679298,
+   "always-on-A": 0.19454193283338778,
+   "change-triggered": 0.09706617882804917,
+   "model-gate": 0.10577476728775134,
+   "decision-table": 0.09760688387396747,
+   "dt-never": 0.09760688387396747,
+   "dt-naive": 0.09758131073515937,
+   "always-on@m": 0.1017847714217056,
+   "change-triggered@m": 0.09736130244989692,
+   "model-gate@m": 0.0978061092544816,
+   "dt-never@m": 0.09760688387396747,
+   "dt-naive@m": 0.09759032106877162
+  },
+  "silent_A_chair_moved": {
+   "always-on": 0.14967376514821834,
+   "always-on-A": 0.2665405913593379,
+   "change-triggered": 0.14978979446797233,
+   "model-gate": 0.1608905110382989,
+   "decision-table": 0.14989751681816155,
+   "dt-never": 0.1498768742123461,
+   "dt-naive": 0.14994062081425275,
+   "always-on@m": 0.1502966592796722,
+   "change-triggered@m": 0.14985642109324088,
+   "model-gate@m": 0.15027978798277236,
+   "dt-never@m": 0.1498893420504562,
+   "dt-naive@m": 0.14985433360587638
+  }
+ },
+ "cnn_per_frame": {
+  "healthy_static": {
+   "always-on": 48.0,
+   "always-on-A": 48.0,
+   "change-triggered": 25.034166666666664,
+   "model-gate": 1.2118333333333333,
+   "decision-table": 0.07825000000000001,
+   "dt-never": 0.07825000000000001,
+   "dt-naive": 0.4143333333333333,
+   "always-on@m": 0.07825000000000001,
+   "change-triggered@m": 0.07825000000000001,
+   "model-gate@m": 0.07825000000000001,
+   "dt-never@m": 0.07825000000000001,
+   "dt-naive@m": 0.07825000000000001
+  },
+  "chair_moved": {
+   "always-on": 48.0,
+   "always-on-A": 48.0,
+   "change-triggered": 30.165750000000003,
+   "model-gate": 1.3384166666666668,
+   "decision-table": 3.9849999999999994,
+   "dt-never": 6.628583333333333,
+   "dt-naive": 1.186,
+   "always-on@m": 3.9849999999999994,
+   "change-triggered@m": 3.9849999999999994,
+   "model-gate@m": 3.9849999999999994,
+   "dt-never@m": 3.9849999999999994,
+   "dt-naive@m": 3.9849999999999994
+  },
+  "chair_moving": {
+   "always-on": 48.0,
+   "always-on-A": 48.0,
+   "change-triggered": 27.510333333333335,
+   "model-gate": 1.3685833333333333,
+   "decision-table": 4.309333333333333,
+   "dt-never": 4.33825,
+   "dt-naive": 1.6350000000000002,
+   "always-on@m": 4.309333333333333,
+   "change-triggered@m": 4.309333333333333,
+   "model-gate@m": 4.309333333333333,
+   "dt-never@m": 4.309333333333333,
+   "dt-naive@m": 4.309333333333333
+  },
+  "silent_A": {
+   "always-on": 48.0,
+   "always-on-A": 48.0,
+   "change-triggered": 28.227750000000004,
+   "model-gate": 1.2816666666666667,
+   "decision-table": 26.169916666666666,
+   "dt-never": 26.169916666666666,
+   "dt-naive": 26.35033333333333,
+   "always-on@m": 26.169916666666666,
+   "change-triggered@m": 26.169916666666666,
+   "model-gate@m": 26.169916666666666,
+   "dt-never@m": 26.169916666666666,
+   "dt-naive@m": 26.169916666666666
+  },
+  "silent_B": {
+   "always-on": 48.0,
+   "always-on-A": 48.0,
+   "change-triggered": 25.034499999999998,
+   "model-gate": 1.2118333333333333,
+   "decision-table": 13.273666666666665,
+   "dt-never": 13.273666666666665,
+   "dt-naive": 13.493083333333335,
+   "always-on@m": 13.273666666666665,
+   "change-triggered@m": 13.273666666666665,
+   "model-gate@m": 13.273666666666665,
+   "dt-never@m": 13.273666666666665,
+   "dt-naive@m": 13.273666666666665
+  },
+  "sun_A": {
+   "always-on": 48.0,
+   "always-on-A": 48.0,
+   "change-triggered": 26.456083333333332,
+   "model-gate": 1.2336666666666667,
+   "decision-table": 12.831416666666666,
+   "dt-never": 12.831416666666666,
+   "dt-naive": 13.118833333333333,
+   "always-on@m": 12.831416666666666,
+   "change-triggered@m": 12.831416666666666,
+   "model-gate@m": 12.831416666666666,
+   "dt-never@m": 12.831416666666666,
+   "dt-naive@m": 12.831416666666666
+  },
+  "silent_A_chair_moved": {
+   "always-on": 48.0,
+   "always-on-A": 48.0,
+   "change-triggered": 32.07025,
+   "model-gate": 1.3976666666666666,
+   "decision-table": 26.346749999999997,
+   "dt-never": 27.17741666666667,
+   "dt-naive": 24.209416666666662,
+   "always-on@m": 26.346749999999997,
+   "change-triggered@m": 26.346749999999997,
+   "model-gate@m": 26.346749999999997,
+   "dt-never@m": 26.346749999999997,
+   "dt-naive@m": 26.346749999999997
+  }
+ },
+ "map_rmse": {
+  "healthy_static": {
+   "decision-table": 0.0975038490456946,
+   "dt-never": 0.0975038490456946,
+   "dt-naive": 0.11828244146591295
+  },
+  "chair_moved": {
+   "decision-table": 0.6275333099084102,
+   "dt-never": 0.7774789899020071,
+   "dt-naive": 0.43011582826161193
+  },
+  "chair_moving": {
+   "decision-table": 0.5066023532021248,
+   "dt-never": 0.46699878049778826,
+   "dt-naive": 0.29838901692254044
+  },
+  "silent_A": {
+   "decision-table": 0.0975038490456946,
+   "dt-never": 0.0975038490456946,
+   "dt-naive": 0.1737606788854363
+  },
+  "silent_B": {
+   "decision-table": 0.0975038490456946,
+   "dt-never": 0.0975038490456946,
+   "dt-naive": 0.1182821816882351
+  },
+  "sun_A": {
+   "decision-table": 0.0975038490456946,
+   "dt-never": 0.0975038490456946,
+   "dt-naive": 0.1442118162516837
+  },
+  "silent_A_chair_moved": {
+   "decision-table": 0.6895068971349506,
+   "dt-never": 0.7774789899020071,
+   "dt-naive": 0.44761093869965723
+  }
+ },
+ "thresholds": {
+  "static": {
+   "A": 0.0006602236554814974,
+   "B": 0.0036430007116565227,
+   "C": 0.003407719632090186
+  },
+  "tc_ref": {
+   "A": 0.00020381301298152057,
+   "B": 0.0017748905751445619,
+   "C": 0.0012365487062342892
+  },
+  "k_arb": 0.8678405553732529,
+  "tau_s": 11.273065658663434,
+  "tau_m": 0.11606638916557671,
+  "tau_mg": 0.19510111030625532,
+  "tau_d": 0.042500353492602644
+ },
+ "flops": {
+  "cnn_per_tile_interior": 1410048,
+  "cnn_per_tile_with_halo": 5640192,
+  "triple_collocation": 47520,
+  "arbiter": 36960,
+  "map_render": 608256,
+  "map_warp_x2": 307200,
+  "map_stat": 24576,
+  "sensor_stat": 288,
+  "change_stat": 9216,
+  "model_gate_warp_and_stat": 178176
+ }
+}

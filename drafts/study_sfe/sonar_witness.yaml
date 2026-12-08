@@ -1,0 +1,360 @@
+# NOT PRE-REGISTERED. Draft paused on 2026-09-30 (see PAUSED.md); never committed to criteria/, never run.
+# AF-BB STUDY S: 3 ToF + 1 ultrasonic sonar witness. DRAFT for the user's approval; committed only after approval and
+# before any full run. No amendments after the run starts; results final.
+# Code: usecases/sonar_witness.py, usecases/multisensor.py (new files; every earlier module unchanged and called).
+usecase: sonar_witness
+
+question: >
+  Does a non-optical witness (one ultrasonic range reading per frame) let the frozen 3-camera arbiter catch optical faults
+  that hit all three ToF cameras the same way, without costing accuracy when the cameras are healthy or independently
+  faulted, and without the sonar's own faults making things worse?
+
+predictions:      # the user's, recorded before any run
+  - "sonar helps only on optical common-mode faults (S1 passes; S3 shows no gain on independent single-ToF faults)"
+  - "zone8 isolation is much worse than legacy at small decision sizes (Z1: quadrant or smaller single-frame decisions
+    fall well below the legacy 98%)"
+  - "(ours, accepted by the user) CTC works on covariances with the means removed: a common-mode fault that
+    shifts both ToF readings by a near-constant offset (glass, absorber) is absorbed in the intercept, so CTC is expected
+    to miss those; the witness rule does not have this limitation"
+
+settings:         # resolution mode x scene x ambient light (usecases/multisensor.py SETTINGS)
+  legacy: "legacy mode, the room scene (the earlier studies' scene and path); primary for the criteria marked legacy"
+  desk-dark: "zone8 mode, the desk scene, dark (the datasheet's dark tables); zone8's primary setting"
+  desk-5klx: "zone8 mode, the desk scene, 5 klx ambient on every zone (the datasheet's 5 klx tables): a STRESS condition (bright window light), not typical indoor lighting; evaluated separately from desk-dark"
+  desk-dark-lowsonar: "(Study S and E only) desk-dark with the sonar in the low coaxial mount (sonar_desk_mount below): a reported-only sensitivity, no pass/fail"
+  room-zone8: "zone8 mode, the room scene with the datasheet range limit (6.3% of zones valid on healthy frames): the user's option (b), a reported-only sensitivity, no pass/fail"
+sonar_desk_mount: >
+  primary (desk-dark, desk-5klx): every sonar 2 cm above sensor A (10 cm above the tabletop), its axis tilted 12 deg up
+  from horizontal (17 deg above A's axis, which points 5 deg down); the 30 deg cone's lower edge points 3 deg below
+  horizontal: 7.4 cm above the tabletop at 0.5 m, 2.1 cm at 1.5 m, first meeting it 0.10 / tan 3 deg = 1.91 m ahead,
+  beyond the 1.5 m working range (the table edge is at most 0.8 m ahead). In A's zone8 view the raised cone covers 18
+  zones (30 deg) / 4 zones (15 deg), in the upper part of the view (the cone reaches above A's 22.5 deg half field of
+  view, where the ToF has no cells). The sonar's 2 cm height offset is ignored in the cone mask (directions only).
+  Sensitivity (desk-dark-lowsonar): coaxial with A (8 cm, 5 deg down); the 30 deg cone's lower edge meets the table
+  0.234 m ahead, so the healthy reading is usually the table (0.17-0.37 m on the calibration layouts).
+wet_spill_model: >
+  (desk: the robot-relative spill on the table 0.12-0.5 m ahead, +-0.2 m; wet_cm on every ToF, and specular_ind's
+  world-fixed glossy patch on A only; room: the robot-relative wet floor patch 1.4-3.2 m ahead, +-0.8 m.) ToF: on every
+  sub-ray / pixel whose true surface point lies in the patch, the returned light is the mirror reflection (premium.py's
+  specular model): range = sensor -> patch -> the reflected surface (the mirror image's virtual range, always farther
+  than the patch), with the reflected surface's incidence cosine and albedo x 0.5 (the patch's specular reflectance);
+  zone8 averages these returns into the zone's value and reflectance, so a zone partly on the spill reads a mix; the
+  truth stays the table / floor. Sonar: the patch is ordinary table / floor (acoustically a hard surface, unaffected).
+  In the primary raised desk mount the sonar's cone does not reach the tabletop within 1.9 m, so the spill lies outside
+  the sonar's cone: by construction the sonar methods cannot act on the desk wet fault there (pre-registered
+  expectation); the low-mount sensitivity's cone does cover part of it.
+desk_scene: >
+  usecases/desk.py (the user's option (c), matching the product): the sensor head 8 cm above a tabletop (surface at
+  0.75 m), pitched 5 deg down, on a platform moving forward at 3 cm/s and turning +-8 deg (period 6 s); 15 Hz, 90 frames
+  (6 s), faults in frames 30-89. Per scene variant (10 per seed, generator seed + 11): the table edge 0.3-0.8 m ahead of
+  the start (beyond it the floor, 0.75 m lower); a box 10 x 10 x 12 cm and a mug-sized cylinder (radius 4 cm, height
+  10 cm, sliding sideways at 5 cm/s: the moving obstacle, its label retroreflective for the scattered-light fault) on the
+  table; a wall 1.0-1.5 m ahead. Albedo: table 0.5, box 0.6, mug 0.8, wall 0.6, floor 0.35. Desk-scale optical faults:
+  glass pane 0.45 m ahead (0.8 m wide, table to +0.35 m); black absorber panel 0.15 x 0.13 m, 0.35 m ahead on the table;
+  wet (glossy) spill on the table 0.12-0.5 m ahead, +-0.2 m (robot-relative, specular); specular_ind's world-fixed glossy
+  patch on the table (x 0.2-0.45 m, y +-0.2 m). Invalid / out-of-range zones are kept as real sensor behaviour.
+  Model properties (20 trials, seed 52, healthy, before any fault run): 98.3% of zones valid in the dark, 69.5% at 5 klx;
+  true zone ranges p10 / p50 / p90 0.12 / 0.47 / 1.25 m.
+
+modes:
+  legacy: >
+    premium.py's cheap triple exactly (A reference 1x, B 5 cm left 2x, C 5 cm right 1.5x; 64 x 48 px, 70 deg; no validity
+    output), premium.py's 30 Hz clock (60 frames, path time 10 + k/3; faults in frames 15-44; metrics over 15-44) and its
+    random draws (premium.Draws from generator [trial seed, chunk start], after the two premium bias draws), so the ToF
+    stream equals the premium study's; the frozen arbiter unchanged (gate.arbiter, 8 x 8-px regions, winsorized-EWMA
+    triple collocation, k_arb 0.8602 and static_A from results/premium_calibration.json: the same sensors, clock and path).
+  zone8: >
+    three VL53L5CX-like sensors at the same relative poses (A, B, C; the trio's noise factors do not apply: every sensor
+    follows the datasheet model). 8 x 8 zones, 45 x 45 deg, 15 Hz; 90 frames (6 s; room: path time 10 + 2k/3; desk: the
+    desk path), faults in frames 30-89,
+    metrics over 30-89 (60 frames; the 30-frame window of the longest single-zone decision fits inside the fault).
+    Zone value = mean over the zone's 8 x 8 sub-rays of the range the light returns from (faults applied per sub-ray),
+    plus noise; the other sensors' zones reprojected into A's zone grid (each valid zone's centre ray at its range,
+    nearest zone, nearest point wins; A-grid zones hit by no point are invalid for that sensor).
+  zone8_noise_model:   # sensors/vl53l5cx_params.yaml (see reference_files)
+    sigma: "1 sigma = accuracy spec / 2.7 (the spec is a 2.7-sigma bound): 15 mm / 2.7 = 5.6 mm at <= 200 mm; above, a
+      share of range: dark 5% / 2.7 (white and grey); 5 klx ambient white 8% / 2.7, grey 11% / 2.7"
+    reflectance: >
+      per zone, mean over returning sub-rays of albedo x cos(incidence) (the datasheet's targets are perpendicular);
+      percentages and maximum ranges between the grey (13% at 940 nm) and white (88%) points follow a power law in
+      reflectance through the two points, extrapolated outside them (derived, ours)
+    max_range: >
+      typical values (Table 20): dark inner 3.5 m white / 1.3 m grey, corner 3.1 / 1.1; 5 klx inner 1.1 / 0.8, corner
+      1.0 / 0.65 ('corner' = the 4 corner zones). A zone is invalid (no output) beyond its maximum range, or when fewer
+      than 10% of its sub-rays return; readings clipped to 20-4000 mm. The 90% detection rate near maximum range and the
+      0.05 mm/C offset drift are not modelled.
+    sunlight: "the 5 klx figures (noise and maximum range) on the zones the sunlight reaches; desk-5klx: on every zone throughout"
+    noise_fault: "sigma x sqrt(1 + 16^2) (the legacy noise fault's ratio to healthy noise)"
+    not_in_datasheet: "partial-zone targets, depth edges inside a zone, glass, mirrors, black absorbers, multi-sensor interference and cover glass are our assumptions (below)"
+
+sonar:            # every value an assumption stated here
+  mount: "coaxial with camera A (A's position and optical axis: room 22 deg down, desk 5 deg down); one reading per frame at 15 Hz (legacy: a new reading every 2nd frame, held in between)"
+  cone_total_angle_deg: [15, 30]
+  reading: "the NEAREST surface in the cone (dense ray grid, 0.5 deg spacing, from A's true pose) plus N(0, 1 cm) noise; clipped to 0.02-4.0 m; no echo reads 4.0 m"
+  acoustics: "glass and the black absorber are acoustically hard (the sonar sees them); the wet patch / spill is floor / table; immune to every optical fault"
+  temperature: "speed-of-sound error 0.17% per deg C; corrected: exact compensation; uncorrected: air 10 C colder than assumed (offset -10 C), so every reading is 1 / (1 - 0.017) = 1.73% long"
+  primary_setting: >
+    30 deg cone, temperature corrected; the other three settings reported with the same rules. Chosen from healthy
+    calibration data only (the dry calibration, below): the healthy 99.75th percentile of |sonar - ToF nearest| is
+    0.077 m at 30 deg but 0.80 m at 15 deg in legacy mode (at 15 deg the moving chair often enters the cone at its edge,
+    where the sonar's rays catch it and A's pixel centres do not), so the 15 deg witness could not see gaps below 0.8 m.
+  own_faults:
+    sonar_soft: "soft absorber: no echo -> 4.0 m, every frame of the fault window"
+    sonar_steep: "steep surface: the echo from the nearest surface is lost; reads the nearest surface at least 0.5 m beyond it (4.0 m if none)"
+    sonar_xtalk: "crosstalk: on each reading with probability 0.3, a random short reading uniform between 0.02 m and the true nearest range"
+
+conditions:       # faults in the fault window; ToF faults per premium.py's models unless new
+  healthy: "no fault"
+  independent_single_tof: >
+    premium.py's six faults on camera A: noise_ind, specular_ind (world-fixed wet patch), scatter_ind, sun_ind (right half),
+    contamination, internal (frozen frame)
+  optical_common_mode: >
+    wet_cm: a wet floor patch fixed to the robot (1.4-3.2 m ahead, +-0.8 m lateral), specular return (premium.py's
+    specular model) for all three ToF; glass_cm: a glass pane 1.2 m ahead across the heading (3 m wide, 0-2 m high):
+    truth = the pane, every ToF reads the surface behind it; sun_all_cm: sunlight (level 16) over the whole view of all
+    three ToF (zone8: the 5 klx figures on every zone); absorber_cm: a black panel 0.8 x 0.8 m, 1.3 m ahead on the optical
+    axis: legacy ToF pixels on it read 4.0 m (no return, the cheap camera's out-of-range value); zone8 sub-rays on it return
+    nothing (the zone reports its other sub-rays, invalid below 10%)
+  sonar_own: "sonar_soft, sonar_steep, sonar_xtalk (ToF healthy)"
+  desk_only: "overhang, overhang_glass_cm (overhang_conditions)"
+  desk: "the same 14 conditions with the desk-scale fault geometry (desk_scene); in desk-5klx the sunlight faults change nothing (the scene is lit at 5 klx throughout) and are reported as such"
+  count: "14 conditions in every setting (legacy, desk-dark, desk-5klx; the sensitivities desk-dark-lowsonar, room-zone8), plus the 2 overhang conditions in the three desk settings"
+
+methods:          # one set of readings per trial (common random numbers); every method scored against the same truth
+  arbiter-3: "legacy: frozen, unchanged. zone8: the frozen rule (switch when v_A > k v_B and v_A > k v_C; inverse-variance fusion of the valid sensors) on the primary decision size (quadrant, single-frame)"
+  vote-3: "median of the valid cameras, used where at least 2 lie within 100 mm of it (validity.vote's rule)"
+  arbiter-3+sonar-witness: >
+    per frame: if no arbiter region overlapping the cone switched (the ToF agree) and |sonar - ToF nearest in cone| >
+    tau_w x ToF nearest (the gap as a fraction of range), the cone cells are flagged and output min(arbiter value,
+    sonar reading) (lean-safe; where the arbiter has no output: the sonar). ToF nearest in cone:
+    legacy, the minimum over the cone pixels of the 3 x 3 median-filtered arbiter output (the filter removes single-pixel
+    noise; cells without output enter it as +inf); zone8, the minimum over valid cone zones (zone centre within the cone).
+  arbiter-3+sonar-CTC: >
+    correlated triple collocation (docs/ctc_reference.md: Gonzalez-Gambau et al. 2020, Eq. 6-8, with the reference's
+    s23' = u s13 + v s23 correction, flagged there as a probable typo in the paper's HTML) over the last 15 sonar
+    readings (1 s) of x1 = A's nearest in cone, x2 = B's nearest in cone (reprojected), x3 = the sonar; the cone is
+    flagged (lean-safe output) when A's estimated error variance var_d1 > tau_ctc. Where D <= 1e-12 max(s1, s2) the
+    pair's errors are indistinguishable: no estimate, no flag, counted and reported.
+  oracle: "per cone cell, the reading closest to the truth among A, B, C (valid) and the corrected sonar reading (a selection bound; reported only)"
+
+witness_3d: >
+  the second witness arm (pre-registered alongside the first; the user's design). Each frame, every ToF cell of every
+  ToF sensor of the design (legacy: pixels; zone8: zone centres; valid cells only) gives a 3D point from its direction,
+  the sensor's offset and the measured distance, in sensor A's frame; a point is inside the sonar cone when the angle
+  between (point - sonar position) and the sonar axis is at most half the cone angle (sonar position and axis from the
+  setting: sonar_desk_mount; room: coaxial). A point matches when its distance from the sonar agrees with the sonar
+  reading within tau_3d as a fraction of the reading. If matching points exist and all lie above the robot's height
+  (world z; desk: 15 cm above the tabletop, z 0.90 m; room: 1.4 m): overhang, no flag. If matching points exist and some
+  lie at or below it: agreement, no flag. If no point inside the cone matches (including no valid point inside it):
+  the cone's output cells are flagged with the lean-safe output (min(value, sonar); no output: the sonar), a possible
+  optical common-mode fault. No 'ToF agree' precondition. tau_3d: the 99.75th percentile over healthy readings of the
+  best (smallest) relative mismatch over the cone's points, per setting and cone angle (Study E: per sonar), on the
+  setting's healthy scene, seed 31, 200 trials. The per-frame classification (agreement / overhang / no match) is
+  reported.
+overhang_conditions: >
+  desk settings only. overhang: a monitor panel 0.6 m wide, its lower edge 25 cm above the table (z 1.00-1.30 m), 0.65 m
+  ahead (robot-relative, the whole episode; scene content, not a fault: every frame is healthy): opaque to ToF and sonar;
+  sensor A's top zone row sees its lower ~3 cm; the raised sonar's cone covers it. overhang_glass_cm: the same monitor
+  plus a glass pane 0.9 m ahead behind it (from the floor to 0.35 m above the table, 1.0 m wide) in the fault window:
+  the truth is the pane, the ToF reads through it, the sonar's first echo is the monitor (the first-echo blind spot).
+  Reported for both witness arms: false flags from overhangs (flagged cells and frames in 'overhang') and the silent
+  errors behind the overhang (overhang_glass_cm).
+
+calibration:      # healthy data only; committed as results/sonar_witness_calibration.json before the run
+  legacy_k: "k_arb 0.8602 and static_A from results/premium_calibration.json (premium.calibrate: the frozen procedure on this clock)"
+  zone8_k: >
+    per zone8 setting and decision size, the frozen rule (gate.calibrate pass 1): the setting's healthy static scene
+    (room: no chair, 60 frames at 15 Hz over the premium calibration's 4 s path segment; desk: no mug, the desk path's
+    first 4 s, the calibration seed's 10 layouts), seed 31, 200 trials; over frames with a decidable region; k = 99th percentile over frames k >= 5 + W - 1 of
+    the per-frame maximum over regions of min(v_A / v_B, v_A / v_C) (least-squares = triple collocation variances; W the
+    decision window)
+  tau_w_tau_ctc: >
+    per setting and cone angle: the 99.75th percentile over frames of the per-frame statistic on the setting's healthy
+    scene (with its moving obstacle), seed 31, 200 trials, corrected sonar (witness: |sonar - ToF nearest| / ToF nearest
+    on frames where no cone region switched; CTC: var_d1, m^2). Applied unchanged to the uncorrected-temperature setting.
+
+decision_sizes_zone8:  # Z1; each with its own k by the same rule
+  whole: "all 64 zones, single frame"
+  quadrant: "4 x 4 zones, single frame (primary)"
+  block2: "2 x 2 zones, single frame"
+  zone-W5 / zone-W15 / zone-W30: "single zone, mean over the last W frames"
+
+seeds_note: "fresh: never used in this project or in precision-relay (checked by search); no CNN is used"
+seeds:
+  - {trials: 20263601}
+  - {trials: 20263602}
+  - {trials: 20263603}
+trials_per_seed: 300           # 900 per cell (condition x setting) for legacy, desk-dark, desk-5klx
+room_zone8_trials: "300 (seed 20263601 only) for each reported-only sensitivity, room-zone8 and desk-dark-lowsonar (compute; proposed, see open_questions)"
+
+metrics: >
+  Over the fault window. Regions: cone15 / cone30 (legacy: pixels whose centre ray is within half the cone angle of A's
+  axis, 112 / 468 px; zone8: zones whose centre is, 4 / 24 zones) and image (whole view). Per method and region:
+  silent error rate = cells output unflagged with |error| > 50 mm / cells in the region (a withheld cell is not silent);
+  RMSE over output cells (edge = within 2 px of a true depth edge / zones holding one, and interior), and RMSE on the
+  intersection of the cells every method covers (used for every RMSE comparison); flagged cells;
+  unsafe flags (flagged cell output more than 50 mm beyond the truth); coverage (output cells / cells). Per frame (cone
+  regions): flagged frames (any flagged cone cell); phantom stops (the method's nearest in cone, as above, < 1.0 m while
+  the true nearest surface in the cone >= 1.0 m). Isolation (arbiter-3 and every zone8 decision size): a region is
+  A-faulted when at least half its cells are affected by a fault on A (premium.py's affected-pixel definitions; zone8:
+  the fault moves the zone's noise-free value by > 50 mm or makes it invalid; noise and sunlight: every zone reached);
+  isolation rate = switched / A-faulted region-frames; false switches = switched / other region-frames (and those
+  holding a depth edge). Parallax (healthy): |B - A| and |C - A| after reprojection, mean and share > 50 mm, near depth
+  edges and in the interior. Sonar - ToF nearest bias (the minimum of noisy readings is biased low): mean and sd of
+  (corrected sonar - arbiter nearest) on healthy frames. Compute: ms per frame per trial per method (sensing, arbiter-3,
+  vote-3, the sonar methods), wall time per run.
+  CIs: 95% Wilson intervals for rates (the user's choice; over cells they ignore within-trial correlation, so they are
+  also given as paired bootstrap 95% CIs over trials, 1000 resamples, seed 1, for every ratio); per seed reported;
+  point estimates decide. Pooled over conditions in trial x condition units.
+
+best_sonar_method: >
+  at the primary sonar setting (30 deg, corrected), the one of witness, witness-3d and CTC with the lower pooled S1
+  silent rate; S2-S4
+  are then evaluated on that same method (one method must pass all four). Every setting is reported.
+
+criteria:         # primary: legacy, region cone30 (the primary cone). zone8 (arbiter-3 = quadrant): desk-dark and desk-5klx
+                  # each evaluated with the same rules and reported with pass/fail as secondary; room-zone8 reported only
+  - {id: S1, text: "pooled over the 4 optical common-mode faults: best sonar method silent error rate <= 0.5 x arbiter-3's"}
+  - {id: S2, text: "healthy: RMSE (on the common cells) <= 1.01 x arbiter-3's AND flagged frames <= 0.5%"}
+  - {id: S3, text: "pooled over the 6 independent single-ToF faults: RMSE (on the common cells) <= 1.02 x arbiter-3's"}
+  - {id: S4, text: "each sonar fault (soft, steep, crosstalk): silent error rate <= arbiter-3's + 0.01 AND phantom-stop rate (per frame) <= arbiter-3's + 0.01"}
+  - {id: Z1, text: "report only: isolation rate by decision size and window (zone8) with legacy's for reference; prediction: quadrant or smaller single-frame decisions fall well below the legacy 98%"}
+  - {id: P1, text: "report only: parallax-driven disagreement on healthy frames, near depth edges vs interior, both modes"}
+
+unit_tests: >
+  harness/tests/test_multisensor.py, before the pilot: the sonar returns the nearest surface in its cone (analytic floor
+  range at the cone's lower edge; a box inside the 30 deg cone and outside the 15 deg one); sonar faults and temperature;
+  zone8 averaging on a flat wall (analytic mean of D / cos over each zone) and the datasheet noise / range model; with no
+  ToF fault, common random numbers give identical ToF truth and readings (healthy vs sonar_xtalk rows equal); legacy
+  arbiter-3 equals the premium study's cheap-arbiter-raw per trial (first 50 trials of 20263501, noise_ind: bit-exact);
+  CTC reproduces the reference's three verification cases and reports an identical pair as unresolved.
+
+pilot: "50 trials per cell on smoke-test seeds (99999001-3, never study seeds): timing and automated consistency checks only (no metric printed or saved); numbers discarded"
+
+limitations: >
+  simulation; one scene and path; the sonar is idealised (nearest surface in a sharp cone; the floor is a reflector; no
+  multipath or beam pattern); the sonar compares one reading with the nearest of several ToF cells (representativeness
+  error, not zero); robot-relative fault objects (always in view during the fault); the VL53L5CX values are from the
+  user's parameter file, not re-checked here; zone reprojection by zone centre only; the legacy cheap cameras have no
+  validity output.
+
+reference_files: >
+  sensors/vl53l5cx_params.yaml and docs/ctc_reference.md were provided by the user, who reports that both were checked
+  against their sources in the chat on 2026-09-29 (ST DS13754 Rev 13; MDPI Remote Sensing 12(20) 3381, rs12203381,
+  Section 2.1), with the s23' correction verified numerically by simulation. This environment cannot reach st.com or
+  mdpi.com, so the check is recorded as the user's; the s23' correction is also verified here by the unit test that
+  reproduces the reference's three verification cases.
+
+design_changes:   # made before any full run, at the user's instruction (logged as required); no fault metric had been seen
+  - >
+    1 (Study F; applies here through arbiter-4): the exact-copy case derived on paper (CLAUDE.md, 'Arbiter-4 with an exact
+    copy of A'): with D = A, v_A = v_D = (triple-collocation v_A) / 3, v_B = b + a / 3, v_C = c + a / 3; perfectly
+    correlated sensors look more trustworthy (a documented finding); tests assert the derived values; a new test gives
+    the 4th sensor A's noise level with independent noise: arbiter-4 no worse than arbiter-3.
+  - >
+    2 (Study F): quadruple collocation rewritten: scales fixed at 1 (identical sensors), verified on healthy data (scale
+    estimates with CIs reported); within-region covariances give phi_AB and phi_CD separately; the all-positive-variance
+    tie-break dropped; the free-scale version kept only as a labelled comparison, per partition.
+  - >
+    3 (all three studies): zone8 comparisons kept with the datasheet range limit (the user's decision; 6.3% of zones valid
+    on healthy frames); RMSE computed on the intersection of the cells every compared method covers, with coverage and
+    silent-error rate reported separately; the same for the oracle check. The zone8 k rule uses the frames with at least
+    one decidable region (the row layout's k was undefined otherwise; inf, i.e. never switch, if no frame is decidable).
+  - >
+    4 (all): zone8's primary is a desk-scale scene (the user's option (c); desk_scene above), at dark and 5 klx; the room
+    scene with range limits runs as a reported-only sensitivity (option (b)); option (a) is not used.
+  - >
+    5 (Study F; Study E's 4tof): arbiter-4's primary rule is 'A worse than at least two of the other three' (v_A > k4 v_X
+    for >= 2 of B, C, D); the literal rule (worse than all three) is a second pre-registered arm (arbiter-4-all). Both
+    reported; F2 is judged on the primary. Each has its own k by the frozen rule, with the matching statistic (the 2nd
+    largest, resp. the smallest, of v_A / v_X).
+  - "6 (all): unit tests accepted as described (the copy-of-A derivation and tests, the QC tests)."
+  - "7 (S, E): the 30 deg cone is primary, 15 deg reported (Study S)."
+  - "8 (all): our CTC steady-offset prediction accepted and recorded under predictions."
+  - >
+    9 (S, E): witness thresholds are a fraction of range: the gap |sonar - ToF nearest| / ToF nearest (ToF error scales
+    with distance), calibrated per setting on healthy data (the desk settings on healthy desk-scene data); the values
+    are in dry_calibration_seen.
+  - "10 (all): the reference files' provenance recorded (reference_files)."
+  - >
+    11 (S, E): the desk scene's primary sonar geometry is raised and tilted up (sonar_desk_mount) so that the 30 deg
+    cone's lower edge clears the tabletop across the working range (1.91 m to the first table contact); the low coaxial
+    mount is kept as a reported-only sensitivity setting (desk-dark-lowsonar). Decided before any fault metric was seen.
+  - >
+    12 (all): the unit-test fix for the mug (commit de7d730) corrected the test's geometry assumption (the mug's lateral
+    phase counts from the left end of its track), not the code; the same commit only replaced inf * 0 by 0 in the
+    cylinder intersection, which changes no hit.
+  - "13 (all): the wet-spill fault's model stated (wet_spill_model); 5 klx labelled a stress condition (bright window light), not typical indoor lighting."
+  - >
+    15 (S, E): a second witness arm, witness-3d (witness_3d), pre-registered alongside the first, with the overhang
+    conditions (overhang_conditions) to measure false flags from overhangs for both arms and the first-echo blind spot.
+    Both arms are candidates for Study S's best sonar method; in Study E each sonar design has a -3d variant.
+  - >
+    16 (all): glass and the black absorber (and overhang_glass's pane) now exist only in the fault window, like every
+    other fault (the code had placed the glass pane in the truth for the whole episode); found while adding the
+    overhang conditions, before any fault run.
+  - "14 (all): parallelism limited to 4 processes (the earlier exit 137 was most likely an out-of-memory kill); peak memory per process recorded in REPRODUCIBILITY.md."
+
+open_questions:   # for the user, before approval
+  - >
+    the desk witness with the raised sonar (healthy calibration data, before any fault run): tau_w is 0.71-0.72 of
+    range (desk-dark, 30 and 15 deg), against 0.19 with the low mount (30 deg) and 0.047 in the room. In the top 1% of
+    healthy gaps the sonar is always the nearer one (median 0.42 m, the top of the box or mug) while the ToF's nearest
+    cone zone reads the wall (median 1.39 m): the object's top is a thin sliver of a 5.6 deg zone whose mean is
+    dominated by the wall behind it (the reference's representativeness caution). With it, the witness reacts only to
+    gaps above about 71% of range; a desk glass pane at 0.45 m in front of a 1.2-1.5 m wall gives 0.6-0.7, so it would
+    mostly be missed. Options: (i) keep (a finding about zone averaging vs a nearest-return sonar); (ii) the
+    VL53L5CX's multi-target output (datasheet: multitarget detection in each zone): each zone also reports its nearest
+    target, and the witness's ToF statistic uses it (the zone value used everywhere else stays the footprint mean, as
+    specified); (iii) a symmetric gap, |sonar - ToF| / min(sonar, ToF). Recommended: (ii), pre-registered as the
+    witness's ToF statistic in zone8 (the nearest target modelled as the minimum over the zone's returning sub-rays,
+    plus the same noise). The same limit hits witness-3d: its calibrated tau_3d with the raised sonar is 3.06 of range
+    (30 deg; 4.43 at 15 deg), because on some healthy frames no zone point (zone centre direction x zone mean range)
+    lies near the sonar's first echo, so the arm would almost never flag; with (ii) each zone's point would use the
+    nearest target's range. Recommended for both arms.
+  - >
+    arbiter-4's primary rule in zone8 (healthy calibration data, before any fault run): its calibrated k4 is about
+    24,000 (Study E, desk-dark box quadrant; Study F similar), against 8.2 for arbiter-3 and about 4 for the literal arm.
+    Cause: single-frame least-squares variances from a 16-zone quadrant are noisy and often negative, so they are
+    floored at the frozen 1e-6 m^2; the two-of-three statistic divides by the second-smallest other variance, and two
+    floored variances make it enormous, so the healthy 99th percentile explodes and the rule would practically never
+    fire in zone8 (legacy is fine: k4 4.62 box). Options: (i) keep the frozen floor (a finding: arbiter-4's primary rule
+    is inert in zone8); (ii) floor each variance at the datasheet noise variance for the region (sigma_zone^2 at the
+    region's mean range, dark or 5 klx), pre-registered, for zone8 only (the frozen 1e-6 m^2 floor was set at legacy
+    noise levels); (iii) use the windowed estimates only. Recommended: (ii), applied to arbiter-3, both arbiter-4 arms
+    and the k calibrations alike.
+  - "the two reported-only sensitivities (room-zone8, desk-dark-lowsonar) at 300 trials (one seed) rather than 900, to save compute; confirm."
+
+prior_knowledge: >
+  Seen before this file was written: every earlier AF-BB report; the zone8 noise / range model's values (tests above);
+  the scene geometry (camera at 1.2 m, 22 deg down: the cone's lowest ray meets the floor at 2.0 m (30 deg) / 2.4 m
+  (15 deg)). Smoke runs before this file: 50-trial runs on seed 20263501 (the premium study's seed) of legacy noise_ind
+  (the regression check: bit-exact), legacy sonar_xtalk, absorber_cm, zone8 glass_cm, internal, printing timing only
+  (29 s legacy, 21 s zone8 per 50 trials), with placeholder thresholds. Dry calibrations (seed 31, healthy data only;
+  the values: legacy tau_w 15 deg 0.795 m / 30 deg 0.077 m, tau_ctc 0.0848 / 0.0021 m^2; they led to two changes before
+  this draft: the legacy nearest-in-cone estimator (from tile medians, whose healthy tau_w was 1.27 m / 0.57 m, to the
+  3 x 3-median minimum) and the primary cone (30 deg)). The zone8 validity check above. Pilot (after the unit tests, 50
+  trials per cell on smoke-test seeds 99999001-3, legacy mode): timing and consistency checks only. No metric of any
+  sonar method, vote or zone8 arbiter on any condition was printed.
+pilot_done: >
+  (before this draft) all settings, every cell (Study S 76, Study F 136, Study E 76), 50 trials per cell on the smoke-test
+  seeds (S 99999001, F 99999101, E 99999201; never study seeds), code 8bd4a4e, dry calibration thresholds: every
+  automated consistency check passed (finite values; counts within bounds; every window frame counted; common cells
+  within used cells; isolation counts consistent). Informational notes (a method with no output in a region in every
+  trial) occurred only in room-zone8 (18 cells: the 15 deg cone's zones out of range; with sunlight over the whole view
+  every zone out of range), the range-limit property already disclosed. Only timing, peak memory and these checks were
+  printed; no metric was printed or saved, and the numbers are discarded. Runtime per 50-trial cell and peak memory:
+  REPRODUCIBILITY.md 2.2 (full runs about 34 CPU-hours, about 8.5 hours on 4 processes).
+dry_calibration_seen: >
+  (healthy data only, seed 31, code 8bd4a4e, before this draft; the committed calibration repeats the procedure after
+  the criteria commit.) tau_w and tau_3d are fractions of range. legacy: k_arb 0.8602; tau_w 15 deg 0.328 / 30 deg
+  0.047; tau_3d 0.454 / 0.022; tau_ctc 0.0848 / 0.0021 m^2. desk-dark (raised sonar): zone8 k whole 1.09, quadrant
+  4.60, block2 26.9, zone-W5 26.1, W15 8.27, W30 7.27 (decidable frames 97-100%); tau_w 0.717 / 0.712; tau_3d 4.43 /
+  3.06; tau_ctc 0.005 / 0.115 m^2. desk-5klx: k whole 2.67, quadrant 5.95, block2 31.8, W5 23.8, W15 7.90, W30 5.58;
+  tau_w 0.731 / 0.720; tau_3d 4.31 / 3.35; tau_ctc 2.23 / 2.90 m^2; CTC unresolved on 11904 / 4200 healthy readings
+  and no valid ToF point in the cone on 14237 / 6695 (at 5 klx the cone's zones are often out of range).
+  desk-dark-lowsonar: k as desk-dark; tau_w 0.749 / 0.187; tau_3d 2.78 / 0.188; tau_ctc 0.028 / 0.0009 m^2.
+  room-zone8: k whole 49.0, quadrant 57.5, block2 57.5, W5 30.6, W15 26.3, W30 20.1 (decidable frames 3.6-100%);
+  tau_w 0.274 / 0.323; tau_3d 0.325 / 0.466; tau_ctc 1.21 / 1.22 m^2. Earlier dry calibrations (before the desk scene,
+  the raised sonar, the 1 cm/s platform and witness-3d) led to the design changes logged above; their values are
+  superseded. Peak memory per calibration process: 751 MB.

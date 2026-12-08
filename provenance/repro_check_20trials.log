@@ -1,0 +1,15 @@
+calibration 28s: tau_c 2.71468 (ref 2.71468)  tau_ch 0.0489603 (ref 0.0489603)  tau_inst 281.126 (ref 281.126)
+
+== silent_uniform_B  (20 trials, 19s; reference: 300 trials)
+  ct-conf            RMSE 0.0618  ref-all 0.0590  ref-first20 0.0616  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 20: False
+  ct-agree           RMSE 0.0399  ref-all 0.0402  ref-first20 0.0417  ratio/conf 0.646 (ref 0.682)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 20: False
+  full-gpu           RMSE 0.0570  ref-all 0.0547  ref-first20 0.0570  ratio/conf 0.924 (ref 0.927)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 20: False
+  ct-vote-r          RMSE 0.0638  ref-all 0.0614  ref-first20 0.0635  ratio/conf 1.033 (ref 1.040)  distA/B 113/52 (ref 1721/594)  iso 46/149 (ref 516/2110)  per-trial SSE == ref first 20: False
+  ct-vote-regional   RMSE 0.0638  ref-all 0.0610  ref-first20 0.0638  ratio/conf 1.033 (ref 1.034)  distA/B 110/46 (ref 1595/600)  iso 40/140 (ref 529/1990)  per-trial SSE == ref first 20: False
+
+== healthy  (20 trials, 19s; reference: 300 trials)
+  ct-conf            RMSE 0.0492  ref-all 0.0484  ref-first20 0.0493  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 20: False
+  ct-agree           RMSE 0.0371  ref-all 0.0359  ref-first20 0.0358  ratio/conf 0.755 (ref 0.741)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 20: False
+  full-gpu           RMSE 0.0479  ref-all 0.0470  ref-first20 0.0479  ratio/conf 0.972 (ref 0.972)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 20: False
+  ct-vote-r          RMSE 0.0492  ref-all 0.0484  ref-first20 0.0493  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 20: False
+  ct-vote-regional   RMSE 0.0492  ref-all 0.0484  ref-first20 0.0493  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 20: False

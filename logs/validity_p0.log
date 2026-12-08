@@ -1,0 +1,10 @@
+[seed 0] healthy: 257 s; regression True
+[seed 0] specular_ind: 261 s; regression True
+[seed 0] sun_ind: 257 s; regression True
+[seed 0] interference: 255 s; regression True
+[seed 1] noise_cm: 333 s; regression True
+[seed 1] scatter_cm: 325 s; regression True
+[seed 1] internal: 259 s; regression True
+[seed 2] noise_ind_rel: 262 s; regression True
+[seed 2] scatter_ind: 292 s; regression True
+[seed 2] contamination: 258 s; regression True

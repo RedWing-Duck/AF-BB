@@ -1,0 +1,5 @@
+{"cell": "line_rho0", "seconds": 1181.4, "checks": {}, "peak_rss_mb": 847}
+{"cell": "triangle_rho9", "seconds": 1185.9, "checks": {}, "peak_rss_mb": 847}
+{"cell": "line_rho9", "seconds": 1186.9, "checks": {}, "peak_rss_mb": 847}
+{"cell": "triangle_rho0", "seconds": 1190.8, "checks": {}, "peak_rss_mb": 848}
+children's peak resident memory: 848 MB

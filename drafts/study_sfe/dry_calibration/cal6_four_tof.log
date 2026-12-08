@@ -1,0 +1,1 @@
+EXIT 0 wall 1534 s peak_rss 835 MB cmd python3 -m usecases.four_tof --calibrate --dry

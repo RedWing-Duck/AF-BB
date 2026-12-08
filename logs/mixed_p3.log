@@ -1,0 +1,11 @@
+[seed 0] noise_cm: 253 s; regression True
+[seed 0] scatter_cm: 310 s; regression True
+[seed 0] internal: 254 s; regression True
+[seed 1] healthy: 252 s; regression True
+[seed 1] specular_ind: 270 s; regression True
+[seed 1] sun_ind: 252 s; regression True
+[seed 1] interference: 253 s; regression True
+[seed 2] noise_ind: 250 s; regression True
+[seed 2] specular_cm: 268 s; regression True
+[seed 2] sun_cm: 255 s; regression True
+[seed 2] textureless_st: 267 s; regression True

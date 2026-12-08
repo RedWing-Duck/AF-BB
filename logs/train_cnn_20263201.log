@@ -1,0 +1,5 @@
+  training ToF CNN seed 20263201 on healthy images
+    step    0  L1 0.0252 m
+    step  500  L1 0.0052 m
+    step 1000  L1 0.0051 m
+    step 1499  L1 0.0038 m

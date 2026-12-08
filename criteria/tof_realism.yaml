@@ -1,0 +1,82 @@
+# FINAL REALISM STUDY (last simulation in this project). Committed before any run. No amendments after
+# the run starts; results are final whatever they show. Code: usecases/tof_twosensor.py (--realism).
+usecase: tof_realism
+
+designs:
+  ct-vote-r: "exactly as in the confirmatory study (criteria/tof_twosensor_confirm.yaml, 0c453d6)"
+  ct-vote-regional: >
+    identical to ct-vote-r except the "which camera" vote is taken separately in each of 6 regions of the
+    6 x 8 tile grid: tile rows 0-2 / 3-5 x tile columns 0-2 / 3-5 / 6-7 (8 columns do not split evenly;
+    this is the closest to thirds). Same eligibility (flagged, not changing, not on a depth edge). A region
+    with >= 3 eligible votes uses its own strict majority (a tie keeps confidence weights on its flagged
+    tiles); a region with < 3 eligible votes uses the image-wide verdict (>= 5 eligible votes and a strict
+    majority, as ct-vote-r). Recovery fix as ct-vote-r.
+comparators: {ct-conf: confidence fusion, ct-agree: agreement fusion, full-gpu: "all 48 tiles, confidence fusion"}
+common: "change-triggered scheduling, CNN on 24 of 48 tiles, fused raw depth on skipped tiles; slow moving chair; faults in frames 10-29"
+
+realism:   # the only new code; applies as stated
+  camera_offset: >
+    every condition: camera B is mounted 5 cm to the left of A along A's own lateral axis (same
+    orientation) and is rendered from its own pose (its own truth, amplitude and noise). B's measured
+    depth (and its reported noise) is reprojected into A's view with B's estimated pose = A's estimated
+    pose + the known offset: back-project, transform, project to the nearest A pixel, nearest point
+    wins. A pixels with no valid reprojection (occlusion, out of B's view) use camera A only (B's value
+    set to A's with reported noise 1e3 m, i.e. zero weight). Fused output, truth and metrics are in A's view.
+  calibration_error: >
+    every condition: each camera's reported noise = its model noise x a factor drawn per trial and camera
+    from U(0.8, 1.2) (camera B's model noise is 2 K_N / amplitude, as before). True noise is unchanged.
+  thresholds: >
+    tau_c, tau_ch, tau_inst re-derived with the frozen procedure (healthy calibration run, seed 31, 200
+    trials) under this study's sensor model (offset + calibration error), since a real rig is calibrated
+    on its own healthy data.
+
+conditions:     # moderate level = 16 (x K_N / amplitude for interference; s = 16 for sunlight)
+  healthy: "no fault"
+  sun_moderate_A: "sunlight on A's right half, s = 16 (visible: A's ambient and confidence report it)"
+  silent_uniform_B: "interference on all of B, 16 K_N / amplitude, B's confidence unchanged"
+  silent_structured_B: "interference on B with a smooth gradient: 16 x g(x) K_N / amplitude, g rising linearly from 0 at the left edge to 2 at the right edge (image mean = moderate)"
+  silent_intermittent_B: "interference on all of B at 16, switching on/off during frames 10-29 in segments of 3-8 frames (uniform integer lengths, drawn per trial), starting on"
+  two_silent: "structured interference on B's right half (16 x g, g rising linearly from 0 at the image centre to 2 at the right edge) AND a silent noise increase on A's left third (extra std 16 K_N / amplitude, A's confidence unchanged), at once"
+  both: "the confirmatory study's 'both': sunlight on A's right half (s = 16) + uniform interference on B (16)"
+truth_for_isolation: "a camera is actually faulted on a tile-frame if its fault adds noise to any pixel of the tile in that frame (intermittent: only 'on' frames)"
+
+seeds:          # new; none used before in this project
+  - {cnn: 20261009, trials: 20261801}
+  - {cnn: 20261010, trials: 20261802}
+  - {cnn: 20261011, trials: 20261803}
+cnn_training: "the three CNNs are trained before the run with the follow-up recipe on healthy single-camera data (models/tof_fu_cnn_s<seed>.pt)"
+trials_per_seed: 300
+metrics: >
+  per-pixel RMSE (frames 10-29) with ratios and 95% paired bootstrap CIs over trials (1000 resamples,
+  seed 1); healthy alarm onsets/min (a distrusted tile); isolation = distrust decisions during active
+  faults naming the actually faulted camera, Wilson 95% CI; recovery (no distrusted tile from frame 32)
+  and chair misses reported.
+pass_rule: "point estimates, pooled over 3 seeds x 300 trials; CIs and per-seed results reported"
+
+criteria:
+  - {id: R1-healthy, text: "healthy (offset + calibration error): <= 5 alarms/min and RMSE <= 1.1 x ct-conf, for BOTH designs"}
+  - {id: R2-silent-uniform, text: "silent B uniform with offset: ct-vote-r RMSE <= 0.8 x ct-conf"}
+  - {id: R3-structured-intermittent, text: "silent B structured and silent B intermittent (each): ct-vote-r RMSE <= 0.8 x ct-conf"}
+  - {id: R4-two-silent, text: "two silent faults: ct-vote-regional RMSE <= ct-conf AND <= ct-vote-r"}
+  - {id: R5-both, text: "'both': ct-vote-regional RMSE <= ct-agree"}
+  - {id: R6-isolation, text: "isolation while faults are active, all faulted conditions except two_silent, pooled: ct-vote-r >= 95% correct (ct-vote-regional and both designs' two_silent isolation reported)"}
+  - {id: R7-regional-no-harm, text: "ct-vote-regional RMSE <= 1.05 x ct-vote-r in every condition except two_silent"}
+after: "write REPORT_REALISM.md and FINAL_SUMMARY.md; run no further tests"
+
+# Amendment RA1 (committed before any real run; after a geometry check and two 3-trial dry smoke tests
+# whose outputs were seen but not saved or reported).
+# Noise-free geometry check of the pre-registered reprojection ("nearest point wins"): a single-pixel
+# forward splat leaves gaps in foreground surfaces through which B's background points leak onto A pixels
+# that see the foreground: 0.54% of pixels off by > 10 cm, RMSE 0.090 m on NOISE-FREE truth (coverage
+# 0.976). That is an artifact of my implementation, not of a 5 cm offset. A 2 x 2 splat was tried and made
+# it worse (6.7% > 10 cm; foreground fattening) and was discarded.
+amendments:
+  RA1-leak-filter: >
+    after the nearest-point splat, an A pixel whose reprojected B range is more than 0.3 m (the project's
+    depth-edge jump) behind the nearest reprojected range in its 3 x 3 neighbourhood is invalid (A only).
+    Noise-free check: coverage 0.937, 0.279% of pixels > 10 cm, RMSE 0.061 m. The remaining error is
+    sub-pixel misregistration at depth edges, which a real 5 cm pair also has; it is left in.
+  disclosed: >
+    the smoke tests showed tau_inst (the recovery fix's unwinsorized current-frame threshold) near 280
+    under the offset (1.75 in the confirmatory study) and ct-vote-r close to ct-conf. The frozen designs are
+    NOT changed in response; this is recorded so the reader knows it was seen before the run.

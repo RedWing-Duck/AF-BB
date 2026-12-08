@@ -1,0 +1,112 @@
+# AF-BB ARBITER REGION-SIZE SENSITIVITY. Exploratory sensitivity analysis of the frozen arbiter (REPORT_ARBITER.md),
+# not a new confirmation. Committed before any run; no amendments after the run starts; results final.
+# Code: usecases/region.py (reuses usecases/gate.py, arbiter.py, blackbox2.py, blackbox.py unchanged).
+usecase: arbiter_region
+
+question: "Does the arbiter decide better with smaller or larger regions, down to a 3x3 neighbourhood per pixel?"
+
+frozen: >
+  Everything of the confirmed arbiter (criteria/arbiter_confirm.yaml, 8ca9128) except the decision region: cameras A,
+  B (5 cm left, 2x), C (5 cm right, 1.5x), no confidence outputs, RA1 reprojection, drop-invalid fusion, the TC
+  estimator, TC fusion on switched regions, CNN noise input, raw-depth output, change-triggered CNN scheduling on
+  8x8 tiles with the frozen tau_d (gate.calibrate), RMSE over frames 10-39, conditions and moving chair.
+
+seeds_note: >
+  By the user's instruction (a sensitivity analysis on identical data, not a new confirmation), the arbiter
+  confirmation's committed CNNs and trial seeds are REUSED: {cnn 20263001, trials 20263101}, {20263002, 20263102},
+  {20263003, 20263103}; 300 trials each.
+seeds:
+  - {cnn: 20263001, trials: 20263101}
+  - {cnn: 20263002, trials: 20263102}
+  - {cnn: 20263003, trials: 20263103}
+trials_per_seed: 300
+
+main_arms:
+  tile4: "fixed 4 x 4 tiles (12 x 16 regions)"
+  tile8: "fixed 8 x 8 tiles: the confirmed design, the baseline"
+  tile16: "fixed 16 x 16 tiles (3 x 4 regions)"
+  win3, win5, win9: "sliding windows: a decision per pixel from the s x s window centred on it; samples outside the image are ignored"
+  region_statistic: >
+    for every size, per region and camera pair, the frozen winsorized EWMA of (X - Y)^2 (tof_followup.Relay: cap =
+    CLIP x the region's EWMA, burst rule BURST x n / 64 scaled to the region's sample count n, the same per-frame rate
+    a_n = 1 - 0.98^64 for every size, frame 0 = the region mean); TC variances v_X per region; switch when
+    v_A > k v_B and v_A > k v_C; switched pixels use TC fusion with the region's weights.
+  box_filters: >
+    The request says "compute window statistics with box filters". The frozen estimator winsorizes each sample
+    against its own region's EWMA, which a plain box filter cannot do without changing the estimator. The window
+    statistics are therefore computed exactly over each pixel's window (strided window views; numerically what a
+    box sum of the clipped samples would be); box filtering proper is not used. The FLOP estimate counts every
+    window sample.
+  k_per_arm: >
+    recalibrated for every arm (main and add-on) with the frozen procedure: healthy static scene, seed 31, 200
+    trials, frames k >= 5; k = 99th percentile over frames of the per-frame max over deciding regions of
+    min(v_A / v_B, v_A / v_C) (1% per-frame false-switch rate). tile8's k must equal the confirmed k_arb.
+  cnn: "change-triggered on 8x8 tiles of each arm's own fused image, frozen tau_d (identical CNN rule for all arms)"
+
+addon_arms:        # applied to tile8 AND win3; reported separately from R1-R3
+  edge-masked: >
+    each frame, depth edges are detected in the per-pixel MEDIAN of the three cameras' reprojected depth (invalid B/C
+    pixels left out of the median): edge = max 4-neighbour |difference| > tau_e; pixels within 2 px (Chebyshev) of an
+    edge are excluded from the agreement statistics (not from fusion). A region with fewer than half of its in-image
+    pixels left keeps its previous decision (default: camera A) and its EWMA is not updated that frame.
+    tau_e: calibrated on healthy data (same calibration run) as the 99th percentile of the median image's gradient
+    over pixels NOT within 2 px of a true depth edge (tof.edge_mask of A's true depth): 1% false-edge rate.
+  startup-baseline: >
+    frame range: frames 0-9 (every fault starts at frame 10, the earliest onset in every condition). For each trial
+    and camera pair, the per-pixel mean of (X - Y)^2 over frames 0-9 is recorded; from frame 10 on the agreement
+    statistic uses max((X - Y)^2 - baseline, 0) (a disagreement cannot be negative). Refusal: startup TC variances
+    from the image means of the three pair baselines, each divided by its camera's healthy TC level (Phase B
+    calibration); if one camera's normalised variance exceeds both others' by the factor k_ref, the baseline is
+    refused for that trial and the arm runs without it (refusals reported). k_ref is calibrated like k (99th
+    percentile over the 200 healthy calibration trials, 1% false refusals). The arbiter's own k (about 0.87, < 1) is
+    NOT used for refusal: it compares raw variances of cameras whose healthy noise differs by design (B 2x, C 1.5x),
+    so raw "B exceeds both others by k" holds in almost every healthy trial.
+  both: "edge-masked and startup-baseline together (baseline subtracted, then edge pixels excluded)"
+
+conditions: "as the arbiter confirmation: healthy, silent_A, sun_A, silent_B, silent_C, two_faults; moving chair in all; faults frames 10-29"
+
+metrics:
+  rmse: "per-pixel RMSE over frames 10-39 in A's view; paired bootstrap 95% CIs over trials (1000 resamples, seed 1)"
+  edge_vs_interior: "the same RMSE split into pixels within 2 px (Chebyshev) of a TRUE depth edge (tof.edge_mask of A's true depth) and the rest"
+  false_switches: "healthy: switched pixel-frames / all pixel-frames, frames 0-39 (tile decisions counted per pixel, so all sizes are comparable)"
+  isolation: "switched / A-faulted pixel-frames (frames 10-29), pooled over silent_A, sun_A, two_faults; per condition reported"
+  onset_leak: "RMSE over frames 10, 11, 12 (the first 3 frames after the fault starts), all pixels"
+  flops: "estimated FLOPs per frame of the arbiter's checks (hand counts, region.flops_per_frame); estimator wall-clock reported (secondary)"
+pass_rule: "point estimates pooled over 3 seeds x 300 trials; per-seed results reported"
+
+regression_check: >
+  Not a criterion. tile8 uses the same seeds, data generation, estimator, k and scheduling as the arbiter
+  confirmation, so its per-trial SSE must equal the arbiter confirmation's arbiter per-trial SSE exactly. Checked in
+  a dry run before the real run (disclosed below) and reported from the real run.
+
+predictions:       # pre-registered; checked, not tuned toward
+  P-noise: "3x3 will be the noisiest: (more healthy false switches than 8x8 OR a higher k) AND worse healthy RMSE near edges than 8x8"
+  P-mid: "some size between 5x5 and 16x16 (win5, win9 or tile16) will beat 8x8 in the A-faulted conditions: RMSE < 8x8 in both silent_A and sun_A"
+
+criteria_main:
+  - {id: R1-improves, text: "a size improves on 8x8 if, pooled, its RMSE is <= 0.95 x 8x8 in silent_A and sun_A AND <= 1.02 x 8x8 in healthy, silent_B and silent_C AND its healthy false switches are <= 1%"}
+  - {id: R2-3x3, text: "report whether 3x3 meets R1; if not, which part fails: noise (false switches, k), edges (healthy edge RMSE vs 8x8), isolation (switched share of A-faulted pixels vs 8x8), onset (frames 10-12 RMSE vs 8x8)"}
+  - {id: R3-best, text: "the best size by the R1 rule (lowest mean of its silent_A and sun_A ratios to 8x8 among sizes meeting R1), or state that none beat 8x8"}
+criteria_addon:
+  - {id: E1, text: "for each base (tile8, win3): edge-masked improves on its unmasked version if RMSE <= 0.95x in silent_A and sun_A AND its healthy false-switch rate is no more than 0.1 percentage points above the unmasked version's"}
+  - {id: E2, text: "report whether edge masking closes the 3x3 vs 8x8 gap: win3+edge RMSE <= tile8 RMSE in healthy, silent_A and sun_A"}
+  - {id: E3, text: "report startup-baseline's effect separately (each startup arm vs its base, every condition, refusals). The simulated cameras have no fixed-pattern errors and the startup map records scene edges that move as the robot drives, so a null or slightly negative result is expected and would not rule the idea out on real hardware"}
+
+output: "results/region_calibration.json, results/region_seed<i>_<condition>.json, results/region.{json,md}; REPORT_REGION.md; then stop"
+
+prior_knowledge: >
+  Seen before this file was written: REPORT_ARBITER.md (the 8x8 arbiter on these exact seeds: 1.004x A alone healthy,
+  0.53-0.55x with A faulted, 0.05% false switches, 98.9% switched on A's faulted tiles; K3 failed on silent_C, 1.024,
+  with switches clustered at the fault onset). No other region size or add-on has been run on any data; the new code
+  has run only in unit tests (harness/tests/test_region.py) before this commit.
+
+# Pre-run notes (committed before the real run; not amendments to the design or criteria):
+dry_run: >
+  one dry run at code 1830e54, `--run --dry --trials 50 --conds healthy --seed-index 0` (all arms; the study's CNN
+  20263001 and trial seed 20263101, whose 8x8 results are already public in REPORT_ARBITER.md). It printed timing
+  (calibration about 12 min; 182 s for the condition) and the regression check only: tile8 per-trial SSE identical to
+  the arbiter confirmation's arbiter: True. No other metric or threshold was printed or saved.
+code_change_after_dry_run: >
+  a runner-only change (usecases/region.py): a --jobs option so each process reads the code commit once, and the
+  calibration file's code check compares the content of usecases/ and harness/ instead of the HEAD hash. It does
+  not touch any computation; the unit tests still pass.

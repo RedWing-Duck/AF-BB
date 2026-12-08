@@ -1,0 +1,98 @@
+# AF-BB ARBITER PARAMETER SWEEP, THEN CONFIRMATION. Committed before any run; no amendments after the run starts;
+# results final. Code: usecases/sweep.py (reuses usecases/gate.py, fdi.py, blackbox2.py, blackbox.py unchanged).
+usecase: arbiter_sweep
+
+question: "Can any untested setting of the arbiter improve it? Tune one knob at a time on development seeds, then confirm the combined tuned design on fresh seeds."
+
+baseline: >
+  the frozen arbiter (criteria/arbiter_confirm.yaml, 8ca9128; REPORT_ARBITER.md): camera A by default; per 8x8 region,
+  TC fusion of the valid cameras while v_A > k v_B and v_A > k v_C; raw depth; change-triggered CNN scheduling on 8x8
+  tiles with the frozen tau_d; drop-invalid fusion; moving chair in every condition; RMSE over frames 10-39.
+
+knobs:            # one at a time in Part 1; frozen value first
+  K1-target: >
+    false-alarm target used to calibrate k: 1% per frame (frozen: 99th percentile over healthy frames of the per-frame
+    max over regions of min(v_A / v_B, v_A / v_C)) | 1% per region-frame (99th percentile over all healthy region-frames
+    of the same statistic).
+  K2-half-life: >
+    EWMA half-life of the TC estimator, as a multiple of the frozen one (frozen per-frame rate a_n = 1 - 0.98^64, half-
+    life about 0.53 frames): x1 | x0.5 | x2 | x4; rate a = 1 - (1 - a_n)^(1 / multiple).
+  K3-switch-back: >
+    frozen: a switched region switches back as soon as the switch test fails | the region stays switched while
+    v_A > c k v_B and v_A > c k v_C (clear at c k), c = 0.75 or 0.5, and in any case for at least h frames after
+    switching on, h = 0, 2 or 4 (six values). The switch-on test and k are unchanged.
+  K4-clip: "winsorizing clip level of the TC estimator (x the region's EWMA): 9 (frozen) | 4.5 | 18"
+  K5-fill: >
+    variance-estimate inputs: invalid B/C pixels take A's value in the statistics (frozen) | invalid pixels are dropped
+    from the statistics too: the A-B statistic uses pixels where B is valid, A-C where C is valid, B-C where both are;
+    the tile mean is over those pixels; a region with none holds its EWMA (on frame 0 it starts from all its samples, as
+    frozen). Fusion is unchanged (drop-invalid, as frozen).
+  recalibration: >
+    k is recalibrated with the frozen procedure (healthy static scene, seed 31, 200 trials, frames k >= 5) for every arm;
+    it changes only where the statistic or target changes (K1, K2, K4, K5). K3 arms and the frozen arm get the frozen k,
+    which must equal the confirmed k_arb.
+
+conditions: >
+  healthy, silent_A, sun_A, silent_B, silent_C, two_faults (as the arbiter confirmation), intermittent_A and recovery (as
+  criteria/fdi_cycle.yaml: A's fault on/off in 3-8 frame segments within frames 10-29; A's fault in frames 10-19 only).
+  Faulted = all but healthy (7 conditions).
+
+part1:
+  seeds_note: "development seeds: the arbiter confirmation's committed CNNs and trial seeds (by the user's instruction)"
+  trials_per_seed: 300
+  regression_check: >
+    not a criterion: the frozen arm's per-trial SSE must equal the arbiter confirmation's arbiter (the six shared
+    conditions) and the FDI study's arbiter arm (intermittent_A, recovery) exactly.
+  selection_rule: >
+    fixed now. For each knob separately: candidates = the frozen value and that knob's other values. Eligible = healthy
+    pooled RMSE <= 1.02 x frozen (point estimate) AND healthy false switches (switched region-frames / all region-frames,
+    frames 0-39) <= 1%. Best = the eligible value with the lowest pooled RMSE across all faulted conditions (sqrt of the
+    total squared error over the 7 faulted conditions' trials and pixels, frames 10-39). If the best value's pooled
+    faulted RMSE is > 0.98 x frozen (within 2%), the frozen value is kept.
+
+part2:
+  run_if: "at least one knob's winner differs from frozen; otherwise report that and skip Part 2: the frozen arbiter is final"
+  tuned: >
+    the frozen arbiter with every knob set to its Part 1 winner, all at once; k recalibrated for the combined design with
+    the frozen procedure under the winning K1 target.
+  fresh_seeds_note: "3 NEW CNN seeds (trained before the run with the follow-up recipe, committed) and 3 NEW trial seeds; none used before (precision-relay 20260925-20261803; AF-BB 20262001-20263103)"
+  trials_per_seed: 300
+  criteria:
+    - {id: T1-faulted, text: "pooled RMSE across the faulted conditions: tuned <= 0.95 x frozen"}
+    - {id: T2-healthy, text: "healthy RMSE: tuned <= 1.02 x frozen"}
+    - {id: T3-false-switches, text: "healthy false switches of the tuned arbiter <= 1% of region-frames"}
+    - {id: T4-no-condition-worse, text: "no faulted condition: tuned RMSE > 1.05 x frozen"}
+  final_design: "tuned if T1-T4 all pass, otherwise frozen: the final design for the perfection test"
+
+dev_seeds:
+  - {cnn: 20263001, trials: 20263101}
+  - {cnn: 20263002, trials: 20263102}
+  - {cnn: 20263003, trials: 20263103}
+fresh_seeds:
+  - {cnn: 20263201, trials: 20263301}
+  - {cnn: 20263202, trials: 20263302}
+  - {cnn: 20263203, trials: 20263303}
+trials_per_seed: 300
+
+metrics: >
+  per-pixel RMSE over frames 10-39 in A's view, per condition and pooled over the faulted conditions; paired bootstrap
+  95% CIs over trials (trial x condition units for pooled ratios; 1000 resamples, seed 1); healthy false switches per
+  region-frame; switched share of A-faulted region-frames; CNN tiles per frame. Point estimates decide; CIs and per-seed
+  results reported.
+
+output: "results/sweep_part1*.json/md, results/sweep_part2*.json/md (if run); REPORT_SWEEP.md; then stop"
+
+prior_knowledge: >
+  Seen before this file was written: REPORT_ARBITER.md, REPORT_REGION.md and REPORT_FDI.md on the development seeds.
+  From them: the per-frame target makes k rise with the number of regions (REPORT_REGION.md); switches cluster at fault
+  onsets (REPORT_ARBITER.md); probation and hard exclusion hurt (REPORT_FDI.md); false flags under A faults fit the
+  A-value fill in the statistics (REPORT_FDI.md). No knob value other than frozen has been run with the 8x8 arbiter; the
+  new code has run only in unit tests (harness/tests/test_sweep.py) before this commit.
+
+# Pre-run note (committed before the calibration and the real run; not an amendment):
+dry_run: >
+  one dry run at code b75e6fa, `--run --part 1 --dry --arms frozen --jobs 0:healthy,1:intermittent_A,2:recovery
+  --trials 50` (frozen arm only; its numbers on these seeds are already public). It printed timing (13 s per condition
+  for 50 trials, frozen arm only) and the regression check: frozen per-trial SSE identical to the arbiter confirmation
+  (healthy, seed 0) and to the FDI study's arbiter arm (intermittent_A seed 1, recovery seed 2): True, True, True.
+  No other arm was run; no threshold was printed or saved.

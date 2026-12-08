@@ -1,0 +1,166 @@
+{
+ "healthy": {
+  "pixel_share": {
+   "clean": 0.8627399088541666,
+   "a valid B/C pixel misregistered": 0.0037080078125,
+   "B or C invalid, no misregistration": 0.13355208333333332
+  },
+  "rmse": {
+   "equal": 0.032658842144384276,
+   "static": 0.02344900794055796,
+   "tc-3": 0.022741980711868486,
+   "oracle": 0.05212914852533002,
+   "A-only": 0.024464988652187863
+  },
+  "sq_err_share": {
+   "equal": {
+    "clean": 0.24477829548583324,
+    "a valid B/C pixel misregistered": 0.5111925469721422,
+    "B or C invalid, no misregistration": 0.2440291575420244
+   },
+   "static": {
+    "clean": 0.36713257209430916,
+    "a valid B/C pixel misregistered": 0.17808404933860153,
+    "B or C invalid, no misregistration": 0.4547833785670891
+   },
+   "tc-3": {
+    "clean": 0.4525653197682174,
+    "a valid B/C pixel misregistered": 0.03486611580286127,
+    "B or C invalid, no misregistration": 0.5125685644289213
+   },
+   "oracle": {
+    "clean": 0.06906250303539503,
+    "a valid B/C pixel misregistered": 0.8414373653163738,
+    "B or C invalid, no misregistration": 0.08950013164823138
+   },
+   "A-only": {
+    "clean": 0.5194564548993356,
+    "a valid B/C pixel misregistered": 0.015522814622974432,
+    "B or C invalid, no misregistration": 0.46502073047769005
+   }
+  }
+ },
+ "silent_A": {
+  "pixel_share": {
+   "clean": 0.8627399088541666,
+   "a valid B/C pixel misregistered": 0.0037080078125,
+   "B or C invalid, no misregistration": 0.13355208333333332
+  },
+  "rmse": {
+   "equal": 0.24341121490018955,
+   "static": 0.323136768056381,
+   "tc-3": 0.23840975331896272,
+   "oracle": 0.192053705823517,
+   "A-only": 0.3905069263982521
+  },
+  "sq_err_share": {
+   "equal": {
+    "clean": 0.15322643975832087,
+    "a valid B/C pixel misregistered": 0.02514163593524703,
+    "B or C invalid, no misregistration": 0.8216319243064322
+   },
+   "static": {
+    "clean": 0.4039162547328224,
+    "a valid B/C pixel misregistered": 0.016827923845955762,
+    "B or C invalid, no misregistration": 0.5792558214212218
+   },
+   "tc-3": {
+    "clean": 0.01850359143050695,
+    "a valid B/C pixel misregistered": 0.03933019286553778,
+    "B or C invalid, no misregistration": 0.9421662157039552
+   },
+   "oracle": {
+    "clean": 0.012784345266315538,
+    "a valid B/C pixel misregistered": 0.12926036642397548,
+    "B or C invalid, no misregistration": 0.8579552883097092
+   },
+   "A-only": {
+    "clean": 0.5224022703328082,
+    "a valid B/C pixel misregistered": 0.01508041818899051,
+    "B or C invalid, no misregistration": 0.4625173114782014
+   }
+  }
+ },
+ "silent_B": {
+  "pixel_share": {
+   "clean": 0.44609212239583335,
+   "a valid B/C pixel misregistered": 0.002911458333333333,
+   "B or C invalid, no misregistration": 0.5509964192708333
+  },
+  "rmse": {
+   "equal": 0.08648729631578857,
+   "static": 0.03989013663214344,
+   "tc-3": 0.02605402822398665,
+   "oracle": 0.044017740523359355,
+   "A-only": 0.024464988652187863
+  },
+  "sq_err_share": {
+   "equal": {
+    "clean": 0.6420351371483132,
+    "a valid B/C pixel misregistered": 0.07608824383285769,
+    "B or C invalid, no misregistration": 0.28187661901882904
+   },
+   "static": {
+    "clean": 0.5093813361637576,
+    "a valid B/C pixel misregistered": 0.06307232557768612,
+    "B or C invalid, no misregistration": 0.4275463382585562
+   },
+   "tc-3": {
+    "clean": 0.17617953588820956,
+    "a valid B/C pixel misregistered": 0.10718530331732072,
+    "B or C invalid, no misregistration": 0.7166351607944699
+   },
+   "oracle": {
+    "clean": 0.04186826564553985,
+    "a valid B/C pixel misregistered": 0.7529393209066931,
+    "B or C invalid, no misregistration": 0.2051924134477672
+   },
+   "A-only": {
+    "clean": 0.18855439034758142,
+    "a valid B/C pixel misregistered": 0.01084331931585613,
+    "B or C invalid, no misregistration": 0.8006022903365626
+   }
+  }
+ },
+ "sun_A": {
+  "pixel_share": {
+   "clean": 0.8627399088541666,
+   "a valid B/C pixel misregistered": 0.0037080078125,
+   "B or C invalid, no misregistration": 0.13355208333333332
+  },
+  "rmse": {
+   "equal": 0.155590654378203,
+   "static": 0.20713479861817063,
+   "tc-3": 0.15320144768456873,
+   "oracle": 0.12840285194944834,
+   "A-only": 0.2517035622502397
+  },
+  "sq_err_share": {
+   "equal": {
+    "clean": 0.17039654120251388,
+    "a valid B/C pixel misregistered": 0.04311465183093483,
+    "B or C invalid, no misregistration": 0.7864888069665515
+   },
+   "static": {
+    "clean": 0.43356303158893444,
+    "a valid B/C pixel misregistered": 0.022879996184928548,
+    "B or C invalid, no misregistration": 0.5435569722261369
+   },
+   "tc-3": {
+    "clean": 0.025869229860946488,
+    "a valid B/C pixel misregistered": 0.05104373782361824,
+    "B or C invalid, no misregistration": 0.9230870323154355
+   },
+   "oracle": {
+    "clean": 0.01872005159366036,
+    "a valid B/C pixel misregistered": 0.2026002151710835,
+    "B or C invalid, no misregistration": 0.778679733235256
+   },
+   "A-only": {
+    "clean": 0.5540164067865118,
+    "a valid B/C pixel misregistered": 0.019486273347750136,
+    "B or C invalid, no misregistration": 0.42649731986573786
+   }
+  }
+ }
+}

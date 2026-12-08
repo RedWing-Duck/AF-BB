@@ -1,0 +1,11 @@
+chain length j | poses | RMSE all (m) | RMSE off depth edges | share of pixels off by > 0.1 m
+ 1 | true      | 0.0645 | 0.0255 | 0.0106
+ 2 | true      | 0.0861 | 0.0407 | 0.0415
+ 4 | true      | 0.1148 | 0.0675 | 0.0959
+ 8 | true      | 0.1458 | 0.1037 | 0.1646
+15 | true      | 0.1632 | 0.1270 | 0.1964
+ 1 | estimated | 0.1080 | 0.0494 | 0.0496
+ 2 | estimated | 0.1175 | 0.0564 | 0.0623
+ 4 | estimated | 0.1299 | 0.0677 | 0.0843
+ 8 | estimated | 0.1446 | 0.0842 | 0.1112
+15 | estimated | 0.1560 | 0.0993 | 0.1316

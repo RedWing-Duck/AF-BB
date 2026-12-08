@@ -1,0 +1,10 @@
+[seed 0] healthy: 257 s; regression {'premium': True, 'cheap_arbiter': True}
+[seed 0] specular_ind: 261 s; regression {'premium': True, 'cheap_arbiter': True}
+[seed 0] sun_ind: 258 s; regression {'premium': True, 'cheap_arbiter': True}
+[seed 0] interference: 272 s; regression {'premium': True, 'cheap_arbiter': True}
+[seed 1] noise_cm: 330 s; regression {'premium': True, 'cheap_arbiter': True}
+[seed 1] scatter_cm: 339 s; regression {'premium': True, 'cheap_arbiter': True}
+[seed 1] internal: 266 s; regression {'premium': True, 'cheap_arbiter': True}
+[seed 2] noise_ind_rel: 275 s; regression {'premium': True, 'cheap_arbiter': True}
+[seed 2] scatter_ind: 296 s; regression {'premium': True, 'cheap_arbiter': True}
+[seed 2] contamination: 269 s; regression {'premium': True, 'cheap_arbiter': True}

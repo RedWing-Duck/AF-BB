@@ -1,0 +1,6 @@
+[seed 0] calibration 150 s
+[seed 0] two_faults: 260 s
+[seed 1] calibration 148 s
+[seed 1] two_faults: 252 s
+[seed 2] calibration 139 s
+[seed 2] two_faults: 253 s

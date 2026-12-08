@@ -1,0 +1,144 @@
+# AF-BB MIXED SENSOR TYPES. Committed before any run; no amendments after the run starts; results final.
+# Code: usecases/mixed.py (commit 9d15f1d; reuses premium.py, validity.py, gate.py and what they use, unchanged).
+usecase: mixed
+
+question: >
+  Does mixing sensor technologies (ToF and stereo) catch faults that fool every camera of one type, and does 'vote first,
+  arbiter second' give a better coverage / silent-error trade-off than either method alone?
+
+setup: >
+  REPORT_VALIDITY.md's setup (criteria/validity.yaml, final 48f15b8), cheap cameras only, no premium arms: the scene with
+  the moving obstacle, the 30 Hz clock (60 frames, faults in frames 15-44, metrics over 15-44), the cheap ToF model
+  (A reference 1x, B 5 cm left 2x, C 5 cm right 1.5x, no validity output), the same random draws in the same order
+  (premium.Sim, premium.Draws, generator [trial seed, chunk start]). Stereo cameras draw from their own generator
+  [trial seed, chunk start, 11] (per frame: noise for SB then SC, then two uniform fields each), so the ToF stream is
+  unchanged. Stereo outputs a validity mask (invalid = no depth), as real stereo cameras do.
+
+seeds_note: "REPORT_VALIDITY.md's seeds (the premium study's trial seeds), by the user's instruction; no CNN is used"
+seeds:
+  - {cnn: 20263401, trials: 20263501}
+  - {cnn: 20263402, trials: 20263502}
+  - {cnn: 20263403, trials: 20263503}
+trials_per_seed: 300
+
+regression_check: >
+  cheap-A, S1-arbiter and S1-vote (100 mm) equal REPORT_VALIDITY.md's cheap-A, cheap-arbiter and cheap-vote-t100 per trial
+  (every metric) in every condition; in the two stereo-only conditions the ToF cameras are healthy and the comparison is
+  against validity's healthy files. All 45 files; recorded and reported.
+
+stereo_model:     # every parameter an assumption (no device is modelled)
+  noise: >
+    sigma_z = C z^2 = z^2 sigma_d / (f b), on range. C = 0.0102 / 2^2 m^-1: at 2 m it equals cheap camera A's median 1 sigma
+    over healthy-scene pixels at 1.9-2.1 m (10.2 mm; characterisation below). With f = 457 px (a 640-px-wide sensor, 70 deg
+    horizontal field of view) and b = 0.05 m this is sigma_d = 0.058 px. Independent per pixel and frame (real stereo noise
+    is spatially correlated: a limitation). No systematic error (like the cheap ToF model).
+  edges: "invalid at depth edges of its own view (> 0.3 m jump to a 4-neighbour: occlusion / left-right check)"
+  textureless: >
+    boxes 0 and 2 are permanently textureless (plain) surfaces; there a pixel is invalid with probability 0.5, otherwise its
+    noise is 10x. In textureless_st, the floor region x 1.7-2.9 m, y 1.9-3.1 m (a plain sheet; the wet patch's footprint)
+    is also textureless.
+  low_light: "lowlight_st: noise 4x and 20% of pixels invalid (independent), whole image"
+  immunity: "unaffected by sunlight / ambient light, ToF scattered light (the retroreflective obstacle is ordinary texture to stereo) and multi-ToF interference"
+  specular: >
+    on the wet floor patch (specular_ind and specular_cm) stereo matches the reflected scene: it measures the reflection's
+    apparent depth, the same virtual range as the ToF specular return (camera -> floor -> reflected surface). A perfect
+    mirror gives this for any viewpoint, so stereo sees it in both specular conditions (the ToF 'ind' version assumed only
+    camera A is at the specular angle; stereo does not share that assumption).
+  characterisation: >
+    (model properties, before any run; 20 trials, seed 52, frames 0-59, the stereo camera at C's pose) 1 sigma p10 / p50 /
+    p90: cheap A 5.9 / 14.5 / 33.6 mm, stereo 7.3 / 19.9 / 45.6 mm; textureless share of the stereo view 8.1% (boxes), 22.2%
+    with the floor sheet; depth-edge pixels 6.4%.
+
+camera_sets:
+  S1: "ToF A, ToF B, ToF C (REPORT_VALIDITY.md's cheap triple)"
+  S2: "ToF A, ToF B, stereo at C's pose (5 cm right)"
+  S3: "ToF A, stereo at B's pose, stereo at C's pose"
+  reference: "ToF A in every set (the arbiter's default and the time-to-detect reference)"
+
+methods:          # every set; raw depth
+  vote: "per-pixel median of the valid cameras (ToF A always valid; B, C reprojection-valid, stereo also stereo-valid), used only if >= 2 valid cameras agree within 100 mm"
+  arbiter: "the frozen arbiter (gate.arbiter; the frozen statistic with the fill rule; drop-invalid TC fusion in switched regions)"
+  vote_then_arbiter: >
+    the vote wherever it decides; where it cannot (fewer than two valid cameras agree), the valid camera with the lowest
+    TC variance in the pixel's 8x8 region (the camera the arbiter's regional estimates trust most). ToF A is always valid,
+    so every pixel is output.
+  context: "cheap-A: ToF A alone"
+
+calibration: >
+  per set, the frozen procedure exactly as premium.calibrate's pass 1 (healthy static scene, seed 31, 200 trials, the 30 Hz
+  clock over its 120 frames, gate.frame's draws for the ToF cameras; stereo from generator [31, 11]): k = 99th percentile
+  over frames k >= 5 of the per-frame max over regions of min(v_A / v_B, v_A / v_C). S1's must equal the premium study's
+  k_arb (0.8602). Committed as results/mixed_calibration.json before the run.
+
+conditions: >
+  all 13 of REPORT_VALIDITY.md's conditions plus 2 stereo-specific ones (15). The ToF faults keep their definitions:
+  single-camera faults hit ToF A only (noise_ind, noise_ind_rel, specular_ind, scatter_ind, sun_ind, contamination,
+  internal); the ToF-specific common faults hit every ToF camera at once (sun_cm, scatter_cm, interference, specular_cm);
+  noise_cm hits every ToF camera (stereo unaffected: an assumption). Stereo: affected only by the specular patch (both
+  specular conditions) and by the stereo-specific faults, which hit every stereo camera at once: textureless_st, lowlight_st
+  (frames 15-44). noise_ind_rel equals noise_ind for cheap cameras and is not pooled.
+pools:
+  ToF-common: [sun_cm, scatter_cm, interference, specular_cm]
+  stereo-specific: [textureless_st, lowlight_st]
+  single-camera: [noise_ind, specular_ind, scatter_ind, sun_ind, contamination, internal]
+  all-faults: "single-camera + ToF-common + stereo-specific + noise_cm (13 conditions)"
+
+metrics: >
+  frames 15-44 (premium.metrics): coverage (usable pixels / pixels; no arm stops), silent error rate (usable pixels with
+  |error| > 50 mm / usable pixels), RMSE on usable pixels (edge within 2 px / interior), time to detect for faults on ToF A
+  (first frame with >= 50% of A's affected pixels handled: withheld, or output not A's value), check cost (hand counts);
+  the coverage / silent-error point for every method and set, pooled per group; for the specular conditions, on A's patch
+  pixels: where camera B / C is valid, the share where both A and it are wrong (> 50 mm) and where they agree within 100 mm
+  on the wrong value. Pooled over conditions in trial x condition units; paired bootstrap 95% CIs over trials (1000
+  resamples, seed 1); per seed reported; point estimates decide.
+
+criteria:
+  - {id: M1-ToF-common, text: "pooled over ToF-common: S2-vote silent error rate <= 0.5 x S1-vote's"}
+  - {id: M2-stereo-specific, text: "pooled over stereo-specific: S2-vote silent error rate <= S1-vote's"}
+  - {id: M3-healthy-RMSE, text: "healthy: S2-vote RMSE (usable pixels) <= 1.05 x S1-vote's"}
+  - id: M4
+    text: "per set (M4-S1, M4-S2, M4-S3), pooled over all-faults: vote-then-arbiter coverage >= vote coverage + 0.05 AND its silent error rate <= 1.25 x the vote's"
+  - id: M5
+    text: "per set (M5-S1, M5-S2, M5-S3), pooled over all-faults: vote-then-arbiter silent error rate <= 0.75 x the arbiter's AND its coverage >= 0.97 x the arbiter's"
+  - id: M6-specular
+    text: "specular_ind and specular_cm: all sets reported, with the ToF / stereo wrong-value agreement; pre-registered expectation: partly common-mode across technologies"
+
+outputs: "results/mixed_calibration.json, mixed_seed<i>_<condition>.json, mixed.{json,md}, mixed_tradeoff.png (coverage / silent error per camera set and fault group); REPORT_MIXED.md; then stop"
+
+limitations: >
+  simulation; the stereo model is a set of assumptions, not a device; stereo noise is independent per pixel; no stereo
+  matching artefacts beyond the textureless rule (repetitive texture, calibration drift); the low-light model is a single
+  magnitude; stereo unaffected by noise_cm by assumption; 64 x 48 resolution for every camera; the cheap models have no
+  systematic error; the seeds are reused from REPORT_VALIDITY.md.
+
+prior_knowledge: >
+  Seen before this file was written: every earlier AF-BB report and note, in particular REPORT_VALIDITY.md and
+  NOTE_VOTE_VS_ARBITER.md on these seeds (for the cheap triple, the vote at 100 mm: pooled over five conditions coverage
+  0.887, silent 0.060; the plain arbiter: coverage 1.000, silent 0.145; these are S1's vote and arbiter here), and the stereo
+  model characterisation above. No S2 or S3 arm and no vote-then-arbiter arm has been run on the study seeds; the new code
+  has run only in unit tests (harness/tests/test_mixed.py: 2-trial runs of interference and lowlight_st on a non-study seed
+  with placeholder thresholds, checking the regression; no metric was printed) before this commit.
+
+# Amendment 1 (by the user's instruction; committed before the calibration and the real run; code 01962cb):
+amendment_1:
+  stereo_disparity_noise_assumptions:
+    primary: >
+      sigma_d about 0.058 px (C = 0.00255 m^-1; sigma_z = 10.2 mm at 2 m): chosen to make stereo's error at 2 m match
+      cheap camera A's (see stereo_model.noise). Kept as the primary setting for every criterion.
+    sensitivity: >
+      sigma_d = 0.15 px with the same baseline (0.05 m) and focal length (457 px): C = 0.15 / (457 x 0.05) = 0.00656 m^-1,
+      sigma_z = 26.3 mm at 2 m (2.6x the primary). Reason (from the user): 0.058 px disparity noise is optimistic for
+      real-time stereo; 0.15 px is a more typical real-time figure. Applied to the S2 and S3 camera sets only.
+  sets_added: >
+    S2-hi (ToF A, ToF B, stereo at C, 0.15 px) and S3-hi (ToF A, stereo at B and C, 0.15 px), with the same draws as S2,
+    S3 (noise = the same N(0,1) field x the larger sigma; the same invalid-pixel draws), all three methods, and k per set by
+    the same frozen calibration procedure (k_S2-hi, k_S3-hi in results/mixed_calibration.json).
+  criteria_added: >
+    M1-ToF-common-hi, M2-stereo-specific-hi, M3-healthy-RMSE-hi: M1-M3 with S2-hi-vote in place of S2-vote (same
+    thresholds, same pools). Reported with pass/fail as a sensitivity; the primary M1-M3 are unchanged. M4, M5 remain on
+    S1, S2, S3 only; S2-hi and S3-hi points are reported in the tables and the plot.
+  smoke_test_disclosure: >
+    before this amendment, one dry run at code 9d15f1d, `--run --dry --jobs 0:specular_cm,1:textureless_st --trials 50`
+    with placeholder thresholds (no calibration file existed): it printed timing (33 s and 32 s per condition for 50
+    trials) and the regression check on the first 50 trials (True, True). No metric of any S2, S3 or vote-then-arbiter arm,
+    and no threshold, was printed or saved. After the amendment the code ran only in unit tests before this commit.

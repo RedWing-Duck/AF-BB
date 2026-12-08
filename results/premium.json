@@ -1,0 +1,1547 @@
+{
+ "criteria_commit": "eeb3c5f2f366fe34d82099f2fb8ff4f5eb77b0cc",
+ "code_commits": [
+  "c77ba352633bad344cb90335ac43ac33a7ffed51"
+ ],
+ "criteria": [
+  {
+   "id": "P1-independent-silent",
+   "text": "cheap-arbiter silent error rate / premium-single's <= 1 in each",
+   "passed": false,
+   "detail": [
+    "noise_ind: 0.294 (0.292-0.295)",
+    "specular_ind: 0.419 (0.416-0.421)",
+    "scatter_ind: 1.400 (1.388-1.413)"
+   ]
+  },
+  {
+   "id": "P2-availability",
+   "text": "cheap-arbiter availability >= premium-single's in each",
+   "passed": true,
+   "detail": [
+    "contamination: 1.000 vs 0.067",
+    "internal: 1.000 vs 0.067"
+   ]
+  },
+  {
+   "id": "P3-healthy-accuracy",
+   "text": "cheap-arbiter RMSE / premium-single RMSE (usable pixels), reported",
+   "passed": null,
+   "detail": [
+    "1.292 (1.262-1.324)"
+   ]
+  },
+  {
+   "id": "P4-common-mode",
+   "text": "expectation: no arm catches (handles >= 50% of affected pixels), reported",
+   "passed": null,
+   "expectation_held": false,
+   "detail": [
+    "noise_cm premium-single: handled 0.863 (caught)",
+    "noise_cm premium-dual-f0: handled 0.984 (caught)",
+    "noise_cm cheap-arbiter: handled 0.046 (not caught)",
+    "specular_cm premium-single: handled 0.484 (not caught)",
+    "specular_cm premium-dual-f0: handled 0.643 (caught)",
+    "specular_cm cheap-arbiter: handled 0.001 (not caught)",
+    "scatter_cm premium-single: handled 0.437 (not caught)",
+    "scatter_cm premium-dual-f0: handled 0.670 (caught)",
+    "scatter_cm cheap-arbiter: handled 0.001 (not caught)",
+    "sun_cm premium-single: handled 1.000 (caught)",
+    "sun_cm premium-dual-f0: handled 1.000 (caught)",
+    "sun_cm cheap-arbiter: handled 0.054 (not caught)"
+   ]
+  }
+ ],
+ "metrics": {
+  "healthy": {
+   "premium-single": {
+    "silent": [
+     3.298482053653238e-05,
+     2.9199082058124106e-05,
+     3.693510279274256e-05
+    ],
+    "coverage": 0.9744533299575617,
+    "availability": 1.0,
+    "rmse": 0.014547129529235479,
+    "rmse_edge": 0.014568544728412913,
+    "rmse_int": 0.01454333545488323,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.00015756480954230137,
+     0.00011444338539700293,
+     0.00020604546832050049
+    ],
+    "coverage": 0.8907300106095679,
+    "availability": 1.0,
+    "rmse": 0.011767029723113602,
+    "rmse_edge": 0.01289694954865925,
+    "rmse_int": 0.011592607319395891,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.00015756480954230137,
+     0.00011444338539700293,
+     0.00020604546832050049
+    ],
+    "coverage": 0.8907300106095679,
+    "availability": 1.0,
+    "rmse": 0.011767029723113602,
+    "rmse_edge": 0.01289694954865925,
+    "rmse_int": 0.011592607319395891,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.00015756480954230137,
+     0.00011444338539700293,
+     0.00020604546832050049
+    ],
+    "coverage": 0.8907300106095679,
+    "availability": 1.0,
+    "rmse": 0.011767029723113602,
+    "rmse_edge": 0.01289694954865925,
+    "rmse_int": 0.011592607319395891,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.02437208236882716,
+     0.02431161868248457,
+     0.024438429241415895
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.018801080835965912,
+    "rmse_edge": 0.03041052535517722,
+    "rmse_int": 0.01556400398695271,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.04483725163966049,
+     0.044757454427083336,
+     0.04492701732494213
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.024304136528192084,
+    "rmse_edge": 0.03031450555834219,
+    "rmse_int": 0.022951503984222837,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.02437160011574074,
+     0.024311054747781637,
+     0.024437847222222222
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.018800989594399922,
+    "rmse_edge": 0.03041075790350463,
+    "rmse_int": 0.01556378383387255,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "noise_ind": {
+   "premium-single": {
+    "silent": [
+     0.5470779193615248,
+     0.5445244171357635,
+     0.5496754624581597
+    ],
+    "coverage": 0.1368972198109568,
+    "availability": 1.0,
+    "rmse": 0.12444584247014114,
+    "rmse_edge": 0.09708238497447687,
+    "rmse_int": 0.12932673208027462,
+    "handled": 0.8631027801890432,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.006458578000118357,
+     0.006066877134333763,
+     0.006873156594563353
+    ],
+    "coverage": 0.05785884452160494,
+    "availability": 1.0,
+    "rmse": 0.019104038571555196,
+    "rmse_edge": 0.01870212040044337,
+    "rmse_int": 0.019213707186377726,
+    "handled": 0.942141155478395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.006458578000118357,
+     0.006066877134333763,
+     0.006873156594563353
+    ],
+    "coverage": 0.05785884452160494,
+    "availability": 1.0,
+    "rmse": 0.019104038571555196,
+    "rmse_edge": 0.01870212040044337,
+    "rmse_int": 0.019213707186377726,
+    "handled": 0.942141155478395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.006458578000118357,
+     0.006066877134333763,
+     0.006873156594563353
+    ],
+    "coverage": 0.05785884452160494,
+    "availability": 1.0,
+    "rmse": 0.019104038571555196,
+    "rmse_edge": 0.01870212040044337,
+    "rmse_int": 0.019213707186377726,
+    "handled": 0.942141155478395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.16063534432870372,
+     0.16036535855516976,
+     0.16092711226851852
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.17541348364881573,
+    "rmse_edge": 0.3394514869094702,
+    "rmse_int": 0.1196873625929882,
+    "handled": 0.9918942901234568,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.16973261477623458,
+     0.16949387900270063,
+     0.1699995720003858
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.1937352282728897,
+    "rmse_edge": 0.3611944436294545,
+    "rmse_int": 0.13942445174931947,
+    "handled": 0.9918942901234568,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.6991904658564815,
+     0.6978705355420525,
+     0.7005658049406829
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.3527402080700381,
+    "rmse_edge": 0.4546014642847038,
+    "rmse_int": 0.3292616013884963,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "noise_ind_rel": {
+   "premium-single": {
+    "silent": [
+     0.33505267430431807,
+     0.33400531172010645,
+     0.3361406068985344
+    ],
+    "coverage": 0.4379760440779321,
+    "availability": 1.0,
+    "rmse": 0.05395213215215049,
+    "rmse_edge": 0.0522005008144231,
+    "rmse_int": 0.054228831867206805,
+    "handled": 0.5620239559220679,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.013501863387917935,
+     0.01289168059532034,
+     0.014096580686475424
+    ],
+    "coverage": 0.2669956114969136,
+    "availability": 1.0,
+    "rmse": 0.020104711296751357,
+    "rmse_edge": 0.021145222889386563,
+    "rmse_int": 0.019946663707022583,
+    "handled": 0.7330043885030865,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.013501863387917935,
+     0.01289168059532034,
+     0.014096580686475424
+    ],
+    "coverage": 0.2669956114969136,
+    "availability": 1.0,
+    "rmse": 0.020104711296751357,
+    "rmse_edge": 0.021145222889386563,
+    "rmse_int": 0.019946663707022583,
+    "handled": 0.7330043885030865,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.013501863387917935,
+     0.01289168059532034,
+     0.014096580686475424
+    ],
+    "coverage": 0.2669956114969136,
+    "availability": 1.0,
+    "rmse": 0.020104711296751357,
+    "rmse_edge": 0.021145222889386563,
+    "rmse_int": 0.019946663707022583,
+    "handled": 0.7330043885030865,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.16063534432870372,
+     0.16036535855516976,
+     0.16092711226851852
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.17541348364881573,
+    "rmse_edge": 0.3394514869094702,
+    "rmse_int": 0.1196873625929882,
+    "handled": 0.9918942901234568,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.16973261477623458,
+     0.16949387900270063,
+     0.1699995720003858
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.1937352282728897,
+    "rmse_edge": 0.3611944436294545,
+    "rmse_int": 0.13942445174931947,
+    "handled": 0.9918942901234568,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.6991904658564815,
+     0.6978705355420525,
+     0.7005658049406829
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.3527402080700381,
+    "rmse_edge": 0.4546014642847038,
+    "rmse_int": 0.3292616013884963,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "noise_cm": {
+   "premium-single": {
+    "silent": [
+     0.5470779193615248,
+     0.5445244171357635,
+     0.5496754624581597
+    ],
+    "coverage": 0.1368972198109568,
+    "availability": 1.0,
+    "rmse": 0.12444584247014114,
+    "rmse_edge": 0.09708238497447687,
+    "rmse_int": 0.12932673208027462,
+    "handled": 0.8631027801890432,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.18193492481446494,
+     0.1792843356735117,
+     0.18473822214545593
+    ],
+    "coverage": 0.016194986979166666,
+    "availability": 1.0,
+    "rmse": 0.042423743645297315,
+    "rmse_edge": 0.03078464696448851,
+    "rmse_int": 0.04661575916978741,
+    "handled": 0.9838050130208333,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.18193492481446494,
+     0.1792843356735117,
+     0.18473822214545593
+    ],
+    "coverage": 0.016194986979166666,
+    "availability": 1.0,
+    "rmse": 0.042423743645297315,
+    "rmse_edge": 0.03078464696448851,
+    "rmse_int": 0.04661575916978741,
+    "handled": 0.9838050130208333,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.18193492481446494,
+     0.1792843356735117,
+     0.18473822214545593
+    ],
+    "coverage": 0.016194986979166666,
+    "availability": 1.0,
+    "rmse": 0.042423743645297315,
+    "rmse_edge": 0.03078464696448851,
+    "rmse_int": 0.04661575916978741,
+    "handled": 0.9838050130208333,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.6940741825810185,
+     0.6928657235604746,
+     0.6953468129099151
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.3525128077850159,
+    "rmse_edge": 0.45471508179974957,
+    "rmse_int": 0.3289399400269497,
+    "handled": 0.045522376543209876,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.7926276041666667,
+     0.7917573793764467,
+     0.793435221956983
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.3882139334450626,
+    "rmse_edge": 0.48202222571633535,
+    "rmse_int": 0.3671712390234032,
+    "handled": 0.045522376543209876,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.6991904658564815,
+     0.6978705355420525,
+     0.7005658049406829
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.3527402080700381,
+    "rmse_edge": 0.4546014642847038,
+    "rmse_int": 0.3292616013884963,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "specular_ind": {
+   "premium-single": {
+    "silent": [
+     0.08834175462944324,
+     0.0877932596169454,
+     0.08888070349359298
+    ],
+    "coverage": 0.8959631558641975,
+    "availability": 1.0,
+    "rmse": 0.832388268288062,
+    "rmse_edge": 0.13278892757297886,
+    "rmse_int": 0.9075587809552487,
+    "handled": 0.4840012454798282,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.00019413448057058354,
+     0.0001416925648629038,
+     0.00025275956603014596
+    ],
+    "coverage": 0.7338707561728395,
+    "availability": 1.0,
+    "rmse": 0.012289300642485783,
+    "rmse_edge": 0.01294052287167775,
+    "rmse_int": 0.012168421171617452,
+    "handled": 0.9985843674983232,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.00019413448057058354,
+     0.0001416925648629038,
+     0.00025275956603014596
+    ],
+    "coverage": 0.7338707561728395,
+    "availability": 1.0,
+    "rmse": 0.012289300642485783,
+    "rmse_edge": 0.01294052287167775,
+    "rmse_int": 0.012168421171617452,
+    "handled": 0.9985843674983232,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.00019413448057058354,
+     0.0001416925648629038,
+     0.00025275956603014596
+    ],
+    "coverage": 0.7338707561728395,
+    "availability": 1.0,
+    "rmse": 0.012289300642485783,
+    "rmse_edge": 0.01294052287167775,
+    "rmse_int": 0.012168421171617452,
+    "handled": 0.9985843674983232,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.036975477430555556,
+     0.03687308093412423,
+     0.037086381474247684
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.11661130852595519,
+    "rmse_edge": 0.11973748651309678,
+    "rmse_int": 0.11599280646762761,
+    "handled": 0.9924443249287034,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.05544279272762346,
+     0.05536178958092207,
+     0.055529616066261576
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.11920777845008829,
+    "rmse_edge": 0.12172923253780941,
+    "rmse_int": 0.11871059340912021,
+    "handled": 0.9924443249287034,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.19074913194444446,
+     0.18977454547646605,
+     0.19171144687982253
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 1.1670456484671379,
+    "rmse_edge": 0.2817077635611464,
+    "rmse_int": 1.2695430248893007,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "specular_cm": {
+   "premium-single": {
+    "silent": [
+     0.08834175462944324,
+     0.0877932596169454,
+     0.08888070349359298
+    ],
+    "coverage": 0.8959631558641975,
+    "availability": 1.0,
+    "rmse": 0.832388268288062,
+    "rmse_edge": 0.13278892757297886,
+    "rmse_int": 0.9075587809552487,
+    "handled": 0.4840012454798282,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.06971739443864165,
+     0.06926246979646494,
+     0.07014175840290732
+    ],
+    "coverage": 0.786459358121142,
+    "availability": 1.0,
+    "rmse": 0.7146922478537924,
+    "rmse_edge": 0.08279308568440531,
+    "rmse_int": 0.7710680437810962,
+    "handled": 0.6433118755400814,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.06971739443864165,
+     0.06926246979646494,
+     0.07014175840290732
+    ],
+    "coverage": 0.786459358121142,
+    "availability": 1.0,
+    "rmse": 0.7146922478537924,
+    "rmse_edge": 0.08279308568440531,
+    "rmse_int": 0.7710680437810962,
+    "handled": 0.6433118755400814,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.06971739443864165,
+     0.06926246979646494,
+     0.07014175840290732
+    ],
+    "coverage": 0.786459358121142,
+    "availability": 1.0,
+    "rmse": 0.7146922478537924,
+    "rmse_edge": 0.08279308568440531,
+    "rmse_int": 0.7710680437810962,
+    "handled": 0.6433118755400814,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.19074760079089506,
+     0.18977315809461806,
+     0.19171032232590662
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 1.1670122517619912,
+    "rmse_edge": 0.28170606669227827,
+    "rmse_int": 1.269506420081354,
+    "handled": 0.0014258542426908655,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.19804908130787038,
+     0.1971572521821952,
+     0.1989486183449074
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 1.1673579179658526,
+    "rmse_edge": 0.28419689119789143,
+    "rmse_int": 1.2697779806932832,
+    "handled": 0.0014258542426908655,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.19074913194444446,
+     0.18977454547646605,
+     0.19171144687982253
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 1.1670456484671379,
+    "rmse_edge": 0.2817077635611464,
+    "rmse_int": 1.2695430248893007,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "scatter_ind": {
+   "premium-single": {
+    "silent": [
+     0.05701702195132614,
+     0.056351728290494736,
+     0.057688533526885515
+    ],
+    "coverage": 0.9385072217399691,
+    "availability": 1.0,
+    "rmse": 0.11512897928138872,
+    "rmse_edge": 0.30261301455778195,
+    "rmse_int": 0.027541024203340324,
+    "handled": 0.43706280842042433,
+    "det_trials": 900,
+    "det_found": 350,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.0012937233121877753,
+     0.001203910408878456,
+     0.0013917467121013847
+    ],
+    "coverage": 0.824795597029321,
+    "availability": 1.0,
+    "rmse": 0.011956496593436604,
+    "rmse_edge": 0.013446307454280165,
+    "rmse_int": 0.01179275785250862,
+    "handled": 0.9704509434641885,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.0012937233121877753,
+     0.001203910408878456,
+     0.0013917467121013847
+    ],
+    "coverage": 0.824795597029321,
+    "availability": 1.0,
+    "rmse": 0.011956496593436604,
+    "rmse_edge": 0.013446307454280165,
+    "rmse_int": 0.01179275785250862,
+    "handled": 0.9704509434641885,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.0012937233121877753,
+     0.001203910408878456,
+     0.0013917467121013847
+    ],
+    "coverage": 0.824795597029321,
+    "availability": 1.0,
+    "rmse": 0.011956496593436604,
+    "rmse_edge": 0.013446307454280165,
+    "rmse_int": 0.01179275785250862,
+    "handled": 0.9704509434641885,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.07980934124228395,
+     0.07910852050781249,
+     0.080548994803723
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.14447648132380386,
+    "rmse_edge": 0.3524260738201034,
+    "rmse_int": 0.02745520511388407,
+    "handled": 0.8078330426012545,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.09396971450617284,
+     0.09341192039207176,
+     0.0945299144603588
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.14667644303882524,
+    "rmse_edge": 0.3557374492128883,
+    "rmse_int": 0.032594996325434056,
+    "handled": 0.8078330426012545,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.1142493007330247,
+     0.11329676408179011,
+     0.11518316997010031
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.1654814904183883,
+    "rmse_edge": 0.3991553924783786,
+    "rmse_int": 0.041154847189367336,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "scatter_cm": {
+   "premium-single": {
+    "silent": [
+     0.05701702195132614,
+     0.056351728290494736,
+     0.057688533526885515
+    ],
+    "coverage": 0.9385072217399691,
+    "availability": 1.0,
+    "rmse": 0.11512897928138872,
+    "rmse_edge": 0.30261301455778195,
+    "rmse_int": 0.027541024203340324,
+    "handled": 0.43706280842042433,
+    "det_trials": 900,
+    "det_found": 350,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.036617666765879596,
+     0.03627884018492514,
+     0.036952463269388246
+    ],
+    "coverage": 0.854688705632716,
+    "availability": 1.0,
+    "rmse": 0.06438183453463246,
+    "rmse_edge": 0.18208916715043877,
+    "rmse_int": 0.02049268602486262,
+    "handled": 0.6696148957738361,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.036617666765879596,
+     0.03627884018492514,
+     0.036952463269388246
+    ],
+    "coverage": 0.854688705632716,
+    "availability": 1.0,
+    "rmse": 0.06438183453463246,
+    "rmse_edge": 0.18208916715043877,
+    "rmse_int": 0.02049268602486262,
+    "handled": 0.6696148957738361,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.036617666765879596,
+     0.03627884018492514,
+     0.036952463269388246
+    ],
+    "coverage": 0.854688705632716,
+    "availability": 1.0,
+    "rmse": 0.06438183453463246,
+    "rmse_edge": 0.18208916715043877,
+    "rmse_int": 0.02049268602486262,
+    "handled": 0.6696148957738361,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.11423980034722223,
+     0.11328750452112268,
+     0.11517327504099152
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.16548558806419866,
+    "rmse_edge": 0.399167324392005,
+    "rmse_int": 0.04115199838095007,
+    "handled": 0.000588796780849761,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.12799348958333334,
+     0.12714164888358412,
+     0.12881950352044752
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.1663255268193971,
+    "rmse_edge": 0.39990030737496973,
+    "rmse_int": 0.043731123861028294,
+    "handled": 0.000588796780849761,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.1142493007330247,
+     0.11329676408179011,
+     0.11518316997010031
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.1654814904183883,
+    "rmse_edge": 0.3991553924783786,
+    "rmse_int": 0.041154847189367336,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "sun_ind": {
+   "premium-single": {
+    "silent": [
+     3.8288876562397845e-05,
+     3.3522249871032206e-05,
+     4.325826308157234e-05
+    ],
+    "coverage": 0.4855419680748457,
+    "availability": 1.0,
+    "rmse": 0.01466867624801918,
+    "rmse_edge": 0.014993312865508875,
+    "rmse_int": 0.014625976317779298,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     9.722036188933444e-05,
+     7.432439990426895e-05,
+     0.00012061232667818139
+    ],
+    "coverage": 0.4589621551890432,
+    "availability": 1.0,
+    "rmse": 0.011504824088345854,
+    "rmse_edge": 0.013334161465082595,
+    "rmse_int": 0.011291295162280895,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     9.722036188933444e-05,
+     7.432439990426895e-05,
+     0.00012061232667818139
+    ],
+    "coverage": 0.4589621551890432,
+    "availability": 1.0,
+    "rmse": 0.011504824088345854,
+    "rmse_edge": 0.013334161465082595,
+    "rmse_int": 0.011291295162280895,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     9.722036188933444e-05,
+     7.432439990426895e-05,
+     0.00012061232667818139
+    ],
+    "coverage": 0.4589621551890432,
+    "availability": 1.0,
+    "rmse": 0.011504824088345854,
+    "rmse_edge": 0.013334161465082595,
+    "rmse_int": 0.011291295162280895,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.09164872685185185,
+     0.09139329728491512,
+     0.09192220534336419
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.12060381915798338,
+    "rmse_edge": 0.25725609680517775,
+    "rmse_int": 0.06701697556048093,
+    "handled": 0.990270061728395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.11029216097608024,
+     0.1100309684847608,
+     0.11056749584056713
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.13041458428827948,
+    "rmse_edge": 0.27432410154547815,
+    "rmse_int": 0.07527848730461209,
+    "handled": 0.990270061728395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.35574910783179015,
+     0.3550917061511381,
+     0.3564442602840471
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.2359463471696727,
+    "rmse_edge": 0.3367214418653357,
+    "rmse_int": 0.21079315771572366,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "sun_cm": {
+   "premium-single": {
+    "silent": [
+     3.8288876562397845e-05,
+     3.3522249871032206e-05,
+     4.325826308157234e-05
+    ],
+    "coverage": 0.4855419680748457,
+    "availability": 1.0,
+    "rmse": 0.01466867624801918,
+    "rmse_edge": 0.014993312865508875,
+    "rmse_int": 0.014625976317779298,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     7.949815776414875e-05,
+     6.154549185163991e-05,
+     9.811875022890152e-05
+    ],
+    "coverage": 0.4410139853395062,
+    "availability": 1.0,
+    "rmse": 0.01148344293139979,
+    "rmse_edge": 0.013405444512598574,
+    "rmse_int": 0.011278533802162986,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     7.949815776414875e-05,
+     6.154549185163991e-05,
+     9.811875022890152e-05
+    ],
+    "coverage": 0.4410139853395062,
+    "availability": 1.0,
+    "rmse": 0.01148344293139979,
+    "rmse_edge": 0.013405444512598574,
+    "rmse_int": 0.011278533802162986,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     7.949815776414875e-05,
+     6.154549185163991e-05,
+     9.811875022890152e-05
+    ],
+    "coverage": 0.4410139853395062,
+    "availability": 1.0,
+    "rmse": 0.01148344293139979,
+    "rmse_edge": 0.013405444512598574,
+    "rmse_int": 0.011278533802162986,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.3526052637924383,
+     0.3519960250289352,
+     0.3532830433786651
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.23574588778252376,
+    "rmse_edge": 0.3366775848844666,
+    "rmse_int": 0.21053868931508535,
+    "handled": 0.054358024691358024,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.41373503809799383,
+     0.4132276671609761,
+     0.414233039761767
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.26164515779257674,
+    "rmse_edge": 0.35726084634952227,
+    "rmse_int": 0.23861208293565853,
+    "handled": 0.054358024691358024,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.35574910783179015,
+     0.3550917061511381,
+     0.3564442602840471
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.2359463471696727,
+    "rmse_edge": 0.3367214418653357,
+    "rmse_int": 0.21079315771572366,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "contamination": {
+   "premium-single": {
+    "silent": [
+     0.9337397168848276,
+     0.932969848212728,
+     0.9344884181153076
+    ],
+    "coverage": 0.9906524884259259,
+    "availability": 0.06666666666666667,
+    "rmse": 0.608702922335745,
+    "rmse_edge": 0.649419472551682,
+    "rmse_int": 0.5970668296147162,
+    "handled": 0.9373320040958206,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.01127400826285729,
+     0.008202285614446678,
+     0.014847149338004451
+    ],
+    "coverage": 0.05585431134259259,
+    "availability": 0.06666666666666667,
+    "rmse": 0.018153620568583988,
+    "rmse_edge": 0.01876650433860869,
+    "rmse_int": 0.017671612839524363,
+    "handled": 0.99976917704596,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.01127400826285729,
+     0.008202285614446678,
+     0.014847149338004451
+    ],
+    "coverage": 0.05585431134259259,
+    "availability": 0.06666666666666667,
+    "rmse": 0.018153620568583988,
+    "rmse_edge": 0.01876650433860869,
+    "rmse_int": 0.017671612839524363,
+    "handled": 0.99976917704596,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.01127400826285729,
+     0.008202285614446678,
+     0.014847149338004451
+    ],
+    "coverage": 0.05585431134259259,
+    "availability": 0.06666666666666667,
+    "rmse": 0.018153620568583988,
+    "rmse_edge": 0.01876650433860869,
+    "rmse_int": 0.017671612839524363,
+    "handled": 0.99976917704596,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.24160239438657408,
+     0.24117808551552855,
+     0.24207051384066358
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.24921556197667669,
+    "rmse_edge": 0.47243354698712603,
+    "rmse_int": 0.1753376562878291,
+    "handled": 0.9957899534459745,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.24445863474151236,
+     0.24411726496190203,
+     0.24482760868778933
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.26692141078727843,
+    "rmse_edge": 0.488155047330025,
+    "rmse_int": 0.19677607536470243,
+    "handled": 0.9957899534459745,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.9816408179012346,
+     0.980752510428723,
+     0.9824310381100502
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.6035827338388375,
+    "rmse_edge": 0.7088921103166068,
+    "rmse_int": 0.5808613426547227,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "internal": {
+   "premium-single": {
+    "silent": [
+     0.2013862219395256,
+     0.1991110761301603,
+     0.20354668387927072
+    ],
+    "coverage": 0.9644039351851852,
+    "availability": 0.06666666666666667,
+    "rmse": 0.20386581192307482,
+    "rmse_edge": 0.43932779978287756,
+    "rmse_int": 0.05678430878332489,
+    "handled": 0.9754523997068677,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.030143331425079474,
+     0.029224936981504024,
+     0.03104618946146546
+    ],
+    "coverage": 0.7493135127314815,
+    "availability": 0.06666666666666667,
+    "rmse": 0.04834405284373331,
+    "rmse_edge": 0.11605350299406426,
+    "rmse_int": 0.01838929063587194,
+    "handled": 0.9934086607694149,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.030143331425079474,
+     0.029224936981504024,
+     0.03104618946146546
+    ],
+    "coverage": 0.7493135127314815,
+    "availability": 0.06666666666666667,
+    "rmse": 0.04834405284373331,
+    "rmse_edge": 0.11605350299406426,
+    "rmse_int": 0.01838929063587194,
+    "handled": 0.9934086607694149,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.030143331425079474,
+     0.029224936981504024,
+     0.03104618946146546
+    ],
+    "coverage": 0.7493135127314815,
+    "availability": 0.06666666666666667,
+    "rmse": 0.04834405284373331,
+    "rmse_edge": 0.11605350299406426,
+    "rmse_int": 0.01838929063587194,
+    "handled": 0.9934086607694149,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.1590306351273148,
+     0.15851947940779323,
+     0.15963049678096064
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.2117103296273229,
+    "rmse_edge": 0.4882737361697053,
+    "rmse_int": 0.08442204677858801,
+    "handled": 0.9360614223898428,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.1620750385802469,
+     0.1615843994140625,
+     0.16264233338155865
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.21656887881303857,
+    "rmse_edge": 0.4946609666423048,
+    "rmse_int": 0.09160028886742175,
+    "handled": 0.9360614223898428,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.5560062813464506,
+     0.554516362545814,
+     0.5576266086154514
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.6342785589878613,
+    "rmse_edge": 1.0527833451609523,
+    "rmse_int": 0.5146207860514012,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "interference": {
+   "premium-single": {
+    "silent": [
+     3.298482053653238e-05,
+     2.9199082058124106e-05,
+     3.693510279274256e-05
+    ],
+    "coverage": 0.9744533299575617,
+    "availability": 1.0,
+    "rmse": 0.014547129529235479,
+    "rmse_edge": 0.014568544728412913,
+    "rmse_int": 0.01454333545488323,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.0013466300810376596,
+     0.0012768261979181313,
+     0.001423250270030212
+    ],
+    "coverage": 0.7213042896412037,
+    "availability": 1.0,
+    "rmse": 0.012949150829698296,
+    "rmse_edge": 0.013535846630239835,
+    "rmse_int": 0.012866512470634016,
+    "handled": 0.9636416592085764,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.0005141606716990232,
+     0.0004675295445041984,
+     0.0005635405177595413
+    ],
+    "coverage": 0.7056844015239198,
+    "availability": 1.0,
+    "rmse": 0.012040968562105365,
+    "rmse_edge": 0.0129033607095698,
+    "rmse_int": 0.011917464639865141,
+    "handled": 0.9835448363550628,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.0001231390839454307,
+     8.910687705751334e-05,
+     0.00016179185932159554
+    ],
+    "coverage": 0.6905465977044754,
+    "availability": 1.0,
+    "rmse": 0.01155731869079592,
+    "rmse_edge": 0.012535434258001705,
+    "rmse_int": 0.01141597550171021,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.0857342544367284,
+     0.08539013581452547,
+     0.08614422622492283
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.04589337729424941,
+    "rmse_edge": 0.06251754230743764,
+    "rmse_int": 0.04189612334400299,
+    "handled": 0.34566108356396064,
+    "det_trials": 900,
+    "det_found": 899,
+    "det_median": 4.0
+   },
+   "cheap-arbiter-raw": {
+    "silent": [
+     0.10607752218364197,
+     0.10575653844762731,
+     0.1063999671465085
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.056965245064955886,
+    "rmse_edge": 0.06857285958971336,
+    "rmse_int": 0.05441788355868815,
+    "handled": 0.34566108356396064,
+    "det_trials": 900,
+    "det_found": 899,
+    "det_median": 4.0
+   },
+   "cheap-A-only": {
+    "silent": [
+     0.11095891203703703,
+     0.11041224651572144,
+     0.1115378978587963
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.05369306957898648,
+    "rmse_edge": 0.06260009390425134,
+    "rmse_int": 0.0517808705082044,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  }
+ },
+ "flops": {
+  "arbiter_check": 84480,
+  "reprojection_per_camera": 150528,
+  "cheap_check_with_reprojection": 385536,
+  "dual_check": 162816,
+  "cnn_per_tile_interior": 1410048,
+  "premium_internal_diagnostics": "not documented"
+ }
+}

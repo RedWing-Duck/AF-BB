@@ -1,0 +1,155 @@
+# NOT PRE-REGISTERED. FINAL DRAFT awaiting the user's approval. Built, tested, regression-checked and timing-piloted
+# (throwaway seeds, no metrics). On approval this file moves to criteria/agreed_scene_a2.yaml and is committed before
+# the real run.
+
+study: agreed_scene_a2       # Study A2, Focus 1, healthy only
+title: "Does a sloped-surface reprojection, or a triangle layout, remove the geometric disagreement Study A found?"
+background: >
+  Study A (criteria/agreed_scene.yaml, RESULTS_A.md). Post hoc (items 3 and 3b): on the angled boards (tilted about the
+  vertical axis), edge zones excluded, rho = 0, d_BC = 2806 mm^2 against d_AB = 1391 and d_AC = 1367
+  (d_BC / (d_AB + d_AC) = 1.02), so difference-form TC gives v_A = -24 mm^2; on the step targets the three d's are equal
+  (729 / 704 / 730). Hypothesis (the user's): the excess comes from the reprojection's locally-perpendicular assumption.
+  These numbers were seen before this study was designed.
+scope: "Healthy only. No sonar, faults, arbiter, combining rules, robot or firmware. Every reported number from the real run."
+
+code: >
+  agreed_scene/a2.py (arms, layouts, edge flags, slope normals, runner, regression check), scenes.angled_board_h; Study A's
+  code otherwise unchanged (the perp arm IS Study A's pipeline.Alignment and run.analyse). Tests:
+  agreed_scene/tests/test_a2.py (11, written before the implementation) plus Study A's 12; all 23 pass. Code commit
+  4ceaf86 (the runner records HEAD and the criteria commit, and refuses a dirty agreed_scene/ or criteria file).
+
+inherited_unchanged: >
+  From Study A: sensor model and parameters (sensors/vl53l5cx_params.yaml, fields cited in criteria/agreed_scene.yaml),
+  assumptions (N = 2, merge 0.6 m unverified, detection curve, status codes), 60 frames per scene, the per-trial
+  calibration (300 frames, flat white wall at 1 m; distance kind and misalignment frozen), misalignment U(-1, 1) deg yaw
+  and pitch per sensor, the measures (pair agreement within 3 sigma, disagreement location, error correlation, valid
+  overlap), the grid (sizes 64/16/4/1, windows 1/3/5/15/30, first / all targets), TC difference form (primary) and
+  covariance form (depth-varied scenes), tc_met (median |rel| <= 0.30 and <= 5% negative, full variance judged;
+  own-error variance reported), trial-block bootstrap CIs (2000 resamples).
+
+# --------------------------------------------------------------------------------------------------------------------
+arms:
+  reproj_perp:
+    what: "Study A's reprojection, unchanged: B's / C's point p (in A's frame) lands in A's zone (r, c); value = p_x / d_x(r, c), the distance along A's zone-centre ray d(r, c) to the plane through p perpendicular to A's axis."
+  reproj_slope_data:          # PRIMARY slope arm
+    what: >
+      Same landing zone; value = the distance along A's zone-centre ray d(r, c) to the plane through B's (or C's) own
+      measured point p with normal n(r, c): t = (p . n) / (d . n). n(r, c): least-squares plane through A's first-target
+      points time-averaged over the scene's 60 frames, over the 3 x 3 zone neighbourhood centred on (r, c), skipping zones
+      that are invalid (no first target in any frame) or carry the DATA-derived edge flag; fewer than 4 usable zones of the
+      9 -> n = A's axis (reproj_perp's value). reproj_perp is the special case n = A's axis (a unit test checks the two
+      give identical samples when n = A's axis everywhere).
+  reproj_slope_truth:         # sensitivity
+    what: "As reproj_slope_data, but skipping zones with Study A's truth-based edge flag (pipeline.edge_mask: A's, B's or C's footprint straddles a depth edge > 5 cm) instead of the data-derived flag."
+  data_edge_flag:
+    what: >
+      From A's own data only (recorded data have no truth). A zone is flagged if (a) its time-mean first-target point lies
+      more than 5 cm from the least-squares plane through its valid neighbours' time-mean points (the 8 surrounding zones
+      that are valid; needs >= 3), or (b) it reports a second target in more than half the frames. No raw
+      neighbour-difference rule (a 45 deg board at 1 m has ~10 cm legitimate neighbour differences; unit test: no flag on
+      the flat wall or either 45 deg board at 1 m, flags at the step, every two-target zone flagged).
+    reported: "how often the data-derived and truth-based flags disagree (A zones valid in the scene: both / data only / truth only / neither), per scene and layout."
+  layout_line:
+    what: "Study A's rig: A in the middle, B 2.5 cm left, C 2.5 cm right (the rig frame is A's nominal frame)."
+  layout_triangle:
+    what: "Equilateral triangle, side 2.5 cm, in the plane perpendicular to the rig's axis, A at the apex: offsets A (0, 0, 0), B (0, +1.25, -2.165) cm, C (0, -1.25, -2.165) cm (y left, z up)."
+    note: "For any slope direction one of the three sensors lies between the other two in that direction, so no layout removes the opposite-sign geometry for every tilt; with the line layout, a tilt about the horizontal axis gives reproj_perp no geometric error at all (B and C lie along the tilt axis: unit test)."
+  pairing: "All three reprojection arms analyse the same recordings. Layouts and rho levels share seeds and draw order, so the misalignment and noise draws of a trial are the same in every cell; only the rig geometry differs between layouts."
+
+cells:
+  layout: [line, triangle]
+  rho: [0.0, 0.9]
+  light: dark
+  n_targets: 2
+  spacing_cm: 2.5
+  trials_per_cell: 300          # 4 cells, 1200 trials; every arm on every trial
+  scenes: >
+    Study A's 15 (white and grey boards at 30-200 cm, angled boards tilted about the vertical axis at 50 and 100 cm, step
+    targets at 50 and 100 cm, the desk) plus 2 new: white boards tilted 45 deg about the horizontal axis, top leaning away,
+    at 50 and 100 cm (angledh_50, angledh_100). 17 scenes. Groups: flat (10), angled_v (2), angled_h (2), step (2), desk.
+
+seeds:
+  trial_seed_base: 20264300     # fresh: 202643xx / 202644xx not found in this repo; Study A used 20264100 (+ bootstrap 20264199)
+  bootstrap_seed: 20264399
+  pilot_seed_base: 99980000     # throwaway; timing pilot only
+  scheme: "SeedSequence([20264300, 0, trial]).spawn(2 + 17): misalignment, calibration, then one child per scene (Study A's scheme with group 0)."
+
+regression_check:             # done before the real run, on Study A's data
+  rule: >
+    reproj_perp, line layout, run through a2.run_trial on Study A's seed base (20264100) and Study A's 15 scenes for
+    trials 0-49 of s25_rho0_dark_n2 must give per-trial arrays identical to Study A's stored ones (calibration, invalid,
+    overlap, agree3 per scene; loc, err sums, grid_agree, grid_tc per scene group). Any difference stops the study.
+  result: "PASSED: 50 of 50 trials identical (code 4ceaf86; python3 -m agreed_scene.a2 --regression 50, 98 s)."
+
+pilot:
+  command: "python3 -m agreed_scene.a2 --pilot --trials 20 (code 4ceaf86), 4 cells in 4 processes"
+  seeds: "throwaway base 99980000"
+  looked_at: "per cell: seconds, peak memory and pass / fail of the consistency checks; no metric computed or printed"
+  timing: "83-84 s per 20-trial cell (4.1-4.2 s per trial, three arms), 4 in parallel; peak memory 552-553 MB per worker, 669 MB children's peak; 6.1 MB of arrays for 80 trials"
+  checks: "all passed in all 4 cells: agreeing <= total, finite sums, the perp arm never uses fitted normals, a re-run trial identical"
+runtime_estimate: "300 trials x 4.2 s = about 21 min per cell; all 4 cells in parallel about 21-25 min; about 1.4 CPU-hours; about 90 MB of arrays (git-ignored, with a sha256 manifest)"
+
+# --------------------------------------------------------------------------------------------------------------------
+measures_added:
+  msd_by_scene: >
+    Pooled mean squared differences d_AB, d_AC, d_BC over first-target triples (zone-frames valid on all three), per scene
+    and per group, for four zone sets: all, without truth-flagged zones, without data-flagged zones, truth-flagged zones
+    only; and the difference-form estimates v_X = (d_XY + d_XZ - d_YZ) / 2 from them. Noise variance: the mean reported
+    (model) sigma^2 of the same samples, per sensor.
+  per_unit_tc_angled: >
+    Per-unit difference-form estimates at 1 zone x 30 frames (first targets) on the four angled boards, stored exactly with
+    each unit's truth (mean reported sigma^2) and both edge flags. 'Median estimate' below = the median over units of
+    v / truth per sensor (edge-flagged zones excluded by the data flag; the truth flag reported too).
+
+edge_exclusion_rule: "Wherever 'edges excluded' appears below, the data-derived flag is primary (consistent with reproj_slope_data); the truth-based flag is reported alongside."
+
+criteria:                    # judged at rho = 0; point estimates against the thresholds; 95% CIs reported for every number
+  B1_slope_fixes_angled: >
+    Line layout, rho = 0, the angled boards tilted about the vertical axis (angled_50 + angled_100 pooled), edges excluded,
+    reproj_slope_data: (a) d_BC / (d_AB + d_AC) <= 0.6 (Study A post hoc: 1.02 with reproj_perp; 0.5 for independent
+    equal noise), and (b) |v_A / noise_A - 1| <= 0.30, v_A from the pooled d's, noise_A the mean reported sigma_A^2 of the
+    same samples. PASS if both hold.
+  B2_slope_no_harm: >
+    Line layout, rho = 0: pair agreement within 3 sigma on zone-frames valid on all three (A1's measure, pooled over the
+    three pairs), on the flat boards and on the step targets separately (all zones): |reproj_slope_data - reproj_perp|
+    <= 0.005 in each. PASS if both hold.
+  B3_descriptive: >
+    No pass / fail. Per-sensor median estimates (v / truth at 1 zone x 30 frames, edges excluded) by layout (line,
+    triangle), reprojection (perp, slope_data, slope_truth), tilt axis (vertical: angled_*; horizontal: angledh_*) and rho.
+  report: >
+    For every arm x layout x rho: the full agreement and TC pass / fail grids (size x window x targets, pooled and per scene
+    group), pair agreement pooled over all scenes (A1's measure) with CIs, disagreement location (absolute rates and
+    ratios), MSDs by scene and group for the four zone sets, error correlation, the TC medians against both truths
+    (merged-histogram medians), the edge-flag disagreement counts, and how many zones used a fitted normal.
+
+predictions:
+  P1: "reproj_slope fixes the angled-board excess: B1 passes."
+  P2: >
+    reproj_slope does not fix occlusion at edges: line layout, rho = 0, truth-flagged zones only, all scenes pooled, each of
+    d_AB, d_AC, d_BC and the pooled 'edge' disagreement rate under reproj_slope_data within 10% (relative) of reproj_perp's.
+  P3: >
+    Reprojection choice changes the estimates far more than layout choice; with reproj_slope, both layouts give estimates
+    within 30% of the noise variance on both tilt axes. Judged at rho = 0 on B3's medians (data-flag exclusion):
+    (a) 'far more': the mean over sensors, layouts and tilt axes of |median(perp) - median(slope_data)| is at least 3x
+    the mean over sensors, arms (perp, slope_data) and tilt axes of |median(line) - median(triangle)| [the factor 3 is my
+    proposal; please confirm or change]; (b) with reproj_slope_data, every sensor's median v / truth is within [0.7, 1.3]
+    for both layouts and both tilt axes.
+
+limitations:
+  - "The slope normal and the data edge flag use A's points averaged over the scene's 60 frames (4 s). A moving platform cannot do this: its surface normals would have to come from single frames or short windows, with A's per-frame noise (about 2 cm at 1 m) tilting the plane and correlating B's and C's reprojected values with A's noise."
+  - "The data edge flag's 5 cm and the two-target share of one half are fixed choices, not calibrated; the truth-flag arm shows how much the flag matters."
+  - "Frames are independent, as in Study A."
+
+design_decisions_before_any_A2_run:     # the user's answers, 2026-09-30; all before the regression check and the pilot
+  - "Slope reprojection: plane orientation from A's 3 x 3 neighbourhood, passing through B's (or C's) own measured point; value along A's zone-centre ray (the first wording, intersecting B's ray with A's plane, would have discarded B's reading)."
+  - "Edge flag: primary data-derived (5 cm from the neighbours' plane, or two targets in more than half the frames); no raw neighbour-difference rule; the truth-based flag is a sensitivity arm; flag disagreement reported."
+  - "Plane from A's points averaged over 60 frames; limitation stated for a moving platform."
+  - "Triangle with A at the apex. The earlier triangle hypothesis was withdrawn (for any slope direction one sensor is in the middle). Added: boards tilted 45 deg about the horizontal axis (top leaning away) at 50 and 100 cm, for both layouts and all arms. B3 changed from a criterion to a descriptive report. P3 replaced."
+  - "Regression check on Study A's seeds, trials 0-49, primary rho = 0 cell; exact per-trial match or stop."
+  - "P2 threshold 10%."
+  - "Added by me, for approval: primary edge exclusion in B1 / B3 / P3 uses the data flag; P3's 'far more' = at least 3x; P2 evaluated on truth-flagged zones (Study A's definition of occlusion / edge zones, independent of the flag the slope arm uses)."
+
+disclosures:
+  - "The post-hoc numbers in 'background' (Study A items 3, 3b) were seen before this design; B1's thresholds were set by the user with them in view."
+  - "Unit tests (noise-free, before any run): on 45 deg boards at 1 m the slope reprojection's A-B / A-C differences are under half the perpendicular one's (vertical-axis tilt with the line layout, horizontal-axis tilt with the triangle); with the line layout the horizontal-axis tilt gives the perpendicular reprojection no error (max |diff| < 1e-6 m). One test was corrected after its first run: it had assumed a perpendicular-reprojection error for the horizontal-axis tilt with the line layout, which the geometry does not produce (commit 4ceaf86)."
+  - "The regression check printed only the list of mismatched trials (empty). The pilot printed timing, memory and check flags only."

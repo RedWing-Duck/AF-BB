@@ -1,0 +1,11 @@
+[seed 0] noise_ind: 252 s; regression True
+[seed 0] specular_cm: 268 s; regression True
+[seed 0] sun_cm: 257 s; regression True
+[seed 0] textureless_st: 270 s; regression True
+[seed 1] noise_ind_rel: 259 s; regression True
+[seed 1] scatter_ind: 288 s; regression True
+[seed 1] contamination: 260 s; regression True
+[seed 1] lowlight_st: 258 s; regression True
+[seed 2] noise_cm: 256 s; regression True
+[seed 2] scatter_cm: 314 s; regression True
+[seed 2] internal: 253 s; regression True

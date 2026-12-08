@@ -1,0 +1,10 @@
+{
+ "cell": "b3_rho0.6_eye",
+ "baseline": 0.03,
+ "rho": 0.6,
+ "mode": "eye",
+ "trials": 100,
+ "seconds": 51.77297782897949,
+ "seed": 20265000,
+ "peak_rss_mb": 528
+}

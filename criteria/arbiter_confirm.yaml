@@ -1,0 +1,80 @@
+# AF-BB ARBITER CONFIRMATION. Committed before any run; frozen design from Phase C / C2 with no changes; 3 NEW CNN
+# seeds and new trial seeds, 300 trials each; no amendments after the run starts; results are final.
+# Code: usecases/arbiter.py (reuses usecases/gate.py, blackbox2.py, blackbox.py unchanged).
+usecase: arbiter_confirm
+
+design_frozen:   # exactly Phase C / C2 (usecases/gate.py: arbiter, calibrate, frame, truths_at)
+  sensors: >
+    cameras A (reference view, 1x noise), B (5 cm left, 2x), C (5 cm right, 1.5x); no confidence outputs (depth
+    only); B and C reprojected into A's view with the RA1 leak filter; drop-invalid fill rule; per-frame pose error
+    1 cm / 0.3 deg.
+  arbiter: >
+    camera A by default; per tile, TC fusion of the valid cameras (triple collocation, per-tile inverse-variance
+    weights) when TC's v_A > k_arb v_B AND v_A > k_arb v_C; re-evaluated every frame, so the tile returns to A as soon
+    as the condition clears. CNN noise input: sqrt(static variance of A) on A tiles, sqrt(1 / sum of TC precisions)
+    on switched tiles.
+  calibration: >
+    gate.calibrate, unchanged (healthy static scene, seed 31, 200 trials, frames k >= 5): k_arb = 99th percentile of
+    the per-frame max over tiles of min(v_A / v_B, v_A / v_C) (1% per-frame false-switch rate); tau_d = the healthy
+    median tile frame difference; static variances and TC reference levels from Phase B's calibration. Deterministic,
+    so the values equal Phase C / C2's.
+  output: "raw fused depth (no reuse, no map updating)"
+  compute: >
+    change-triggered CNN scheduling, the same rule for every method: CNN on tiles whose tile mean |fused_k - fused_k-1|
+    of the method's own fused image > tau_d (no warp), the method's raw fused depth elsewhere; frame 0: every tile.
+
+comparators:      # Phase B2 code (usecases/blackbox2.py), same scheduling rule and CNN
+  A-only: "camera A alone; CNN noise input sqrt(static variance of A)"
+  equal: "equal weights over the valid cameras (drop-invalid rule); CNN noise input sqrt(sum of static variances) / 3"
+  static: "inverse static variances over the valid cameras"
+  tc-always: "triple-collocation fusion on every tile, always (Phase B2's tc-3)"
+  oracle: "Phase B2's error oracle (per-pixel EWMA of each camera's actual squared error, current frame included); a reference, not a bound"
+
+conditions:       # the moving chair (0.6 m/s, never in any map) in every condition; faults in frames 10-29, level 16
+  healthy: "no fault"
+  silent_A: "noise increase on all of A, 16 K_N / amplitude (not reported)"
+  sun_A: "sunlight on A's right half, s = 16 (no confidence output)"
+  silent_B: "noise increase on all of B, 16 K_N / amplitude"
+  silent_C: "noise increase on all of C, 16 K_N / amplitude"
+  two_faults: "A and B faulted in different regions at once: A's left third (16) and B's right half (16 x g, g rising 0 -> 2 from centre to right edge), as Phase B / B2"
+
+seeds:            # new; none used before (precision-relay 20260925-20261803; AF-BB 20262001-20262901)
+  - {cnn: 20263001, trials: 20263101}
+  - {cnn: 20263002, trials: 20263102}
+  - {cnn: 20263003, trials: 20263103}
+cnn_training: "trained before the run with the follow-up recipe on healthy data; committed as models/tof_fu_cnn_s<seed>.pt before the run"
+trials_per_seed: 300
+
+metrics: >
+  depth RMSE over frames 10-39 in A's view (as Phase C / C2); ratios with 95% paired bootstrap CIs over trials (1000
+  resamples, seed 1). Switching: a tile-frame is "switched" when the arbiter uses TC fusion there. False switches (K5):
+  switched / all tile-frames in healthy, frames 0-39. A's faulted tile-frames (K6): frames 10-29, tiles with at least
+  one pixel where A's fault adds noise; Wilson 95% CIs. CNN tile evaluations per frame reported for every method.
+pass_rule: "point estimates pooled over 3 seeds x 300 trials; per-seed results and CIs reported for every criterion"
+
+criteria:
+  - {id: K1-healthy, text: "healthy: arbiter RMSE <= 1.02 x A-only"}
+  - {id: K2-A-faulted, text: "silent_A and sun_A (each): arbiter RMSE <= 0.6 x A-only"}
+  - {id: K3-fault-elsewhere, text: "silent_B and silent_C (each): arbiter RMSE <= 1.02 x A-only (a fault elsewhere must not hurt)"}
+  - {id: K4-A-and-B, text: "two_faults: arbiter RMSE <= 0.8 x A-only AND <= tc-always RMSE"}
+  - {id: K5-false-switches, text: "healthy: switched tile-frames <= 1% of all tile-frames"}
+  - {id: K6-switch-when-A-faulted, text: "the arbiter switches on >= 90% of A's faulted tile-frames, pooled over every condition where A is faulted (silent_A, sun_A, two_faults); each reported"}
+interpretation: >
+  "Identical compute for all methods" is read as the same change-triggered rule applied to each method's own fused
+  image (the project's convention); CNN usage is reported per method. K6's "when A is faulted" includes two_faults,
+  where A's left third is faulted.
+
+output: "results/arbiter_seed<i>_<condition>.json, results/arbiter.{json,md}; REPORT_ARBITER.md; then stop"
+
+prior_knowledge: >
+  Seen before this file was written: the arbiter in Phase C (FIRST_PASS_GATE.md; CNN 20262601) and Phase C2
+  (FIRST_PASS_GATE2.md; CNN 20262801), both with the CNN on every tile: 1.000x A alone healthy; 0.46-0.56x with A
+  faulted (silent_A, sun_A, silent_A with a chair); Phase C switched 0.02 tiles per frame healthy. Phase B2: TC fusion
+  was 1.12-1.24x A alone with B or C faulted. Not run before: change-triggered scheduling for the arbiter, silent_C
+  and two_faults with the arbiter. The code in usecases/arbiter.py has run only in unit tests before this commit.
+
+# Pre-run note (committed before the real run; not an amendment to the design or criteria):
+smoke_test: >
+  one dry run, `--run --dry --trials 2 --cnn-override 20262801` (Phase C2's CNN, not a study CNN), to check that
+  calibration and all six conditions execute. It prints timing only (calibration 150 s; about 7 s per condition for
+  2 trials); no metrics or thresholds were printed or saved.

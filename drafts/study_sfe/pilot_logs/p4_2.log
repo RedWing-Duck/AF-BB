@@ -1,0 +1,72 @@
+S legacy:specular_ind: 72 s; checks OK
+S legacy:contamination: 74 s; checks OK
+S legacy:glass_cm: 70 s; checks OK
+S legacy:sonar_soft: 70 s; checks OK
+S desk-dark:healthy: 18 s; checks OK
+S desk-dark:scatter_ind: 24 s; checks OK
+S desk-dark:internal: 18 s; checks OK
+S desk-dark:sun_all_cm: 18 s; checks OK
+S desk-dark:sonar_steep: 18 s; checks OK
+S desk-dark:overhang_glass_cm: 20 s; checks OK
+S desk-5klx:specular_ind: 20 s; checks OK
+S desk-5klx:contamination: 18 s; checks OK
+S desk-5klx:glass_cm: 19 s; checks OK
+S desk-5klx:sonar_soft: 18 s; checks OK
+S desk-5klx:overhang: 20 s; checks OK
+S desk-dark-lowsonar:noise_ind: 18 s; checks OK
+S desk-dark-lowsonar:sun_ind: 19 s; checks OK
+S desk-dark-lowsonar:wet_cm: 24 s; checks OK
+S desk-dark-lowsonar:absorber_cm: 19 s; checks OK
+S desk-dark-lowsonar:sonar_xtalk: 18 s; checks OK
+S room-zone8:healthy: 28 s; checks OK; notes 2: arbiter-3|cone15:no_output_any_trial vote-3|cone15:no_output_any_trial
+S room-zone8:scatter_ind: 33 s; checks OK; notes 4: arbiter-3|cone15:no_output_any_trial vote-3|cone15:no_output_any_trial ctc-30-c|cone15:no_output_any_trial ctc-30-u|cone15:no_output_any_trial
+S room-zone8:internal: 28 s; checks OK; notes 4: arbiter-3|cone15:no_output_any_trial vote-3|cone15:no_output_any_trial ctc-30-c|cone15:no_output_any_trial ctc-30-u|cone15:no_output_any_trial
+S room-zone8:sun_all_cm: 29 s; checks OK; notes 6: arbiter-3|cone15:no_output_any_trial arbiter-3|cone30:no_output_any_trial arbiter-3|image:no_output_any_trial vote-3|cone15:no_output_any_trial
+S room-zone8:sonar_steep: 30 s; checks OK; notes 4: arbiter-3|cone15:no_output_any_trial vote-3|cone15:no_output_any_trial ctc-30-c|cone15:no_output_any_trial ctc-30-u|cone15:no_output_any_trial
+EXIT 0 wall 746 s peak_rss 711 MB cmd python3 /tmp/claude-0/-home-user/80c14a4f-df97-58e4-98d5-bcdd4f1fad01/scratchpad/pilot.py S legacy:specular_ind,legacy:contamination,legacy:glass_cm,legacy:sonar_soft,desk-dark:healthy,desk-dark:scatter_ind,desk-dark:internal,desk-dark:sun_all_cm,desk-dark:sonar_steep,desk-dark:overhang_glass_cm,desk-5klx:specular_ind,desk-5klx:contamination,desk-5klx:glass_cm,desk-5klx:sonar_soft,desk-5klx:overhang,desk-dark-lowsonar:noise_ind,desk-dark-lowsonar:sun_ind,desk-dark-lowsonar:wet_cm,desk-dark-lowsonar:absorber_cm,desk-dark-lowsonar:sonar_xtalk,room-zone8:healthy,room-zone8:scatter_ind,room-zone8:internal,room-zone8:sun_all_cm,room-zone8:sonar_steep
+F legacy:box:noise_A: 37 s; checks OK
+F legacy:box:sun_A: 36 s; checks OK
+F legacy:box:two_noise_AB: 36 s; checks OK
+F legacy:box:pair_sun_AB: 37 s; checks OK
+F legacy:box:cm_sun_all: 37 s; checks OK
+F legacy:box:cm_absorber: 38 s; checks OK
+F legacy:row:specular_A: 38 s; checks OK
+F legacy:row:contam_A: 37 s; checks OK
+F legacy:row:two_mixed_AB: 37 s; checks OK
+F legacy:row:pair_contam_AB: 40 s; checks OK
+F legacy:row:cm_contam: 37 s; checks OK
+F desk-dark:box:healthy: 20 s; checks OK
+F desk-dark:box:scatter_A: 25 s; checks OK
+F desk-dark:box:internal_A: 19 s; checks OK
+F desk-dark:box:pair_wet_AB: 22 s; checks OK
+F desk-dark:box:cm_wet: 27 s; checks OK
+F desk-dark:box:cm_glass: 20 s; checks OK
+F desk-dark:row:noise_A: 19 s; checks OK
+F desk-dark:row:sun_A: 19 s; checks OK
+F desk-dark:row:two_noise_AB: 19 s; checks OK
+F desk-dark:row:pair_sun_AB: 19 s; checks OK
+F desk-dark:row:cm_sun_all: 20 s; checks OK
+F desk-dark:row:cm_absorber: 21 s; checks OK
+F desk-5klx:box:specular_A: 21 s; checks OK
+F desk-5klx:box:contam_A: 21 s; checks OK
+F desk-5klx:box:two_mixed_AB: 20 s; checks OK
+F desk-5klx:box:pair_contam_AB: 20 s; checks OK
+F desk-5klx:box:cm_contam: 21 s; checks OK
+F desk-5klx:row:healthy: 19 s; checks OK
+F desk-5klx:row:scatter_A: 25 s; checks OK
+F desk-5klx:row:internal_A: 20 s; checks OK
+F desk-5klx:row:pair_wet_AB: 23 s; checks OK
+F desk-5klx:row:cm_wet: 28 s; checks OK
+F desk-5klx:row:cm_glass: 21 s; checks OK
+F room-zone8:box:noise_A: 30 s; checks OK
+F room-zone8:box:sun_A: 30 s; checks OK
+F room-zone8:box:two_noise_AB: 30 s; checks OK
+F room-zone8:box:pair_sun_AB: 30 s; checks OK; notes 4: arbiter-3:no_output_any_trial arbiter-4:no_output_any_trial arbiter-4-all:no_output_any_trial vote-4:no_output_any_trial
+F room-zone8:box:cm_sun_all: 29 s; checks OK; notes 5: arbiter-3:no_output_any_trial arbiter-4:no_output_any_trial arbiter-4-all:no_output_any_trial vote-4:no_output_any_trial
+F room-zone8:box:cm_absorber: 31 s; checks OK
+F room-zone8:row:specular_A: 30 s; checks OK
+F room-zone8:row:contam_A: 30 s; checks OK
+F room-zone8:row:two_mixed_AB: 29 s; checks OK
+F room-zone8:row:pair_contam_AB: 29 s; checks OK
+F room-zone8:row:cm_contam: 30 s; checks OK
+EXIT 0 wall 1231 s peak_rss 751 MB cmd python3 /tmp/claude-0/-home-user/80c14a4f-df97-58e4-98d5-bcdd4f1fad01/scratchpad/pilot.py F legacy:box:noise_A,legacy:box:sun_A,legacy:box:two_noise_AB,legacy:box:pair_sun_AB,legacy:box:cm_sun_all,legacy:box:cm_absorber,legacy:row:specular_A,legacy:row:contam_A,legacy:row:two_mixed_AB,legacy:row:pair_contam_AB,legacy:row:cm_contam,desk-dark:box:healthy,desk-dark:box:scatter_A,desk-dark:box:internal_A,desk-dark:box:pair_wet_AB,desk-dark:box:cm_wet,desk-dark:box:cm_glass,desk-dark:row:noise_A,desk-dark:row:sun_A,desk-dark:row:two_noise_AB,desk-dark:row:pair_sun_AB,desk-dark:row:cm_sun_all,desk-dark:row:cm_absorber,desk-5klx:box:specular_A,desk-5klx:box:contam_A,desk-5klx:box:two_mixed_AB,desk-5klx:box:pair_contam_AB,desk-5klx:box:cm_contam,desk-5klx:row:healthy,desk-5klx:row:scatter_A,desk-5klx:row:internal_A,desk-5klx:row:pair_wet_AB,desk-5klx:row:cm_wet,desk-5klx:row:cm_glass,room-zone8:box:noise_A,room-zone8:box:sun_A,room-zone8:box:two_noise_AB,room-zone8:box:pair_sun_AB,room-zone8:box:cm_sun_all,room-zone8:box:cm_absorber,room-zone8:row:specular_A,room-zone8:row:contam_A,room-zone8:row:two_mixed_AB,room-zone8:row:pair_contam_AB,room-zone8:row:cm_contam

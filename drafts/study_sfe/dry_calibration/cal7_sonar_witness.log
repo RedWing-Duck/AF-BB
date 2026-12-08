@@ -1,0 +1,1433 @@
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+/home/user/AF-BB/usecases/sonar_witness.py:257: RuntimeWarning: invalid value encountered in divide
+  gap = np.abs(sread[s] - nr["out3"]) / nr["out3"]              # a fraction of the ToF nearest range
+EXIT 0 wall 561 s peak_rss 751 MB cmd python3 -m usecases.sonar_witness --calibrate --dry

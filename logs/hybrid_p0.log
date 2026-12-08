@@ -1,0 +1,10 @@
+[seed 0] healthy: 163 s; premium arms reproduce REPORT_PREMIUM.md: True
+[seed 0] specular_ind: 168 s; premium arms reproduce REPORT_PREMIUM.md: True
+[seed 0] sun_ind: 162 s; premium arms reproduce REPORT_PREMIUM.md: True
+[seed 0] interference: 208 s; premium arms reproduce REPORT_PREMIUM.md: True
+[seed 1] noise_cm: 168 s; premium arms reproduce REPORT_PREMIUM.md: True
+[seed 1] scatter_cm: 220 s; premium arms reproduce REPORT_PREMIUM.md: True
+[seed 1] internal: 165 s; premium arms reproduce REPORT_PREMIUM.md: True
+[seed 2] noise_ind_rel: 163 s; premium arms reproduce REPORT_PREMIUM.md: True
+[seed 2] scatter_ind: 190 s; premium arms reproduce REPORT_PREMIUM.md: True
+[seed 2] contamination: 158 s; premium arms reproduce REPORT_PREMIUM.md: True

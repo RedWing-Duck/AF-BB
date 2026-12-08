@@ -1,0 +1,15 @@
+calibration 28s: tau_c 2.71468 (ref 2.71468)  tau_ch 0.0489603 (ref 0.0489603)  tau_inst 281.126 (ref 281.126)
+
+== healthy  (50 trials, 43s; reference: 300 trials)
+  ct-conf            RMSE 0.0482  ref-all 0.0484  ref-first50 0.0483  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: False
+  ct-agree           RMSE 0.0361  ref-all 0.0359  ref-first50 0.0360  ratio/conf 0.748 (ref 0.741)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: False
+  full-gpu           RMSE 0.0469  ref-all 0.0470  ref-first50 0.0469  ratio/conf 0.971 (ref 0.972)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: False
+  ct-vote-r          RMSE 0.0482  ref-all 0.0484  ref-first50 0.0483  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: False
+  ct-vote-regional   RMSE 0.0482  ref-all 0.0484  ref-first50 0.0483  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: False
+
+== silent_uniform_B  (50 trials, 53s; reference: 300 trials)
+  ct-conf            RMSE 0.0593  ref-all 0.0590  ref-first50 0.0590  ratio/conf 1.000 (ref 1.000)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: False
+  ct-agree           RMSE 0.0409  ref-all 0.0402  ref-first50 0.0407  ratio/conf 0.690 (ref 0.682)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: False
+  full-gpu           RMSE 0.0551  ref-all 0.0547  ref-first50 0.0546  ratio/conf 0.929 (ref 0.927)  distA/B 0/0 (ref 0/0)  iso 0/0 (ref 0/0)  per-trial SSE == ref first 50: False
+  ct-vote-r          RMSE 0.0618  ref-all 0.0614  ref-first50 0.0613  ratio/conf 1.041 (ref 1.040)  distA/B 256/103 (ref 1721/594)  iso 92/333 (ref 516/2110)  per-trial SSE == ref first 50: False
+  ct-vote-regional   RMSE 0.0613  ref-all 0.0610  ref-first50 0.0608  ratio/conf 1.034 (ref 1.034)  distA/B 243/93 (ref 1595/600)  iso 84/310 (ref 529/1990)  per-trial SSE == ref first 50: False

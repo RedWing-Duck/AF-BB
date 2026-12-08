@@ -1,0 +1,5197 @@
+{
+ "criteria_commit": "48f15b8fd0bd31b5c70d1cfe466c5b1534385534",
+ "code_commits": [
+  "565169a23c5538d474bf257f1c38e9da61dcc059"
+ ],
+ "regression": true,
+ "criteria": [
+  {
+   "id": "W1-cheap",
+   "passed": false,
+   "tau": 0.05,
+   "detail": [
+    "closest tau_v 50 mm: silent 0.0569 vs vote-50 0.0350; coverage 0.7959 vs 0.7887; ratio 1.009 (1.006-1.012) vs >= 1.05"
+   ]
+  },
+  {
+   "id": "W1-premium",
+   "passed": false,
+   "tau": 0.025,
+   "detail": [
+    "closest tau_v 25 mm: silent 0.0239 vs vote-50 0.0008; coverage 0.7699 vs 0.8672; ratio 0.888 (0.884-0.892) vs >= 1.05"
+   ]
+  },
+  {
+   "id": "W2-cheap",
+   "passed": true,
+   "detail": [
+    "contamination: reference camera flagged within 3 frames of onset in 1.000 of trials",
+    "internal: reference camera flagged within 3 frames of onset in 1.000 of trials",
+    "healthy: trials with any camera flag 0.0000 vs <= 0.01"
+   ]
+  },
+  {
+   "id": "W2-premium",
+   "passed": false,
+   "detail": [
+    "contamination: reference camera flagged within 3 frames of onset in 1.000 of trials",
+    "internal: reference camera flagged within 3 frames of onset in 0.027 of trials",
+    "healthy: trials with any camera flag 0.0078 vs <= 0.01"
+   ]
+  },
+  {
+   "id": "W3-cheap",
+   "passed": true,
+   "detail": [
+    "at tau_v 50 mm: 0.8696 (0.8693-0.8700) vs <= 1.02; all tau_v: 25 mm 0.8745; 50 mm 0.8696; 100 mm 0.9239; 200 mm 0.9765"
+   ]
+  },
+  {
+   "id": "W3-premium",
+   "passed": false,
+   "detail": [
+    "at tau_v 25 mm: 3.3150 (3.2137-3.4197) vs <= 1.02; all tau_v: 25 mm 3.3150; 50 mm 3.2449; 100 mm 3.2359; 200 mm 3.2359"
+   ]
+  },
+  {
+   "id": "W4-cheap",
+   "passed": null,
+   "any_above": true,
+   "detail": [
+    "tau_v 25 mm: not above the vote curve",
+    "tau_v 50 mm: not above the vote curve",
+    "tau_v 100 mm: above the vote curve",
+    "tau_v 200 mm: above the vote curve"
+   ]
+  },
+  {
+   "id": "W4-premium",
+   "passed": null,
+   "any_above": true,
+   "detail": [
+    "tau_v 25 mm: not above the vote curve",
+    "tau_v 50 mm: not above the vote curve",
+    "tau_v 100 mm: above the vote curve",
+    "tau_v 200 mm: above the vote curve"
+   ]
+  }
+ ],
+ "pooled": {
+  "premium-single": [
+   0.13425795448210587,
+   0.67075681669868
+  ],
+  "premium-dual-f0": [
+   0.0018746103554782292,
+   0.533043527445331
+  ],
+  "premium-dual-f50": [
+   0.0018746103554782292,
+   0.533043527445331
+  ],
+  "premium-dual-f100": [
+   0.0018746103554782292,
+   0.533043527445331
+  ],
+  "cheap-A": [
+   0.5326285180362654,
+   1.0
+  ],
+  "cheap-arbiter": [
+   0.14513575906635803,
+   1.0
+  ],
+  "cheap-vote-t25": [
+   0.023563244617737976,
+   0.6148784794560185
+  ],
+  "cheap-vote-t50": [
+   0.034965559698646106,
+   0.7887065393518519
+  ],
+  "cheap-vote-t100": [
+   0.060438971409029846,
+   0.8866279730902777
+  ],
+  "cheap-vote-t200": [
+   0.08411710549438052,
+   0.9224130594135802
+  ],
+  "cheap-arbiter-validity-t25": [
+   0.061031070609196006,
+   0.5804794659411385
+  ],
+  "cheap-arbiter-validity-t50": [
+   0.05688077428282474,
+   0.7959180886845133
+  ],
+  "cheap-arbiter-validity-t100": [
+   0.07103300792241839,
+   0.928229408164132
+  ],
+  "cheap-arbiter-validity-t200": [
+   0.08513722719919782,
+   0.9682233344133139
+  ],
+  "premium-triple-ref": [
+   0.13425795448210587,
+   0.67075681669868
+  ],
+  "premium-triple-arbiter": [
+   0.046449695023226135,
+   0.9766637538580247
+  ],
+  "premium-vote-t25": [
+   0.0006187788373008315,
+   0.701087321566358
+  ],
+  "premium-vote-t50": [
+   0.0008126612998080423,
+   0.8672334611304012
+  ],
+  "premium-vote-t100": [
+   0.0014746743386523011,
+   0.9193953559027778
+  ],
+  "premium-vote-t200": [
+   0.002585208128208452,
+   0.9261311969521605
+  ],
+  "premium-arbiter-validity-t25": [
+   0.02393881222427057,
+   0.7699088888249045
+  ],
+  "premium-arbiter-validity-t50": [
+   0.02829387491542604,
+   0.9217184167477136
+  ],
+  "premium-arbiter-validity-t100": [
+   0.03393942764274759,
+   0.969364730497543
+  ],
+  "premium-arbiter-validity-t200": [
+   0.036832115486365495,
+   0.9747962175598894
+  ]
+ },
+ "metrics": {
+  "healthy": {
+   "premium-single": {
+    "silent": [
+     3.298482053653238e-05,
+     2.9199082058124106e-05,
+     3.693510279274256e-05
+    ],
+    "coverage": 0.9744533299575617,
+    "availability": 1.0,
+    "rmse": 0.014547129529235479,
+    "rmse_edge": 0.014568544728412913,
+    "rmse_int": 0.01454333545488323,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.00015756480954230137,
+     0.00011444338539700293,
+     0.00020604546832050049
+    ],
+    "coverage": 0.8907300106095679,
+    "availability": 1.0,
+    "rmse": 0.011767029723113602,
+    "rmse_edge": 0.01289694954865925,
+    "rmse_int": 0.011592607319395891,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.00015756480954230137,
+     0.00011444338539700293,
+     0.00020604546832050049
+    ],
+    "coverage": 0.8907300106095679,
+    "availability": 1.0,
+    "rmse": 0.011767029723113602,
+    "rmse_edge": 0.01289694954865925,
+    "rmse_int": 0.011592607319395891,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.00015756480954230137,
+     0.00011444338539700293,
+     0.00020604546832050049
+    ],
+    "coverage": 0.8907300106095679,
+    "availability": 1.0,
+    "rmse": 0.011767029723113602,
+    "rmse_edge": 0.01289694954865925,
+    "rmse_int": 0.011592607319395891,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-A": {
+    "silent": [
+     0.04484371383101852,
+     0.044763779779128085,
+     0.04493349338107639
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.024305168465628958,
+    "rmse_edge": 0.030314739462393218,
+    "rmse_int": 0.022952749349087708,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.04483725163966049,
+     0.044757454427083336,
+     0.04492701732494213
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.024304136528192084,
+    "rmse_edge": 0.03031450555834219,
+    "rmse_int": 0.022951503984222837,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.015793303128613788,
+     0.0157529255928558,
+     0.0158298175938175
+    ],
+    "coverage": 0.7982489631558642,
+    "availability": 1.0,
+    "rmse": 0.018003833072514124,
+    "rmse_edge": 0.025319448996803932,
+    "rmse_int": 0.016627277547751774,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.021248973976820858,
+     0.021201407426745724,
+     0.02129764505254684
+    ],
+    "coverage": 0.9059079378858025,
+    "availability": 1.0,
+    "rmse": 0.019488578029026146,
+    "rmse_edge": 0.026838182144567454,
+    "rmse_int": 0.018091658514726165,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.027202535172608823,
+     0.027146555708782532,
+     0.0272584034214157
+    ],
+    "coverage": 0.9421841845100308,
+    "availability": 1.0,
+    "rmse": 0.02083454820235297,
+    "rmse_edge": 0.028256085964631805,
+    "rmse_int": 0.019404742663786067,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.03204674466907712,
+     0.03198226381999074,
+     0.032110158535477724
+    ],
+    "coverage": 0.9538516710069445,
+    "availability": 1.0,
+    "rmse": 0.022021540276545005,
+    "rmse_edge": 0.03000010706084651,
+    "rmse_int": 0.020464398583960312,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.03043389689828765,
+     0.030352032140772693,
+     0.030521379308221082
+    ],
+    "coverage": 0.6681737075617284,
+    "availability": 1.0,
+    "rmse": 0.021255137194683766,
+    "rmse_edge": 0.02900541297674947,
+    "rmse_int": 0.01921280192190103,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.029087345757533925,
+     0.02901790646808176,
+     0.029160313817317728
+    ],
+    "coverage": 0.8757082730516975,
+    "availability": 1.0,
+    "rmse": 0.02113672227409556,
+    "rmse_edge": 0.027915110805469864,
+    "rmse_int": 0.01955410043743481,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.035877526298567594,
+     0.035807423476329626,
+     0.03595455068511384
+    ],
+    "coverage": 0.9742237774884259,
+    "availability": 1.0,
+    "rmse": 0.02245557085157459,
+    "rmse_edge": 0.02838615677589147,
+    "rmse_int": 0.021125813540371227,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.04299410908484561,
+     0.04291621047381393,
+     0.043081120703606667
+    ],
+    "coverage": 0.9963446421682098,
+    "availability": 1.0,
+    "rmse": 0.023734876046523128,
+    "rmse_edge": 0.029421500748691792,
+    "rmse_int": 0.022470860393135724,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-triple-ref": {
+    "silent": [
+     3.298482053653238e-05,
+     2.9199082058124106e-05,
+     3.693510279274256e-05
+    ],
+    "coverage": 0.9744533299575617,
+    "availability": 1.0,
+    "rmse": 0.014547129529235479,
+    "rmse_edge": 0.014568544728412913,
+    "rmse_int": 0.01454333545488323,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.0016658793223173545,
+     0.0016224707439279876,
+     0.0017168035526393612
+    ],
+    "coverage": 0.9867725815007716,
+    "availability": 1.0,
+    "rmse": 0.0467169010528055,
+    "rmse_edge": 0.1145256896040296,
+    "rmse_int": 0.01457751760526807,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.00020608813194915535,
+     0.00018392115985345123,
+     0.00022940660146409175
+    ],
+    "coverage": 0.9050663700810185,
+    "availability": 1.0,
+    "rmse": 0.013225277383140577,
+    "rmse_edge": 0.022777539454859615,
+    "rmse_int": 0.011182736995558358,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.00024562181639253724,
+     0.00022051794209652773,
+     0.0002720958080616508
+    ],
+    "coverage": 0.9542108410493827,
+    "availability": 1.0,
+    "rmse": 0.01409439610467991,
+    "rmse_edge": 0.025945117335606335,
+    "rmse_int": 0.011226220319602393,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.0002815958243555777,
+     0.00025324640914293876,
+     0.0003116377692964295
+    ],
+    "coverage": 0.9601534167631173,
+    "availability": 1.0,
+    "rmse": 0.014115470896601633,
+    "rmse_edge": 0.025840114795478417,
+    "rmse_int": 0.011244373935085403,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.0003079831634029219,
+     0.0002787809121437075,
+     0.00033835533984105946
+    ],
+    "coverage": 0.9602528332368827,
+    "availability": 1.0,
+    "rmse": 0.014122068896248981,
+    "rmse_edge": 0.0258546466018774,
+    "rmse_int": 0.011247338210530188,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.0017713760963085517,
+     0.0017101574565678576,
+     0.0018416418963788936
+    ],
+    "coverage": 0.9299096981095679,
+    "availability": 1.0,
+    "rmse": 0.048223265233163115,
+    "rmse_edge": 0.12179089065443192,
+    "rmse_int": 0.014453947588733614,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.0016946965072118555,
+     0.0016361738765438036,
+     0.0017617563447154309
+    ],
+    "coverage": 0.979092170621142,
+    "availability": 1.0,
+    "rmse": 0.04720374889811371,
+    "rmse_edge": 0.11695335020965572,
+    "rmse_int": 0.014509866571614575,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.001693752778729988,
+     0.0016339149043341729,
+     0.0017616664094389407
+    ],
+    "coverage": 0.985339313271605,
+    "availability": 1.0,
+    "rmse": 0.0470735442487103,
+    "rmse_edge": 0.11595159829466432,
+    "rmse_int": 0.014525711178645177,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.0017074276970826393,
+     0.0016473986474794943,
+     0.0017769552005568441
+    ],
+    "coverage": 0.9854620105131173,
+    "availability": 1.0,
+    "rmse": 0.047072862389758545,
+    "rmse_edge": 0.11592849337724213,
+    "rmse_int": 0.01452686988239435,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   }
+  },
+  "noise_ind": {
+   "premium-single": {
+    "silent": [
+     0.5470779193615248,
+     0.5445244171357635,
+     0.5496754624581597
+    ],
+    "coverage": 0.1368972198109568,
+    "availability": 1.0,
+    "rmse": 0.12444584247014114,
+    "rmse_edge": 0.09708238497447687,
+    "rmse_int": 0.12932673208027462,
+    "handled": 0.8631027801890432,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.006458578000118357,
+     0.006066877134333763,
+     0.006873156594563353
+    ],
+    "coverage": 0.05785884452160494,
+    "availability": 1.0,
+    "rmse": 0.019104038571555196,
+    "rmse_edge": 0.01870212040044337,
+    "rmse_int": 0.019213707186377726,
+    "handled": 0.942141155478395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.006458578000118357,
+     0.006066877134333763,
+     0.006873156594563353
+    ],
+    "coverage": 0.05785884452160494,
+    "availability": 1.0,
+    "rmse": 0.019104038571555196,
+    "rmse_edge": 0.01870212040044337,
+    "rmse_int": 0.019213707186377726,
+    "handled": 0.942141155478395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.006458578000118357,
+     0.006066877134333763,
+     0.006873156594563353
+    ],
+    "coverage": 0.05785884452160494,
+    "availability": 1.0,
+    "rmse": 0.019104038571555196,
+    "rmse_edge": 0.01870212040044337,
+    "rmse_int": 0.019213707186377726,
+    "handled": 0.942141155478395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.8003527078510803,
+     0.7995566590108989,
+     0.8011193736135224
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.3887083645827767,
+    "rmse_edge": 0.4819525778226192,
+    "rmse_int": 0.3678134329106789,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.16973261477623458,
+     0.16949387900270063,
+     0.1699995720003858
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.1937352282728897,
+    "rmse_edge": 0.3611944436294545,
+    "rmse_int": 0.13942445174931947,
+    "handled": 0.9918942901234568,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.03540543898598298,
+     0.035329197417273084,
+     0.035483778205318964
+    ],
+    "coverage": 0.5069070216049383,
+    "availability": 1.0,
+    "rmse": 0.024149982175132558,
+    "rmse_edge": 0.03444579623767325,
+    "rmse_int": 0.0221351280808335,
+    "handled": 0.952154899691358,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.050669181402022985,
+     0.05058113797834439,
+     0.0507485764563274
+    ],
+    "coverage": 0.7203171055169753,
+    "availability": 1.0,
+    "rmse": 0.026950409897344547,
+    "rmse_edge": 0.036838245732435715,
+    "rmse_int": 0.025147564794040397,
+    "handled": 0.9395053047839507,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.08624645526616624,
+     0.08613792037123102,
+     0.08635097102282381
+    ],
+    "coverage": 0.8557744020061728,
+    "availability": 1.0,
+    "rmse": 0.03162693850930877,
+    "rmse_edge": 0.041865407710407754,
+    "rmse_int": 0.029773774386554167,
+    "handled": 0.9267636236496913,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.11934369154187803,
+     0.11923565690604218,
+     0.11945534952419737
+    ],
+    "coverage": 0.9070378086419754,
+    "availability": 1.0,
+    "rmse": 0.0371007287735375,
+    "rmse_edge": 0.05019766163933172,
+    "rmse_int": 0.034625202866344816,
+    "handled": 0.9100150221836419,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.07445657985846427,
+     0.07419678955403526,
+     0.0747200251409299
+    ],
+    "coverage": 0.530229563945981,
+    "availability": 0.6334074074074074,
+    "rmse": 0.11282923554361428,
+    "rmse_edge": 0.267106429699222,
+    "rmse_int": 0.039712470087709714,
+    "handled": 0.9996469545717592,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.06992260305248266,
+     0.06973649865962353,
+     0.07011082493018185
+    ],
+    "coverage": 0.7539022528432348,
+    "availability": 0.6334074074074074,
+    "rmse": 0.0958055566679979,
+    "rmse_edge": 0.23292626468700262,
+    "rmse_int": 0.036304240787799404,
+    "handled": 0.9995588710455247,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.09404262838311149,
+     0.0938602403821948,
+     0.09422098374785631
+    ],
+    "coverage": 0.9061369375657817,
+    "availability": 0.6334074074074074,
+    "rmse": 0.089087734999184,
+    "rmse_edge": 0.21470934041841946,
+    "rmse_int": 0.03728138000296552,
+    "handled": 0.9994414424189815,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.11588556658394791,
+     0.11568398203909874,
+     0.11608616981539419
+    ],
+    "coverage": 0.9550395048520154,
+    "availability": 0.6334074074074074,
+    "rmse": 0.08833472127206263,
+    "rmse_edge": 0.20834938185746957,
+    "rmse_int": 0.03968791329615887,
+    "handled": 0.9993451726466049,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.5470779193615248,
+     0.5445244171357635,
+     0.5496754624581597
+    ],
+    "coverage": 0.1368972198109568,
+    "availability": 1.0,
+    "rmse": 0.12444584247014114,
+    "rmse_edge": 0.09708238497447687,
+    "rmse_int": 0.12932673208027462,
+    "handled": 0.8631027801890432,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.06362118908727354,
+     0.06278191227631146,
+     0.06459900501874095
+    ],
+    "coverage": 0.9692946686921297,
+    "availability": 1.0,
+    "rmse": 0.08296973519310402,
+    "rmse_edge": 0.19600482639207073,
+    "rmse_int": 0.042170613346937044,
+    "handled": 0.9058373842592593,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.0006353107368963666,
+     0.0005910761310727535,
+     0.0006831401591790349
+    ],
+    "coverage": 0.5906988088348766,
+    "availability": 1.0,
+    "rmse": 0.01426821882029721,
+    "rmse_edge": 0.02795632642195842,
+    "rmse_int": 0.011295703807135508,
+    "handled": 0.9867577160493827,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.0007747189951674143,
+     0.0007285420987597088,
+     0.0008228504800430767
+    ],
+    "coverage": 0.8185558328510802,
+    "availability": 1.0,
+    "rmse": 0.014478804264463036,
+    "rmse_edge": 0.02893191562941304,
+    "rmse_int": 0.011184831868187636,
+    "handled": 0.9845128520447531,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.0017084377565307583,
+     0.001647912031182693,
+     0.0017709376463781435
+    ],
+    "coverage": 0.8987848307291667,
+    "availability": 1.0,
+    "rmse": 0.014510939764945252,
+    "rmse_edge": 0.02733894857851937,
+    "rmse_int": 0.011501270121290609,
+    "handled": 0.9815506847993827,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.004867381409550457,
+     0.0048113366745353775,
+     0.00492793723274071
+    ],
+    "coverage": 0.9109405623070987,
+    "availability": 1.0,
+    "rmse": 0.015175466146480252,
+    "rmse_edge": 0.02730552737281633,
+    "rmse_int": 0.012401487079195112,
+    "handled": 0.9781630497685185,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.010509598992538208,
+     0.010215601088574347,
+     0.010861547312610208
+    ],
+    "coverage": 0.6438358772183642,
+    "availability": 1.0,
+    "rmse": 0.0897256307454636,
+    "rmse_edge": 0.24650460737003277,
+    "rmse_int": 0.014687229625421868,
+    "handled": 0.9938018422067901,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.009129905728493702,
+     0.008924337511410257,
+     0.009380932418020065
+    ],
+    "coverage": 0.8793867549189814,
+    "availability": 1.0,
+    "rmse": 0.07762161718026746,
+    "rmse_edge": 0.21197441589914234,
+    "rmse_int": 0.016132861828441213,
+    "handled": 0.9924997347608024,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.013076882601123623,
+     0.012770514200265252,
+     0.01342291199669861
+    ],
+    "coverage": 0.9588964240933642,
+    "availability": 1.0,
+    "rmse": 0.07489709856425023,
+    "rmse_edge": 0.19781217991699085,
+    "rmse_int": 0.017712225937121108,
+    "handled": 0.9920405092592592,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.016583187938769606,
+     0.016190809930254707,
+     0.017025023060253976
+    ],
+    "coverage": 0.968011115933642,
+    "availability": 1.0,
+    "rmse": 0.07471500192898034,
+    "rmse_edge": 0.19558131181803018,
+    "rmse_int": 0.018197805791448373,
+    "handled": 0.9918291015625,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   }
+  },
+  "noise_ind_rel": {
+   "premium-single": {
+    "silent": [
+     0.33505267430431807,
+     0.33400531172010645,
+     0.3361406068985344
+    ],
+    "coverage": 0.4379760440779321,
+    "availability": 1.0,
+    "rmse": 0.05395213215215049,
+    "rmse_edge": 0.0522005008144231,
+    "rmse_int": 0.054228831867206805,
+    "handled": 0.5620239559220679,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.013501863387917935,
+     0.01289168059532034,
+     0.014096580686475424
+    ],
+    "coverage": 0.2669956114969136,
+    "availability": 1.0,
+    "rmse": 0.020104711296751357,
+    "rmse_edge": 0.021145222889386563,
+    "rmse_int": 0.019946663707022583,
+    "handled": 0.7330043885030865,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.013501863387917935,
+     0.01289168059532034,
+     0.014096580686475424
+    ],
+    "coverage": 0.2669956114969136,
+    "availability": 1.0,
+    "rmse": 0.020104711296751357,
+    "rmse_edge": 0.021145222889386563,
+    "rmse_int": 0.019946663707022583,
+    "handled": 0.7330043885030865,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.013501863387917935,
+     0.01289168059532034,
+     0.014096580686475424
+    ],
+    "coverage": 0.2669956114969136,
+    "availability": 1.0,
+    "rmse": 0.020104711296751357,
+    "rmse_edge": 0.021145222889386563,
+    "rmse_int": 0.019946663707022583,
+    "handled": 0.7330043885030865,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.8003527078510803,
+     0.7995566590108989,
+     0.8011193736135224
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.3887083645827767,
+    "rmse_edge": 0.4819525778226192,
+    "rmse_int": 0.3678134329106789,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.16973261477623458,
+     0.16949387900270063,
+     0.1699995720003858
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.1937352282728897,
+    "rmse_edge": 0.3611944436294545,
+    "rmse_int": 0.13942445174931947,
+    "handled": 0.9918942901234568,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.03540543898598298,
+     0.035329197417273084,
+     0.035483778205318964
+    ],
+    "coverage": 0.5069070216049383,
+    "availability": 1.0,
+    "rmse": 0.024149982175132558,
+    "rmse_edge": 0.03444579623767325,
+    "rmse_int": 0.0221351280808335,
+    "handled": 0.952154899691358,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.050669181402022985,
+     0.05058113797834439,
+     0.0507485764563274
+    ],
+    "coverage": 0.7203171055169753,
+    "availability": 1.0,
+    "rmse": 0.026950409897344547,
+    "rmse_edge": 0.036838245732435715,
+    "rmse_int": 0.025147564794040397,
+    "handled": 0.9395053047839507,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.08624645526616624,
+     0.08613792037123102,
+     0.08635097102282381
+    ],
+    "coverage": 0.8557744020061728,
+    "availability": 1.0,
+    "rmse": 0.03162693850930877,
+    "rmse_edge": 0.041865407710407754,
+    "rmse_int": 0.029773774386554167,
+    "handled": 0.9267636236496913,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.11934369154187803,
+     0.11923565690604218,
+     0.11945534952419737
+    ],
+    "coverage": 0.9070378086419754,
+    "availability": 1.0,
+    "rmse": 0.0371007287735375,
+    "rmse_edge": 0.05019766163933172,
+    "rmse_int": 0.034625202866344816,
+    "handled": 0.9100150221836419,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.07445657985846427,
+     0.07419678955403526,
+     0.0747200251409299
+    ],
+    "coverage": 0.530229563945981,
+    "availability": 0.6334074074074074,
+    "rmse": 0.11282923554361428,
+    "rmse_edge": 0.267106429699222,
+    "rmse_int": 0.039712470087709714,
+    "handled": 0.9996469545717592,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.06992260305248266,
+     0.06973649865962353,
+     0.07011082493018185
+    ],
+    "coverage": 0.7539022528432348,
+    "availability": 0.6334074074074074,
+    "rmse": 0.0958055566679979,
+    "rmse_edge": 0.23292626468700262,
+    "rmse_int": 0.036304240787799404,
+    "handled": 0.9995588710455247,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.09404262838311149,
+     0.0938602403821948,
+     0.09422098374785631
+    ],
+    "coverage": 0.9061369375657817,
+    "availability": 0.6334074074074074,
+    "rmse": 0.089087734999184,
+    "rmse_edge": 0.21470934041841946,
+    "rmse_int": 0.03728138000296552,
+    "handled": 0.9994414424189815,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.11588556658394791,
+     0.11568398203909874,
+     0.11608616981539419
+    ],
+    "coverage": 0.9550395048520154,
+    "availability": 0.6334074074074074,
+    "rmse": 0.08833472127206263,
+    "rmse_edge": 0.20834938185746957,
+    "rmse_int": 0.03968791329615887,
+    "handled": 0.9993451726466049,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.33505267430431807,
+     0.33400531172010645,
+     0.3361406068985344
+    ],
+    "coverage": 0.4379760440779321,
+    "availability": 1.0,
+    "rmse": 0.05395213215215049,
+    "rmse_edge": 0.0522005008144231,
+    "rmse_int": 0.054228831867206805,
+    "handled": 0.5620239559220679,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.14173416805172293,
+     0.14081504859514146,
+     0.1426944648453894
+    ],
+    "coverage": 0.974963264371142,
+    "availability": 1.0,
+    "rmse": 0.07447248061015521,
+    "rmse_edge": 0.17551783873174384,
+    "rmse_int": 0.036124043186902106,
+    "handled": 0.5996630015432098,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.002570631355026131,
+     0.002462618880502548,
+     0.002684091278482387
+    ],
+    "coverage": 0.6659836516203703,
+    "availability": 1.0,
+    "rmse": 0.015352480304190022,
+    "rmse_edge": 0.027567296820129875,
+    "rmse_int": 0.012872190407928733,
+    "handled": 0.9290156008873457,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.0030259856871831564,
+     0.0029100310925761056,
+     0.0031465902391167263
+    ],
+    "coverage": 0.8588480420524691,
+    "availability": 1.0,
+    "rmse": 0.015967510675278775,
+    "rmse_edge": 0.02923696285011851,
+    "rmse_int": 0.013113312590422357,
+    "handled": 0.9168366367669754,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.004726978117273082,
+     0.0045751907650789,
+     0.004886112319623852
+    ],
+    "coverage": 0.9208123070987654,
+    "availability": 1.0,
+    "rmse": 0.016208362791997045,
+    "rmse_edge": 0.028165503323753383,
+    "rmse_int": 0.013589421280593648,
+    "handled": 0.9073941454475308,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.007088162480905194,
+     0.006949017645216706,
+     0.007240104648144929
+    ],
+    "coverage": 0.9305628134645062,
+    "availability": 1.0,
+    "rmse": 0.016597892362811523,
+    "rmse_edge": 0.028095280071684683,
+    "rmse_int": 0.01410091034214009,
+    "handled": 0.9036923586998457,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.015587594098449977,
+     0.015293518154370796,
+     0.01595764735855598
+    ],
+    "coverage": 0.648151970003858,
+    "availability": 1.0,
+    "rmse": 0.08874279520567324,
+    "rmse_edge": 0.24326716712256052,
+    "rmse_int": 0.014474081328541052,
+    "handled": 0.9779086974344136,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.014661821971808967,
+     0.014459892764872296,
+     0.01490414297476799
+    ],
+    "coverage": 0.8816380570023148,
+    "availability": 1.0,
+    "rmse": 0.0767100276074269,
+    "rmse_edge": 0.20954093964226878,
+    "rmse_int": 0.014889376362103924,
+    "handled": 0.9737050178433642,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.01467247556535724,
+     0.014499873730591388,
+     0.014891273460312599
+    ],
+    "coverage": 0.9596663411458334,
+    "availability": 1.0,
+    "rmse": 0.07375235023588449,
+    "rmse_edge": 0.1956459286966542,
+    "rmse_int": 0.015296369883332928,
+    "handled": 0.9726439043209877,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.01501389786650112,
+     0.01483892944262748,
+     0.015232224011482576
+    ],
+    "coverage": 0.9686273630401234,
+    "availability": 1.0,
+    "rmse": 0.0734679765066804,
+    "rmse_edge": 0.19336767776238017,
+    "rmse_int": 0.015449513923444387,
+    "handled": 0.972406322337963,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   }
+  },
+  "noise_cm": {
+   "premium-single": {
+    "silent": [
+     0.5470779193615248,
+     0.5445244171357635,
+     0.5496754624581597
+    ],
+    "coverage": 0.1368972198109568,
+    "availability": 1.0,
+    "rmse": 0.12444584247014114,
+    "rmse_edge": 0.09708238497447687,
+    "rmse_int": 0.12932673208027462,
+    "handled": 0.8631027801890432,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.18193492481446494,
+     0.1792843356735117,
+     0.18473822214545593
+    ],
+    "coverage": 0.016194986979166666,
+    "availability": 1.0,
+    "rmse": 0.042423743645297315,
+    "rmse_edge": 0.03078464696448851,
+    "rmse_int": 0.04661575916978741,
+    "handled": 0.9838050130208333,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.18193492481446494,
+     0.1792843356735117,
+     0.18473822214545593
+    ],
+    "coverage": 0.016194986979166666,
+    "availability": 1.0,
+    "rmse": 0.042423743645297315,
+    "rmse_edge": 0.03078464696448851,
+    "rmse_int": 0.04661575916978741,
+    "handled": 0.9838050130208333,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.18193492481446494,
+     0.1792843356735117,
+     0.18473822214545593
+    ],
+    "coverage": 0.016194986979166666,
+    "availability": 1.0,
+    "rmse": 0.042423743645297315,
+    "rmse_edge": 0.03078464696448851,
+    "rmse_int": 0.04661575916978741,
+    "handled": 0.9838050130208333,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.8003527078510803,
+     0.7995566590108989,
+     0.8011193736135224
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.3887083645827767,
+    "rmse_edge": 0.4819525778226192,
+    "rmse_int": 0.3678134329106789,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.7926276041666667,
+     0.7917573793764467,
+     0.793435221956983
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.3882139334450626,
+    "rmse_edge": 0.48202222571633535,
+    "rmse_int": 0.3671712390234032,
+    "handled": 0.045522376543209876,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.5193277534266554,
+     0.5162452185774479,
+     0.5222065086523129
+    ],
+    "coverage": 0.1079628303433642,
+    "availability": 1.0,
+    "rmse": 0.14164942496350344,
+    "rmse_edge": 0.1267209282535352,
+    "rmse_int": 0.1450159919016644,
+    "handled": 0.947624927662037,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.5412285031715116,
+     0.5383998780413054,
+     0.5439022678337961
+    ],
+    "coverage": 0.18904586226851852,
+    "availability": 1.0,
+    "rmse": 0.14839864471666186,
+    "rmse_edge": 0.13965244410753128,
+    "rmse_int": 0.1502612611141197,
+    "handled": 0.9048554084683642,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.5743191470996386,
+     0.571982524115129,
+     0.5765097945756407
+    ],
+    "coverage": 0.29960292486496914,
+    "availability": 1.0,
+    "rmse": 0.16006264972301767,
+    "rmse_edge": 0.1604536567300554,
+    "rmse_int": 0.15998520608146266,
+    "handled": 0.8386511742862655,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.6131836295221068,
+     0.6112600539780499,
+     0.6149506763017714
+    ],
+    "coverage": 0.42339583333333336,
+    "availability": 1.0,
+    "rmse": 0.17688329180918763,
+    "rmse_edge": 0.1883641699388236,
+    "rmse_int": 0.1747555590088816,
+    "handled": 0.7474751036844136,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.7975166702124156,
+     0.7968048151354582,
+     0.7982414678795168
+    ],
+    "coverage": 0.6094894748263889,
+    "availability": 0.06666666666666667,
+    "rmse": 0.44684411080463077,
+    "rmse_edge": 0.5257241517384513,
+    "rmse_int": 0.41989570263356674,
+    "handled": 0.9612696759259259,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.77161245094468,
+     0.7707082202358715,
+     0.7725091873862286
+    ],
+    "coverage": 0.6578188295717593,
+    "availability": 0.06666666666666667,
+    "rmse": 0.4316016861608414,
+    "rmse_edge": 0.5057930375971315,
+    "rmse_int": 0.406138221389619,
+    "handled": 0.9586072169174382,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.7497138404439497,
+     0.7486791781357511,
+     0.750696520852268
+    ],
+    "coverage": 0.7324558738425926,
+    "availability": 0.06666666666666667,
+    "rmse": 0.41177919272701347,
+    "rmse_edge": 0.4823774531945759,
+    "rmse_int": 0.3876846350264604,
+    "handled": 0.9543804012345679,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.7466439078950141,
+     0.7455916343651848,
+     0.7476317659787108
+    ],
+    "coverage": 0.8239641203703704,
+    "availability": 0.06666666666666667,
+    "rmse": 0.3932349854888724,
+    "rmse_edge": 0.4640072229299074,
+    "rmse_int": 0.3697006924578375,
+    "handled": 0.9489188368055556,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.5470779193615248,
+     0.5445244171357635,
+     0.5496754624581597
+    ],
+    "coverage": 0.1368972198109568,
+    "availability": 1.0,
+    "rmse": 0.12444584247014114,
+    "rmse_edge": 0.09708238497447687,
+    "rmse_int": 0.12932673208027462,
+    "handled": 0.8631027801890432,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.543997212619362,
+     0.541953074960491,
+     0.5460811476152724
+    ],
+    "coverage": 0.24692415364583334,
+    "availability": 1.0,
+    "rmse": 0.13546562396662085,
+    "rmse_edge": 0.1809423773334857,
+    "rmse_int": 0.12487798475254445,
+    "handled": 0.8631027801890432,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.18055227015424088,
+     0.17791704564592561,
+     0.1831803959679226
+    ],
+    "coverage": 0.021916063850308642,
+    "availability": 1.0,
+    "rmse": 0.043481808543466685,
+    "rmse_edge": 0.03580860776225857,
+    "rmse_int": 0.04639321491044178,
+    "handled": 0.9884454089506173,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.198392977736145,
+     0.19560492975489222,
+     0.20104371046180847
+    ],
+    "coverage": 0.03541975308641975,
+    "availability": 1.0,
+    "rmse": 0.04657511800634474,
+    "rmse_edge": 0.04216577918804312,
+    "rmse_int": 0.048172020227634046,
+    "handled": 0.980187873746142,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.22192624362070726,
+     0.21910025384039136,
+     0.2247402369998067
+    ],
+    "coverage": 0.05076786747685185,
+    "availability": 1.0,
+    "rmse": 0.05037005451361293,
+    "rmse_edge": 0.04898987660270704,
+    "rmse_int": 0.05082841793553006,
+    "handled": 0.9697727502893518,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.24472992028480314,
+     0.24190551704570584,
+     0.24760055997919395
+    ],
+    "coverage": 0.0618929759837963,
+    "availability": 1.0,
+    "rmse": 0.053732766472786665,
+    "rmse_edge": 0.051722317249488524,
+    "rmse_int": 0.05432083324591913,
+    "handled": 0.9617213179976852,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.5614439572811305,
+     0.5596163725257399,
+     0.5633075570165375
+    ],
+    "coverage": 0.20329673032407408,
+    "availability": 1.0,
+    "rmse": 0.14364993799079068,
+    "rmse_edge": 0.1986740922558537,
+    "rmse_int": 0.13095261513816087,
+    "handled": 0.896371166087963,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.5459408963896674,
+     0.5438818467802357,
+     0.5480463100900242
+    ],
+    "coverage": 0.21679419849537038,
+    "availability": 1.0,
+    "rmse": 0.1398646569386371,
+    "rmse_edge": 0.18996018137639195,
+    "rmse_int": 0.12797260620925127,
+    "handled": 0.8856884765625,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.5370170533127793,
+     0.5348890779689401,
+     0.5391810939757256
+    ],
+    "coverage": 0.23213925057870372,
+    "availability": 1.0,
+    "rmse": 0.13635683221412334,
+    "rmse_edge": 0.18362013243142786,
+    "rmse_int": 0.12503526107193727,
+    "handled": 0.8742889781057098,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.5398471724474265,
+     0.5378021172788133,
+     0.5419464166162457
+    ],
+    "coverage": 0.24326039255401236,
+    "availability": 1.0,
+    "rmse": 0.13470295046429473,
+    "rmse_edge": 0.18112054996780466,
+    "rmse_int": 0.12372921288829403,
+    "handled": 0.8661090374228395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   }
+  },
+  "specular_ind": {
+   "premium-single": {
+    "silent": [
+     0.08834175462944324,
+     0.0877932596169454,
+     0.08888070349359298
+    ],
+    "coverage": 0.8959631558641975,
+    "availability": 1.0,
+    "rmse": 0.832388268288062,
+    "rmse_edge": 0.13278892757297886,
+    "rmse_int": 0.9075587809552487,
+    "handled": 0.4840012454798282,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.00019413448057058354,
+     0.0001416925648629038,
+     0.00025275956603014596
+    ],
+    "coverage": 0.7338707561728395,
+    "availability": 1.0,
+    "rmse": 0.012289300642485783,
+    "rmse_edge": 0.01294052287167775,
+    "rmse_int": 0.012168421171617452,
+    "handled": 0.9985843674983232,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.00019413448057058354,
+     0.0001416925648629038,
+     0.00025275956603014596
+    ],
+    "coverage": 0.7338707561728395,
+    "availability": 1.0,
+    "rmse": 0.012289300642485783,
+    "rmse_edge": 0.01294052287167775,
+    "rmse_int": 0.012168421171617452,
+    "handled": 0.9985843674983232,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.00019413448057058354,
+     0.0001416925648629038,
+     0.00025275956603014596
+    ],
+    "coverage": 0.7338707561728395,
+    "availability": 1.0,
+    "rmse": 0.012289300642485783,
+    "rmse_edge": 0.01294052287167775,
+    "rmse_int": 0.012168421171617452,
+    "handled": 0.9985843674983232,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.1980556640625,
+     0.19716438470534337,
+     0.19895631510416667
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 1.1673908328804323,
+    "rmse_edge": 0.28419807124792884,
+    "rmse_int": 1.269814081235701,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.05544279272762346,
+     0.05536178958092207,
+     0.055529616066261576
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.11920777845008829,
+    "rmse_edge": 0.12172923253780941,
+    "rmse_int": 0.11871059340912021,
+    "handled": 0.9924443249287034,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.016913499926280544,
+     0.016864339172157447,
+     0.01696118500186088
+    ],
+    "coverage": 0.7559791546103395,
+    "availability": 1.0,
+    "rmse": 0.018684897909141487,
+    "rmse_edge": 0.02541768885576882,
+    "rmse_int": 0.017379629220011072,
+    "handled": 0.9997306964386669,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.022468720628516712,
+     0.022409431307662108,
+     0.022530001230806267
+    ],
+    "coverage": 0.8938271484375,
+    "availability": 1.0,
+    "rmse": 0.02023312023370678,
+    "rmse_edge": 0.026947354572497268,
+    "rmse_int": 0.01897530243801634,
+    "handled": 0.9996964929206581,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.02979230892648606,
+     0.029709951659262934,
+     0.029881353034551323
+    ],
+    "coverage": 0.9385473331404321,
+    "availability": 1.0,
+    "rmse": 0.0217253550994393,
+    "rmse_edge": 0.0284054751905182,
+    "rmse_int": 0.02046960205221592,
+    "handled": 0.9996896522170563,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.0348625734384636,
+     0.03477310209835716,
+     0.034956411454323315
+    ],
+    "coverage": 0.9506396966628087,
+    "availability": 1.0,
+    "rmse": 0.02289349304283338,
+    "rmse_edge": 0.030156144278974582,
+    "rmse_int": 0.021507656426171227,
+    "handled": 0.9996112593263559,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.05062714299489435,
+     0.05032491626440932,
+     0.05095819206978353
+    ],
+    "coverage": 0.58878510909935,
+    "availability": 0.9972222222222222,
+    "rmse": 0.07415667131732644,
+    "rmse_edge": 0.16415691716112166,
+    "rmse_int": 0.034017503129276226,
+    "handled": 0.9995481204183995,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.04616340195623501,
+     0.04591028484700893,
+     0.04642874205840687
+    ],
+    "coverage": 0.8122912193399876,
+    "availability": 0.9972222222222222,
+    "rmse": 0.06487202674120728,
+    "rmse_edge": 0.14710465632921677,
+    "rmse_int": 0.03249151300199839,
+    "handled": 0.999487419002531,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.05344426943620608,
+     0.05321981242141211,
+     0.0536775361377729
+    ],
+    "coverage": 0.9411571253095017,
+    "availability": 0.9972222222222222,
+    "rmse": 0.06156008886827614,
+    "rmse_edge": 0.13836151072984426,
+    "rmse_int": 0.032602625025067354,
+    "handled": 0.9992810970916002,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.06074213823911219,
+     0.06052129215037245,
+     0.06097848022792165
+    ],
+    "coverage": 0.9765755933727948,
+    "availability": 0.9972222222222222,
+    "rmse": 0.06118041095936278,
+    "rmse_edge": 0.13567137500634846,
+    "rmse_int": 0.03331913350047558,
+    "handled": 0.9989908782755765,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.08834175462944324,
+     0.0877932596169454,
+     0.08888070349359298
+    ],
+    "coverage": 0.8959631558641975,
+    "availability": 1.0,
+    "rmse": 0.832388268288062,
+    "rmse_edge": 0.13278892757297886,
+    "rmse_int": 0.9075587809552487,
+    "handled": 0.4840012454798282,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.013080249326370629,
+     0.012589782662709739,
+     0.013625230042592926
+    ],
+    "coverage": 0.986845027970679,
+    "availability": 1.0,
+    "rmse": 0.1957541483154135,
+    "rmse_edge": 0.1440728634938707,
+    "rmse_int": 0.20368027126084998,
+    "handled": 0.9283849098796272,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.00021331930379616805,
+     0.00019028536357412935,
+     0.0002376420113264744
+    ],
+    "coverage": 0.874386115933642,
+    "availability": 1.0,
+    "rmse": 0.01347848137268761,
+    "rmse_edge": 0.02282187769192766,
+    "rmse_int": 0.01143544248237569,
+    "handled": 0.9999981129093513,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.0002459904051089482,
+     0.00022087505323581781,
+     0.00027247303716815085
+    ],
+    "coverage": 0.9528790870949074,
+    "availability": 1.0,
+    "rmse": 0.014295729001300878,
+    "rmse_edge": 0.025964602521739967,
+    "rmse_int": 0.011508940169781486,
+    "handled": 0.9999906431755332,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.0002850611728756223,
+     0.00025697658722768067,
+     0.0003150734674929673
+    ],
+    "coverage": 0.959054759837963,
+    "availability": 1.0,
+    "rmse": 0.014316577551501416,
+    "rmse_edge": 0.025858779826599298,
+    "rmse_int": 0.011528224072907605,
+    "handled": 0.9999305707898811,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.0003252239110190195,
+     0.0002969134282829072,
+     0.0003553646682806258
+    ],
+    "coverage": 0.959171199845679,
+    "availability": 1.0,
+    "rmse": 0.01432601255521663,
+    "rmse_edge": 0.025873447709054725,
+    "rmse_int": 0.011535337557648186,
+    "handled": 0.9998360589998891,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.010687469263637298,
+     0.010278538686656808,
+     0.011114640696353966
+    ],
+    "coverage": 0.8917060064621913,
+    "availability": 1.0,
+    "rmse": 0.17856115071480208,
+    "rmse_edge": 0.14407637747851423,
+    "rmse_int": 0.18394135782703436,
+    "handled": 0.9500421057101004,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.012900406990382519,
+     0.012399321175388228,
+     0.013436121612345068
+    ],
+    "coverage": 0.9770802830825617,
+    "availability": 1.0,
+    "rmse": 0.19161878656826653,
+    "rmse_edge": 0.14257677530030183,
+    "rmse_int": 0.1989915197000133,
+    "handled": 0.9301822064650153,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.012863633906151169,
+     0.012368503069376277,
+     0.013395453006427293
+    ],
+    "coverage": 0.9847602237654322,
+    "availability": 1.0,
+    "rmse": 0.19095757349492468,
+    "rmse_edge": 0.14124008047323844,
+    "rmse_int": 0.19851441432520917,
+    "handled": 0.9300506605210415,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.01290132655158388,
+     0.012404722593075727,
+     0.013432204881729623
+    ],
+    "coverage": 0.9849931640625,
+    "availability": 1.0,
+    "rmse": 0.19093824123492914,
+    "rmse_edge": 0.14119613327769928,
+    "rmse_int": 0.19850274117393926,
+    "handled": 0.930014884427492,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   }
+  },
+  "specular_cm": {
+   "premium-single": {
+    "silent": [
+     0.08834175462944324,
+     0.0877932596169454,
+     0.08888070349359298
+    ],
+    "coverage": 0.8959631558641975,
+    "availability": 1.0,
+    "rmse": 0.832388268288062,
+    "rmse_edge": 0.13278892757297886,
+    "rmse_int": 0.9075587809552487,
+    "handled": 0.4840012454798282,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.06971739443864165,
+     0.06926246979646494,
+     0.07014175840290732
+    ],
+    "coverage": 0.786459358121142,
+    "availability": 1.0,
+    "rmse": 0.7146922478537924,
+    "rmse_edge": 0.08279308568440531,
+    "rmse_int": 0.7710680437810962,
+    "handled": 0.6433118755400814,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.06971739443864165,
+     0.06926246979646494,
+     0.07014175840290732
+    ],
+    "coverage": 0.786459358121142,
+    "availability": 1.0,
+    "rmse": 0.7146922478537924,
+    "rmse_edge": 0.08279308568440531,
+    "rmse_int": 0.7710680437810962,
+    "handled": 0.6433118755400814,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.06971739443864165,
+     0.06926246979646494,
+     0.07014175840290732
+    ],
+    "coverage": 0.786459358121142,
+    "availability": 1.0,
+    "rmse": 0.7146922478537924,
+    "rmse_edge": 0.08279308568440531,
+    "rmse_int": 0.7710680437810962,
+    "handled": 0.6433118755400814,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.1980556640625,
+     0.19716438470534337,
+     0.19895631510416667
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 1.1673908328804323,
+    "rmse_edge": 0.28419807124792884,
+    "rmse_int": 1.269814081235701,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.19804908130787038,
+     0.1971572521821952,
+     0.1989486183449074
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 1.1673579179658526,
+    "rmse_edge": 0.28419689119789143,
+    "rmse_int": 1.2697779806932832,
+    "handled": 0.0014258542426908655,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.08421406765898981,
+     0.08384595384654757,
+     0.08455530158628036
+    ],
+    "coverage": 0.6945795476466049,
+    "availability": 1.0,
+    "rmse": 0.5820274681459452,
+    "rmse_edge": 0.1081178835962589,
+    "rmse_int": 0.628957841759291,
+    "handled": 0.8617640837899699,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.10604983369351431,
+     0.10552087343082919,
+     0.10657083335167508
+    ],
+    "coverage": 0.8212481674382716,
+    "availability": 1.0,
+    "rmse": 0.7054867751827516,
+    "rmse_edge": 0.13095634539894332,
+    "rmse_int": 0.7612135976461962,
+    "handled": 0.7798756721777577,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.12931911335659235,
+     0.12863222011079573,
+     0.129990574181296
+    ],
+    "coverage": 0.8775053530092592,
+    "availability": 1.0,
+    "rmse": 0.8386122615571667,
+    "rmse_edge": 0.15484728839606293,
+    "rmse_int": 0.9045420179586272,
+    "handled": 0.6886595287462878,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.1462160785702376,
+     0.14545561003791174,
+     0.14697818522819853
+    ],
+    "coverage": 0.9027625265239198,
+    "availability": 1.0,
+    "rmse": 0.9285043341105116,
+    "rmse_edge": 0.17102116180561835,
+    "rmse_int": 1.0009410501666434,
+    "handled": 0.611245330433504,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.17443379537258644,
+     0.17354134714921446,
+     0.17522924077241211
+    ],
+    "coverage": 0.7059512061403509,
+    "availability": 0.7212962962962963,
+    "rmse": 1.1095810974758158,
+    "rmse_edge": 0.3247627292751367,
+    "rmse_int": 1.2220684847387893,
+    "handled": 0.5408509520765467,
+    "det_trials": 900,
+    "det_found": 715,
+    "det_median": 10.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.16351860635501678,
+     0.16264732889423697,
+     0.16428343802596584
+    ],
+    "coverage": 0.867637345555199,
+    "availability": 0.7212962962962963,
+    "rmse": 1.044249946655405,
+    "rmse_edge": 0.30810034288242183,
+    "rmse_int": 1.1427740405262117,
+    "handled": 0.47179845242841045,
+    "det_trials": 900,
+    "det_found": 680,
+    "det_median": 10.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.1730386201441047,
+     0.172164132111656,
+     0.17382099703487255
+    ],
+    "coverage": 0.9603983138104407,
+    "availability": 0.7212962962962963,
+    "rmse": 1.0571188781151857,
+    "rmse_edge": 0.3055577145873008,
+    "rmse_int": 1.15447774042143,
+    "handled": 0.3925880583331171,
+    "det_trials": 900,
+    "det_found": 680,
+    "det_median": 10.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.18698102624223512,
+     0.18605117885860553,
+     0.18782968581168236
+    ],
+    "coverage": 0.9907907941538296,
+    "availability": 0.7212962962962963,
+    "rmse": 1.1057011440259905,
+    "rmse_edge": 0.3112783448976599,
+    "rmse_int": 1.2068540252659217,
+    "handled": 0.3322246675771879,
+    "det_trials": 900,
+    "det_found": 680,
+    "det_median": 10.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.08834175462944324,
+     0.0877932596169454,
+     0.08888070349359298
+    ],
+    "coverage": 0.8959631558641975,
+    "availability": 1.0,
+    "rmse": 0.832388268288062,
+    "rmse_edge": 0.13278892757297886,
+    "rmse_int": 0.9075587809552487,
+    "handled": 0.4840012454798282,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.10021348295428062,
+     0.09964101716760615,
+     0.10078903436294857
+    ],
+    "coverage": 0.9231704885223766,
+    "availability": 1.0,
+    "rmse": 0.8703610614030715,
+    "rmse_edge": 0.1831993779651759,
+    "rmse_int": 0.9473066162202176,
+    "handled": 0.48400612046400415,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.07487642881170117,
+     0.07435065798317841,
+     0.075345219010301
+    ],
+    "coverage": 0.8072158805941358,
+    "availability": 1.0,
+    "rmse": 0.7437578824310657,
+    "rmse_edge": 0.08682958365742528,
+    "rmse_int": 0.8012533778659708,
+    "handled": 0.8237125520620789,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.0780915060532055,
+     0.07763577135490321,
+     0.07853534622792635
+    ],
+    "coverage": 0.8638086058063271,
+    "availability": 1.0,
+    "rmse": 0.7674578945398035,
+    "rmse_edge": 0.09392693269024885,
+    "rmse_int": 0.8290111048082167,
+    "handled": 0.7895398565339334,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.07973792138792236,
+     0.07930318604872463,
+     0.08019139792368388
+    ],
+    "coverage": 0.8717955729166667,
+    "availability": 1.0,
+    "rmse": 0.7773919584094281,
+    "rmse_edge": 0.09736867333707351,
+    "rmse_int": 0.8404609875104908,
+    "handled": 0.7806513450631742,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.07985740510518637,
+     0.07942202994488079,
+     0.08031177315759071
+    ],
+    "coverage": 0.8719894386574074,
+    "availability": 1.0,
+    "rmse": 0.7777778549953277,
+    "rmse_edge": 0.09759199990657291,
+    "rmse_int": 0.8408935811888197,
+    "handled": 0.7804862246314079,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.09703450935363682,
+     0.09640631346223216,
+     0.09762243852996376
+    ],
+    "coverage": 0.8564816623263889,
+    "availability": 1.0,
+    "rmse": 0.8471782956927015,
+    "rmse_edge": 0.1869618666253441,
+    "rmse_int": 0.9184938566939007,
+    "handled": 0.536732612621963,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.0986454871517484,
+     0.09806759006119835,
+     0.09921178464710594
+    ],
+    "coverage": 0.9130518422067901,
+    "availability": 1.0,
+    "rmse": 0.8609564694846574,
+    "rmse_edge": 0.183482172826769,
+    "rmse_int": 0.9356053394982625,
+    "handled": 0.49826183225493964,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.09993696235774653,
+     0.09937517869442751,
+     0.1005116615551303
+    ],
+    "coverage": 0.9212801408179012,
+    "availability": 1.0,
+    "rmse": 0.8682633486366582,
+    "rmse_edge": 0.18373626917166988,
+    "rmse_int": 0.9443595314355291,
+    "handled": 0.48963224534694555,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.10003170120327196,
+     0.09946680047625917,
+     0.10060658427039236
+    ],
+    "coverage": 0.9214943817515432,
+    "availability": 1.0,
+    "rmse": 0.8685579116881884,
+    "rmse_edge": 0.18380478001278663,
+    "rmse_int": 0.9447012644885596,
+    "handled": 0.4894732579597877,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   }
+  },
+  "scatter_ind": {
+   "premium-single": {
+    "silent": [
+     0.05701702195132614,
+     0.056351728290494736,
+     0.057688533526885515
+    ],
+    "coverage": 0.9385072217399691,
+    "availability": 1.0,
+    "rmse": 0.11512897928138872,
+    "rmse_edge": 0.30261301455778195,
+    "rmse_int": 0.027541024203340324,
+    "handled": 0.43706280842042433,
+    "det_trials": 900,
+    "det_found": 350,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.0012937233121877753,
+     0.001203910408878456,
+     0.0013917467121013847
+    ],
+    "coverage": 0.824795597029321,
+    "availability": 1.0,
+    "rmse": 0.011956496593436604,
+    "rmse_edge": 0.013446307454280165,
+    "rmse_int": 0.01179275785250862,
+    "handled": 0.9704509434641885,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.0012937233121877753,
+     0.001203910408878456,
+     0.0013917467121013847
+    ],
+    "coverage": 0.824795597029321,
+    "availability": 1.0,
+    "rmse": 0.011956496593436604,
+    "rmse_edge": 0.013446307454280165,
+    "rmse_int": 0.01179275785250862,
+    "handled": 0.9704509434641885,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.0012937233121877753,
+     0.001203910408878456,
+     0.0013917467121013847
+    ],
+    "coverage": 0.824795597029321,
+    "availability": 1.0,
+    "rmse": 0.011956496593436604,
+    "rmse_edge": 0.013446307454280165,
+    "rmse_int": 0.01179275785250862,
+    "handled": 0.9704509434641885,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.12799843267746913,
+     0.12714595480082946,
+     0.12882452709056713
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.16632048102520516,
+    "rmse_edge": 0.3998871091831277,
+    "rmse_int": 0.0437316960523996,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.09396971450617284,
+     0.09341192039207176,
+     0.0945299144603588
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.14667644303882524,
+    "rmse_edge": 0.3557374492128883,
+    "rmse_int": 0.032594996325434056,
+    "handled": 0.8078330426012545,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.018789776219207594,
+     0.018743319825292065,
+     0.018837032522310303
+    ],
+    "coverage": 0.7734851586612654,
+    "availability": 1.0,
+    "rmse": 0.01771721425021083,
+    "rmse_edge": 0.02058695738554605,
+    "rmse_int": 0.01731469434737417,
+    "handled": 0.9812589728152642,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.026291509369519177,
+     0.026232161518206162,
+     0.026347066835179733
+    ],
+    "coverage": 0.8845937982253086,
+    "availability": 1.0,
+    "rmse": 0.020012575244963235,
+    "rmse_edge": 0.02597670157310668,
+    "rmse_int": 0.019062894471735908,
+    "handled": 0.9706140621703535,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.03634596628774413,
+     0.0362878029401121,
+     0.03640082390269409
+    ],
+    "coverage": 0.9296798201195988,
+    "availability": 1.0,
+    "rmse": 0.02292712512660879,
+    "rmse_edge": 0.03412015038345889,
+    "rmse_int": 0.020800337219973982,
+    "handled": 0.9563930183135481,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.04535920276614018,
+     0.04526636197333924,
+     0.04544663664744279
+    ],
+    "coverage": 0.946043342496142,
+    "availability": 1.0,
+    "rmse": 0.02722700643780414,
+    "rmse_edge": 0.04840434648914134,
+    "rmse_int": 0.022341888305838293,
+    "handled": 0.9332428976468712,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.055101293566150525,
+     0.05453683219110869,
+     0.05570534414575843
+    ],
+    "coverage": 0.6156371889467592,
+    "availability": 1.0,
+    "rmse": 0.11834344768142209,
+    "rmse_edge": 0.2906322153666187,
+    "rmse_int": 0.026905593452137166,
+    "handled": 0.9336052836052836,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.05102458411943285,
+     0.050596824101944514,
+     0.05148005871891492
+    ],
+    "coverage": 0.8174565972222222,
+    "availability": 1.0,
+    "rmse": 0.10338020421443732,
+    "rmse_edge": 0.2656203386113673,
+    "rmse_int": 0.025769858254189953,
+    "handled": 0.9251443368993038,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.06112592211932894,
+     0.06077115608406338,
+     0.06149745370955875
+    ],
+    "coverage": 0.9352446469907407,
+    "availability": 1.0,
+    "rmse": 0.09754940561948086,
+    "rmse_edge": 0.24938641979754905,
+    "rmse_int": 0.026885204974772616,
+    "handled": 0.9057784930301487,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.07342037274408991,
+     0.07307987397105747,
+     0.07376904593076394
+    ],
+    "coverage": 0.9714975887345679,
+    "availability": 1.0,
+    "rmse": 0.09666382135569762,
+    "rmse_edge": 0.24356132784394688,
+    "rmse_int": 0.02856520530706733,
+    "handled": 0.8832565337532226,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.05701702195132614,
+     0.056351728290494736,
+     0.057688533526885515
+    ],
+    "coverage": 0.9385072217399691,
+    "availability": 1.0,
+    "rmse": 0.11512897928138872,
+    "rmse_edge": 0.30261301455778195,
+    "rmse_int": 0.027541024203340324,
+    "handled": 0.43706280842042433,
+    "det_trials": 900,
+    "det_found": 350,
+    "det_median": 0.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.056845860168338286,
+     0.056210076850412224,
+     0.05751074576680482
+    ],
+    "coverage": 0.9863370707947531,
+    "availability": 1.0,
+    "rmse": 0.12498519328666703,
+    "rmse_edge": 0.31383063564939934,
+    "rmse_int": 0.027093122315254223,
+    "handled": 0.4536544765021586,
+    "det_trials": 900,
+    "det_found": 818,
+    "det_median": 5.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.0006442170013827714,
+     0.0005997140200176892,
+     0.0006912870700247818
+    ],
+    "coverage": 0.8714686656057099,
+    "availability": 1.0,
+    "rmse": 0.013402249612790263,
+    "rmse_edge": 0.024494422176008085,
+    "rmse_int": 0.011322618805613938,
+    "handled": 0.9970160082742864,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.0009951634191402016,
+     0.0009317655978188168,
+     0.0010620331004156192
+    ],
+    "coverage": 0.9323038194444444,
+    "availability": 1.0,
+    "rmse": 0.014433500000223634,
+    "rmse_edge": 0.027691360022078247,
+    "rmse_int": 0.011474059969453457,
+    "handled": 0.9953576776424459,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.00222052993187453,
+     0.0020754451163111595,
+     0.0023838081395596905
+    ],
+    "coverage": 0.9509629026813272,
+    "availability": 1.0,
+    "rmse": 0.014950432589730223,
+    "rmse_edge": 0.028574231673553285,
+    "rmse_int": 0.011662216087660916,
+    "handled": 0.9908293325511869,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.0035568399194390006,
+     0.0033844350868806458,
+     0.003745449185833797
+    ],
+    "coverage": 0.9543536120756173,
+    "availability": 1.0,
+    "rmse": 0.01613037789762401,
+    "rmse_edge": 0.032854523795271165,
+    "rmse_int": 0.011720407281454697,
+    "handled": 0.9835547270977735,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.031099430638552906,
+     0.030568444505034622,
+     0.03166965820408863
+    ],
+    "coverage": 0.8971920814043209,
+    "availability": 1.0,
+    "rmse": 0.10614960359203145,
+    "rmse_edge": 0.2908966164304396,
+    "rmse_int": 0.020031640994780484,
+    "handled": 0.7292612832347932,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.041634982922559904,
+     0.04107475581654066,
+     0.04222935289503191
+    ],
+    "coverage": 0.9588017095871914,
+    "availability": 1.0,
+    "rmse": 0.10874387049699832,
+    "rmse_edge": 0.28561365877438194,
+    "rmse_int": 0.023197328017416658,
+    "handled": 0.6081200440471963,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.0497846736549152,
+     0.04917468568982626,
+     0.05040475483607854
+    ],
+    "coverage": 0.9781759379822531,
+    "availability": 1.0,
+    "rmse": 0.11325851774488645,
+    "rmse_edge": 0.2890035307737071,
+    "rmse_int": 0.026036285555593272,
+    "handled": 0.5219690537571332,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.05194831210896844,
+     0.051318834686361114,
+     0.05258796461413856
+    ],
+    "coverage": 0.981603744695216,
+    "availability": 1.0,
+    "rmse": 0.11451584072800786,
+    "rmse_edge": 0.2904774284055701,
+    "rmse_int": 0.02651971358581921,
+    "handled": 0.5051472442200919,
+    "det_trials": 900,
+    "det_found": 899,
+    "det_median": 0.0
+   }
+  },
+  "scatter_cm": {
+   "premium-single": {
+    "silent": [
+     0.05701702195132614,
+     0.056351728290494736,
+     0.057688533526885515
+    ],
+    "coverage": 0.9385072217399691,
+    "availability": 1.0,
+    "rmse": 0.11512897928138872,
+    "rmse_edge": 0.30261301455778195,
+    "rmse_int": 0.027541024203340324,
+    "handled": 0.43706280842042433,
+    "det_trials": 900,
+    "det_found": 350,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.036617666765879596,
+     0.03627884018492514,
+     0.036952463269388246
+    ],
+    "coverage": 0.854688705632716,
+    "availability": 1.0,
+    "rmse": 0.06438183453463246,
+    "rmse_edge": 0.18208916715043877,
+    "rmse_int": 0.02049268602486262,
+    "handled": 0.6696148957738361,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.036617666765879596,
+     0.03627884018492514,
+     0.036952463269388246
+    ],
+    "coverage": 0.854688705632716,
+    "availability": 1.0,
+    "rmse": 0.06438183453463246,
+    "rmse_edge": 0.18208916715043877,
+    "rmse_int": 0.02049268602486262,
+    "handled": 0.6696148957738361,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.036617666765879596,
+     0.03627884018492514,
+     0.036952463269388246
+    ],
+    "coverage": 0.854688705632716,
+    "availability": 1.0,
+    "rmse": 0.06438183453463246,
+    "rmse_edge": 0.18208916715043877,
+    "rmse_int": 0.02049268602486262,
+    "handled": 0.6696148957738361,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.12799843267746913,
+     0.12714595480082946,
+     0.12882452709056713
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.16632048102520516,
+    "rmse_edge": 0.3998871091831277,
+    "rmse_int": 0.0437316960523996,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.12799348958333334,
+     0.12714164888358412,
+     0.12881950352044752
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.1663255268193971,
+    "rmse_edge": 0.39990030737496973,
+    "rmse_int": 0.043731123861028294,
+    "handled": 0.000588796780849761,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.06794713677693945,
+     0.06765139878144229,
+     0.06820185182822446
+    ],
+    "coverage": 0.7956909722222222,
+    "availability": 1.0,
+    "rmse": 0.08066625978544424,
+    "rmse_edge": 0.21175695260730396,
+    "rmse_int": 0.028049500019958543,
+    "handled": 0.7721311433231963,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.07973444567023787,
+     0.07942458521190315,
+     0.08000835326177604
+    ],
+    "coverage": 0.9005082826967593,
+    "availability": 1.0,
+    "rmse": 0.09063815375434486,
+    "rmse_edge": 0.23698473269013962,
+    "rmse_int": 0.031264082058082364,
+    "handled": 0.6759956930486731,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.08911742826240723,
+     0.08877044656037517,
+     0.08942481466085367
+    ],
+    "coverage": 0.9360369888117284,
+    "availability": 1.0,
+    "rmse": 0.10000835109797693,
+    "rmse_edge": 0.259660012850648,
+    "rmse_int": 0.03416232016617287,
+    "handled": 0.6136271013754457,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.09478714471728945,
+     0.09438253078033401,
+     0.09515479653360154
+    ],
+    "coverage": 0.9477267071759259,
+    "availability": 1.0,
+    "rmse": 0.10610710551289744,
+    "rmse_edge": 0.2743361589948978,
+    "rmse_int": 0.036309806656963685,
+    "handled": 0.5868519633420296,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.11247812316299184,
+     0.11157475870390322,
+     0.11333120344749212
+    ],
+    "coverage": 0.6847694347993827,
+    "availability": 1.0,
+    "rmse": 0.17932618852572005,
+    "rmse_edge": 0.40540371445939266,
+    "rmse_int": 0.04231267943405606,
+    "handled": 0.3316050211745576,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.11086705658113916,
+     0.11009057549837628,
+     0.111605326394927
+    ],
+    "coverage": 0.8831207561728395,
+    "availability": 1.0,
+    "rmse": 0.1655064535940545,
+    "rmse_edge": 0.39441585645368915,
+    "rmse_int": 0.04087670530115802,
+    "handled": 0.15601378018596562,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.11947836259179193,
+     0.11866852290462472,
+     0.12023593551544022
+    ],
+    "coverage": 0.9761476297260803,
+    "availability": 1.0,
+    "rmse": 0.16365767366160314,
+    "rmse_edge": 0.39464393591554314,
+    "rmse_int": 0.042199596683049186,
+    "handled": 0.03944964160195948,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.1261504707454282,
+     0.12531497104211475,
+     0.12695738717876767
+    ],
+    "coverage": 0.9967445987654321,
+    "availability": 1.0,
+    "rmse": 0.16477234370068689,
+    "rmse_edge": 0.3970839947583112,
+    "rmse_int": 0.04336598100445775,
+    "handled": 0.009298538106485127,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.05701702195132614,
+     0.056351728290494736,
+     0.057688533526885515
+    ],
+    "coverage": 0.9385072217399691,
+    "availability": 1.0,
+    "rmse": 0.11512897928138872,
+    "rmse_edge": 0.30261301455778195,
+    "rmse_int": 0.027541024203340324,
+    "handled": 0.43706280842042433,
+    "det_trials": 900,
+    "det_found": 350,
+    "det_median": 0.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.06216593078703254,
+     0.06143538598886828,
+     0.06289010799885014
+    ],
+    "coverage": 0.9557622010030864,
+    "availability": 1.0,
+    "rmse": 0.13122526881065955,
+    "rmse_edge": 0.3420680835754694,
+    "rmse_int": 0.028787072048078965,
+    "handled": 0.437111049362705,
+    "det_trials": 900,
+    "det_found": 352,
+    "det_median": 0.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.03759143280333638,
+     0.0372474243311617,
+     0.0379372782516904
+    ],
+    "coverage": 0.8707736062885802,
+    "availability": 1.0,
+    "rmse": 0.06600850936784804,
+    "rmse_edge": 0.1875007029627075,
+    "rmse_int": 0.02032439117557402,
+    "handled": 0.8202924558884824,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.04222632636373201,
+     0.04186078027677258,
+     0.04256782699447874
+    ],
+    "coverage": 0.9163811366705247,
+    "availability": 1.0,
+    "rmse": 0.0717406838842247,
+    "rmse_edge": 0.19958862944106873,
+    "rmse_int": 0.02193929903324409,
+    "handled": 0.7646413189459547,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.044576907810072106,
+     0.044165197383622394,
+     0.044978106352150084
+    ],
+    "coverage": 0.9229539568865741,
+    "availability": 1.0,
+    "rmse": 0.07546695916660978,
+    "rmse_edge": 0.2080372594456493,
+    "rmse_int": 0.02305316553971289,
+    "handled": 0.7414338237185919,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.045357787884446395,
+     0.04491617128245036,
+     0.04577536955213915
+    ],
+    "coverage": 0.9237986593364198,
+    "availability": 1.0,
+    "rmse": 0.07787196577279558,
+    "rmse_edge": 0.21443983425721833,
+    "rmse_int": 0.023424229657149985,
+    "handled": 0.7352148587247925,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.05485980630212014,
+     0.05438642022737317,
+     0.055336966020237924
+    ],
+    "coverage": 0.9013090157214506,
+    "availability": 1.0,
+    "rmse": 0.12442796070826727,
+    "rmse_edge": 0.33393978469611196,
+    "rmse_int": 0.026305072345763226,
+    "handled": 0.5370788887345179,
+    "det_trials": 900,
+    "det_found": 897,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.05844771426929665,
+     0.05787131871587193,
+     0.05898502772443526
+    ],
+    "coverage": 0.946894760320216,
+    "availability": 1.0,
+    "rmse": 0.1253293051826897,
+    "rmse_edge": 0.33109253019455637,
+    "rmse_int": 0.02739973556554748,
+    "handled": 0.477760282396044,
+    "det_trials": 900,
+    "det_found": 655,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.060548417238982896,
+     0.05988074243229489,
+     0.06117531039650863
+    ],
+    "coverage": 0.953633415316358,
+    "availability": 1.0,
+    "rmse": 0.12716456587342465,
+    "rmse_edge": 0.33322623760431286,
+    "rmse_int": 0.028256170251861768,
+    "handled": 0.4547583579040533,
+    "det_trials": 900,
+    "det_found": 482,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.06128011769343492,
+     0.06058852400019878,
+     0.0619645526841544
+    ],
+    "coverage": 0.9545128158757716,
+    "availability": 1.0,
+    "rmse": 0.12861405504980677,
+    "rmse_edge": 0.33635682741661815,
+    "rmse_int": 0.028557289032755513,
+    "handled": 0.4486154206352882,
+    "det_trials": 900,
+    "det_found": 423,
+    "det_median": 0.0
+   }
+  },
+  "sun_ind": {
+   "premium-single": {
+    "silent": [
+     3.8288876562397845e-05,
+     3.3522249871032206e-05,
+     4.325826308157234e-05
+    ],
+    "coverage": 0.4855419680748457,
+    "availability": 1.0,
+    "rmse": 0.01466867624801918,
+    "rmse_edge": 0.014993312865508875,
+    "rmse_int": 0.014625976317779298,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     9.722036188933444e-05,
+     7.432439990426895e-05,
+     0.00012061232667818139
+    ],
+    "coverage": 0.4589621551890432,
+    "availability": 1.0,
+    "rmse": 0.011504824088345854,
+    "rmse_edge": 0.013334161465082595,
+    "rmse_int": 0.011291295162280895,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     9.722036188933444e-05,
+     7.432439990426895e-05,
+     0.00012061232667818139
+    ],
+    "coverage": 0.4589621551890432,
+    "availability": 1.0,
+    "rmse": 0.011504824088345854,
+    "rmse_edge": 0.013334161465082595,
+    "rmse_int": 0.011291295162280895,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     9.722036188933444e-05,
+     7.432439990426895e-05,
+     0.00012061232667818139
+    ],
+    "coverage": 0.4589621551890432,
+    "availability": 1.0,
+    "rmse": 0.011504824088345854,
+    "rmse_edge": 0.013334161465082595,
+    "rmse_int": 0.011291295162280895,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.4188681881751543,
+     0.4183789336781443,
+     0.4193433238088349
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.26209328285346195,
+    "rmse_edge": 0.35739904527430366,
+    "rmse_int": 0.2391587225251166,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.11029216097608024,
+     0.1100309684847608,
+     0.11056749584056713
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.13041458428827948,
+    "rmse_edge": 0.27432410154547815,
+    "rmse_int": 0.07527848730461209,
+    "handled": 0.990270061728395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.023947815027460292,
+     0.02389042753815624,
+     0.0239994952207491
+    ],
+    "coverage": 0.6540421730324074,
+    "availability": 1.0,
+    "rmse": 0.020686836773967338,
+    "rmse_edge": 0.03004786102763305,
+    "rmse_int": 0.01893056500967052,
+    "handled": 0.9508308497299383,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.03523130737950838,
+     0.035161493266806065,
+     0.03529644209931017
+    ],
+    "coverage": 0.8102252724729938,
+    "availability": 1.0,
+    "rmse": 0.023205400808359606,
+    "rmse_edge": 0.03223877797499069,
+    "rmse_int": 0.021524685699631577,
+    "handled": 0.9370655140817902,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.057616754574386385,
+     0.057524244101917914,
+     0.05771066174312233
+    ],
+    "coverage": 0.8977060546875,
+    "availability": 1.0,
+    "rmse": 0.026783970840656843,
+    "rmse_edge": 0.03619917025006568,
+    "rmse_int": 0.025031422152056435,
+    "handled": 0.9235375192901235,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.07921756024812816,
+     0.07910990202610496,
+     0.07934232860772994
+    ],
+    "coverage": 0.9328565297067901,
+    "availability": 1.0,
+    "rmse": 0.030751906585018543,
+    "rmse_edge": 0.04245399885023305,
+    "rmse_int": 0.028489362956159368,
+    "handled": 0.9070744839891975,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.06925408089382816,
+     0.0690409199344827,
+     0.06948924873885555
+    ],
+    "coverage": 0.5357172630621964,
+    "availability": 0.9047407407407407,
+    "rmse": 0.11063029104817712,
+    "rmse_edge": 0.274933831256575,
+    "rmse_int": 0.0342230781004727,
+    "handled": 0.9998085455246913,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.06285666554733071,
+     0.06269893291776936,
+     0.06301430767101043
+    ],
+    "coverage": 0.7596995293993232,
+    "availability": 0.9047407407407407,
+    "rmse": 0.09392546495267812,
+    "rmse_edge": 0.23958445658672858,
+    "rmse_int": 0.03167751130558062,
+    "handled": 0.9997630931712963,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.07840562476247398,
+     0.078275964516048,
+     0.07853219485867237
+    ],
+    "coverage": 0.9107837184574736,
+    "availability": 0.9047407407407407,
+    "rmse": 0.08711403894272694,
+    "rmse_edge": 0.22031166457278054,
+    "rmse_int": 0.032621909948992486,
+    "handled": 0.9997079716435185,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.09442357736329283,
+     0.0942883799554064,
+     0.09456382741297005
+    ],
+    "coverage": 0.9582447039300871,
+    "availability": 0.9047407407407407,
+    "rmse": 0.08610301658862862,
+    "rmse_edge": 0.2136072375837027,
+    "rmse_int": 0.03466170145889994,
+    "handled": 0.9996598427854938,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     3.8288876562397845e-05,
+     3.3522249871032206e-05,
+     4.325826308157234e-05
+    ],
+    "coverage": 0.4855419680748457,
+    "availability": 1.0,
+    "rmse": 0.01466867624801918,
+    "rmse_edge": 0.014993312865508875,
+    "rmse_int": 0.014625976317779298,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.009388247935574861,
+     0.009076561721583396,
+     0.009745140635124829
+    ],
+    "coverage": 0.9750765817901235,
+    "availability": 1.0,
+    "rmse": 0.06354267873371987,
+    "rmse_edge": 0.1635334627574644,
+    "rmse_int": 0.015660004525233428,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.00033477549567902673,
+     0.00030403469234955953,
+     0.0003674628541122982
+    ],
+    "coverage": 0.7357850959683642,
+    "availability": 1.0,
+    "rmse": 0.013463533414633784,
+    "rmse_edge": 0.02530068869394917,
+    "rmse_int": 0.010964485590699017,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.00041188492297026174,
+     0.0003791381442665213,
+     0.00044792058104528923
+    ],
+    "coverage": 0.8704641444830247,
+    "availability": 1.0,
+    "rmse": 0.014006246573504645,
+    "rmse_edge": 0.02737596691210374,
+    "rmse_int": 0.010842990684310093,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.00043344100935632703,
+     0.00040018936307780454,
+     0.00046837673832416776
+    ],
+    "coverage": 0.9233037832754629,
+    "availability": 1.0,
+    "rmse": 0.013886627940137192,
+    "rmse_edge": 0.026454341423831202,
+    "rmse_int": 0.010870725779118809,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.00045573997598529614,
+     0.0004224228518605827,
+     0.0004905854219343861
+    ],
+    "coverage": 0.9302689404899691,
+    "availability": 1.0,
+    "rmse": 0.013869768981311342,
+    "rmse_edge": 0.026243965397362016,
+    "rmse_int": 0.01086887617243794,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.006569300293471274,
+     0.006333934029691766,
+     0.006848416092996512
+    ],
+    "coverage": 0.6684706669560185,
+    "availability": 1.0,
+    "rmse": 0.08513777679273646,
+    "rmse_edge": 0.23292182548054746,
+    "rmse_int": 0.01233827504331291,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.005181597740925883,
+     0.005011199769248025,
+     0.005375407096415739
+    ],
+    "coverage": 0.8901899233217593,
+    "availability": 1.0,
+    "rmse": 0.07431045624587158,
+    "rmse_edge": 0.20234937805696118,
+    "rmse_int": 0.013128866744409193,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.00784164960023907,
+     0.007589450587164439,
+     0.00814011821000278
+    ],
+    "coverage": 0.9614820119598766,
+    "availability": 1.0,
+    "rmse": 0.0718552114031579,
+    "rmse_edge": 0.19052831519361463,
+    "rmse_int": 0.014326801191418199,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.01039535965133825,
+     0.010061877688158905,
+     0.010781084387664409
+    ],
+    "coverage": 0.9692870490933642,
+    "availability": 1.0,
+    "rmse": 0.07167058661917565,
+    "rmse_edge": 0.1885974795519533,
+    "rmse_int": 0.014638400449118936,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   }
+  },
+  "sun_cm": {
+   "premium-single": {
+    "silent": [
+     3.8288876562397845e-05,
+     3.3522249871032206e-05,
+     4.325826308157234e-05
+    ],
+    "coverage": 0.4855419680748457,
+    "availability": 1.0,
+    "rmse": 0.01466867624801918,
+    "rmse_edge": 0.014993312865508875,
+    "rmse_int": 0.014625976317779298,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     7.949815776414875e-05,
+     6.154549185163991e-05,
+     9.811875022890152e-05
+    ],
+    "coverage": 0.4410139853395062,
+    "availability": 1.0,
+    "rmse": 0.01148344293139979,
+    "rmse_edge": 0.013405444512598574,
+    "rmse_int": 0.011278533802162986,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     7.949815776414875e-05,
+     6.154549185163991e-05,
+     9.811875022890152e-05
+    ],
+    "coverage": 0.4410139853395062,
+    "availability": 1.0,
+    "rmse": 0.01148344293139979,
+    "rmse_edge": 0.013405444512598574,
+    "rmse_int": 0.011278533802162986,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     7.949815776414875e-05,
+     6.154549185163991e-05,
+     9.811875022890152e-05
+    ],
+    "coverage": 0.4410139853395062,
+    "availability": 1.0,
+    "rmse": 0.01148344293139979,
+    "rmse_edge": 0.013405444512598574,
+    "rmse_int": 0.011278533802162986,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.4188681881751543,
+     0.4183789336781443,
+     0.4193433238088349
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.26209328285346195,
+    "rmse_edge": 0.35739904527430366,
+    "rmse_int": 0.2391587225251166,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.41373503809799383,
+     0.4132276671609761,
+     0.414233039761767
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.26164515779257674,
+    "rmse_edge": 0.35726084634952227,
+    "rmse_int": 0.23861208293565853,
+    "handled": 0.054358024691358024,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.07323462772842644,
+     0.07307946332257721,
+     0.07338009575199747
+    ],
+    "coverage": 0.4580207730516975,
+    "availability": 1.0,
+    "rmse": 0.05044607814115466,
+    "rmse_edge": 0.06344590889720438,
+    "rmse_int": 0.04846016550601378,
+    "handled": 0.9432394386574074,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.10717024862854775,
+     0.10691947102614219,
+     0.10739890650544479
+    ],
+    "coverage": 0.5546345365547839,
+    "availability": 1.0,
+    "rmse": 0.06260053363256121,
+    "rmse_edge": 0.07644027270568023,
+    "rmse_int": 0.060297914982956384,
+    "handled": 0.8993325135030864,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.15426175682014281,
+     0.15386716083391938,
+     0.1546050995719706
+    ],
+    "coverage": 0.6287552324459876,
+    "availability": 1.0,
+    "rmse": 0.07873896662098163,
+    "rmse_edge": 0.09486282025160134,
+    "rmse_int": 0.07592795503843311,
+    "handled": 0.833611858603395,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.2048505046417706,
+     0.20432439479862413,
+     0.2053231132621557
+    ],
+    "coverage": 0.6962418499228396,
+    "availability": 1.0,
+    "rmse": 0.0972904250554173,
+    "rmse_edge": 0.11794776993429937,
+    "rmse_int": 0.09362834737814885,
+    "handled": 0.7447491078317902,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.383152024948237,
+     0.3824213823197997,
+     0.38390446481848606
+    ],
+    "coverage": 0.6169023075810185,
+    "availability": 0.06666666666666667,
+    "rmse": 0.2706594109873944,
+    "rmse_edge": 0.27949543916819497,
+    "rmse_int": 0.26807017588254417,
+    "handled": 0.9627402102623457,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.33394629793647573,
+     0.33318320680306673,
+     0.3347777888517766
+    ],
+    "coverage": 0.7501710792824074,
+    "availability": 0.06666666666666667,
+    "rmse": 0.24660377290343333,
+    "rmse_edge": 0.2571367054857323,
+    "rmse_int": 0.24358058763148166,
+    "handled": 0.9594395978009259,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.3264718178692401,
+     0.3256841509236327,
+     0.32731736449915755
+    ],
+    "coverage": 0.8525859013310185,
+    "availability": 0.06666666666666667,
+    "rmse": 0.233373409680286,
+    "rmse_edge": 0.24172493267825385,
+    "rmse_int": 0.23095444972155382,
+    "handled": 0.9546668354552469,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.3465004273739663,
+     0.3457926647962557,
+     0.3472427720634821
+    ],
+    "coverage": 0.9127426938657407,
+    "availability": 0.06666666666666667,
+    "rmse": 0.2291491080853504,
+    "rmse_edge": 0.23620769590258056,
+    "rmse_int": 0.22709848754584938,
+    "handled": 0.9491923707561728,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     3.8288876562397845e-05,
+     3.3522249871032206e-05,
+     4.325826308157234e-05
+    ],
+    "coverage": 0.4855419680748457,
+    "availability": 1.0,
+    "rmse": 0.01466867624801918,
+    "rmse_edge": 0.014993312865508875,
+    "rmse_int": 0.014625976317779298,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.001591804109480038,
+     0.0015248775627985202,
+     0.0016652733553011432
+    ],
+    "coverage": 0.5065113691165124,
+    "availability": 1.0,
+    "rmse": 0.04093626068933331,
+    "rmse_edge": 0.11086659629940335,
+    "rmse_int": 0.014692675973721519,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.0001322196634754125,
+     0.00011716024966078395,
+     0.0001490393897179395
+    ],
+    "coverage": 0.45546443383487656,
+    "availability": 1.0,
+    "rmse": 0.012180794738008819,
+    "rmse_edge": 0.01940351639940309,
+    "rmse_int": 0.011164807384656302,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.0001734420112127712,
+     0.000155631909239804,
+     0.00019366181503540703
+    ],
+    "coverage": 0.47782652150848764,
+    "availability": 1.0,
+    "rmse": 0.012992226152838142,
+    "rmse_edge": 0.023547838314070285,
+    "rmse_int": 0.011184898671699885,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.0002063146157038154,
+     0.00018592326185949898,
+     0.00022818344791100453
+    ],
+    "coverage": 0.4810501904899691,
+    "availability": 1.0,
+    "rmse": 0.013038311668215553,
+    "rmse_edge": 0.02347031737417641,
+    "rmse_int": 0.011227927331061384,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.0002163190738416135,
+     0.00019512810253806984,
+     0.00023845264870198102
+    ],
+    "coverage": 0.48109588396990743,
+    "availability": 1.0,
+    "rmse": 0.013041618309899894,
+    "rmse_edge": 0.02347966174840858,
+    "rmse_int": 0.011229094817954187,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.0016563429135584627,
+     0.0015841517892480445,
+     0.0017341861782609797
+    ],
+    "coverage": 0.4805810064621914,
+    "availability": 1.0,
+    "rmse": 0.041826033337593126,
+    "rmse_edge": 0.11784580800852264,
+    "rmse_int": 0.014574880741210685,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.0015926372280738068,
+     0.0015241320021155678,
+     0.0016673445373695788
+    ],
+    "coverage": 0.5029080222800926,
+    "availability": 1.0,
+    "rmse": 0.04108263188323673,
+    "rmse_edge": 0.11231119534932503,
+    "rmse_int": 0.014659016770044884,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.0015888187257358428,
+     0.0015211025170058033,
+     0.001662506410574202
+    ],
+    "coverage": 0.5061199845679012,
+    "availability": 1.0,
+    "rmse": 0.04098090131069503,
+    "rmse_edge": 0.11129379074690904,
+    "rmse_int": 0.014689612887992564,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.0015947002340613403,
+     0.0015263713797183688,
+     0.001668708498868306
+    ],
+    "coverage": 0.5061660759066358,
+    "availability": 1.0,
+    "rmse": 0.04098023389359497,
+    "rmse_edge": 0.1112736335818115,
+    "rmse_int": 0.014690732439131554,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   }
+  },
+  "contamination": {
+   "premium-single": {
+    "silent": [
+     0.9337397168848276,
+     0.932969848212728,
+     0.9344884181153076
+    ],
+    "coverage": 0.9906524884259259,
+    "availability": 0.06666666666666667,
+    "rmse": 0.608702922335745,
+    "rmse_edge": 0.649419472551682,
+    "rmse_int": 0.5970668296147162,
+    "handled": 0.9373320040958206,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.01127400826285729,
+     0.008202285614446678,
+     0.014847149338004451
+    ],
+    "coverage": 0.05585431134259259,
+    "availability": 0.06666666666666667,
+    "rmse": 0.018153620568583988,
+    "rmse_edge": 0.01876650433860869,
+    "rmse_int": 0.017671612839524363,
+    "handled": 0.99976917704596,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.01127400826285729,
+     0.008202285614446678,
+     0.014847149338004451
+    ],
+    "coverage": 0.05585431134259259,
+    "availability": 0.06666666666666667,
+    "rmse": 0.018153620568583988,
+    "rmse_edge": 0.01876650433860869,
+    "rmse_int": 0.017671612839524363,
+    "handled": 0.99976917704596,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.01127400826285729,
+     0.008202285614446678,
+     0.014847149338004451
+    ],
+    "coverage": 0.05585431134259259,
+    "availability": 0.06666666666666667,
+    "rmse": 0.018153620568583988,
+    "rmse_edge": 0.01876650433860869,
+    "rmse_int": 0.017671612839524363,
+    "handled": 0.99976917704596,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.9807295042438272,
+     0.9798537920163002,
+     0.9815003399884259
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.6048872700120425,
+    "rmse_edge": 0.710709887657802,
+    "rmse_int": 0.5820488781803171,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.24445863474151236,
+     0.24411726496190203,
+     0.24482760868778933
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.26692141078727843,
+    "rmse_edge": 0.488155047330025,
+    "rmse_int": 0.19677607536470243,
+    "handled": 0.9957899534459745,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.022561825205951173,
+     0.02250819871216597,
+     0.022621267327635936
+    ],
+    "coverage": 0.4386470148533951,
+    "availability": 1.0,
+    "rmse": 0.02328700260737241,
+    "rmse_edge": 0.03958048171898354,
+    "rmse_int": 0.019653811633891887,
+    "handled": 0.9999285381274335,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.03906264354917137,
+     0.038991354071038785,
+     0.039145175808774926
+    ],
+    "coverage": 0.6653379870756173,
+    "availability": 1.0,
+    "rmse": 0.026772334481352692,
+    "rmse_edge": 0.043028819297834586,
+    "rmse_int": 0.023457060782991906,
+    "handled": 0.9993299021315097,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.0865525226763404,
+     0.08642180791852623,
+     0.08670048146089794
+    ],
+    "coverage": 0.8217316864390433,
+    "availability": 1.0,
+    "rmse": 0.033259043775404604,
+    "rmse_edge": 0.05135080147906942,
+    "rmse_int": 0.029628777515824527,
+    "handled": 0.9957778035762878,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.1308258128525572,
+     0.1306764079146576,
+     0.13100195873901835
+    ],
+    "coverage": 0.8803709008487655,
+    "availability": 1.0,
+    "rmse": 0.04178138582008329,
+    "rmse_edge": 0.06776483462067306,
+    "rmse_int": 0.03617145530698618,
+    "handled": 0.9857020358095603,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.09862672040149038,
+     0.0976385913067667,
+     0.0997419125424182
+    ],
+    "coverage": 0.531571748240894,
+    "availability": 0.11185185185185186,
+    "rmse": 0.13831178828215074,
+    "rmse_edge": 0.2866390775897217,
+    "rmse_int": 0.05502293429203417,
+    "handled": 0.999928329282353,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.09114002274540894,
+     0.09038400557198147,
+     0.09202998236321638
+    ],
+    "coverage": 0.7472307015728477,
+    "availability": 0.11185185185185186,
+    "rmse": 0.11778064413392147,
+    "rmse_edge": 0.2514138371367379,
+    "rmse_int": 0.048710063109822184,
+    "handled": 0.999903108167624,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.1220588196528182,
+     0.12125584219006894,
+     0.12296279150001006
+    ],
+    "coverage": 0.8995707867687638,
+    "availability": 0.11185185185185186,
+    "rmse": 0.10908117450465019,
+    "rmse_edge": 0.23185514492774106,
+    "rmse_int": 0.048325634480865166,
+    "handled": 0.9998835013000607,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.14992325162574024,
+     0.1490051759898337,
+     0.15092367833561152
+    ],
+    "coverage": 0.9499620584988963,
+    "availability": 0.11185185185185186,
+    "rmse": 0.1078428628277878,
+    "rmse_edge": 0.2258075482622176,
+    "rmse_int": 0.050589427023509374,
+    "handled": 0.999875294916895,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.9337397168848276,
+     0.932969848212728,
+     0.9344884181153076
+    ],
+    "coverage": 0.9906524884259259,
+    "availability": 0.06666666666666667,
+    "rmse": 0.608702922335745,
+    "rmse_edge": 0.649419472551682,
+    "rmse_int": 0.5970668296147162,
+    "handled": 0.9373320040958206,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.0685269233362749,
+     0.06763428406172965,
+     0.06951706705437138
+    ],
+    "coverage": 0.9706713324652778,
+    "availability": 1.0,
+    "rmse": 0.15561999597693685,
+    "rmse_edge": 0.26843540326757964,
+    "rmse_int": 0.12805336020097527,
+    "handled": 0.9500611240410786,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.0005288345501782742,
+     0.000486250842036411,
+     0.0005755844067084772
+    ],
+    "coverage": 0.5766505594135802,
+    "availability": 1.0,
+    "rmse": 0.014072329242874802,
+    "rmse_edge": 0.02820148743937957,
+    "rmse_int": 0.01101964829248857,
+    "handled": 0.9999915479167396,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.000645839267683255,
+     0.0006004527958676243,
+     0.0006953867482910464
+    ],
+    "coverage": 0.8126045404128086,
+    "availability": 1.0,
+    "rmse": 0.01420291503410674,
+    "rmse_edge": 0.028809666292428728,
+    "rmse_int": 0.01085081841835089,
+    "handled": 0.9999612899500676,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.0013355602761303844,
+     0.0012370776837858442,
+     0.0014382040540440383
+    ],
+    "coverage": 0.892173080632716,
+    "availability": 1.0,
+    "rmse": 0.014224127784206538,
+    "rmse_edge": 0.027239773674677014,
+    "rmse_int": 0.011129225637294602,
+    "handled": 0.9998264743080625,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.0022349037646721224,
+     0.0021258731688309517,
+     0.0023442170913199538
+    ],
+    "coverage": 0.9015392192322531,
+    "availability": 1.0,
+    "rmse": 0.014406864790979811,
+    "rmse_edge": 0.02735561229156161,
+    "rmse_int": 0.01127774716345824,
+    "handled": 0.9993755532091196,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.0731555382707717,
+     0.07023279615160252,
+     0.0765257394119174
+    ],
+    "coverage": 0.7459488781995649,
+    "availability": 0.5334444444444445,
+    "rmse": 0.15894985728042962,
+    "rmse_edge": 0.3007921612005353,
+    "rmse_int": 0.12452306139454689,
+    "handled": 0.9729161100023894,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.08909796347064927,
+     0.08493305721115844,
+     0.09403792712356505
+    ],
+    "coverage": 0.8953780155031359,
+    "availability": 0.5334444444444445,
+    "rmse": 0.17422774173198072,
+    "rmse_edge": 0.2893385978856694,
+    "rmse_int": 0.14843974795760098,
+    "handled": 0.959499582616964,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.10063959424147166,
+     0.09608843422854077,
+     0.10589457473207606
+    ],
+    "coverage": 0.9589110350635863,
+    "availability": 0.5334444444444445,
+    "rmse": 0.1844538128776648,
+    "rmse_edge": 0.28895231061054694,
+    "rmse_int": 0.16030764090112476,
+    "handled": 0.9544727798078748,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.10384601195717771,
+     0.0992267962429659,
+     0.10915143857720531
+    ],
+    "coverage": 0.9649046142369067,
+    "availability": 0.5334444444444445,
+    "rmse": 0.18608608803783436,
+    "rmse_edge": 0.2905479820699605,
+    "rmse_int": 0.16170756446178067,
+    "handled": 0.9536962815133406,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   }
+  },
+  "internal": {
+   "premium-single": {
+    "silent": [
+     0.2013862219395256,
+     0.1991110761301603,
+     0.20354668387927072
+    ],
+    "coverage": 0.9644039351851852,
+    "availability": 0.06666666666666667,
+    "rmse": 0.20386581192307482,
+    "rmse_edge": 0.43932779978287756,
+    "rmse_int": 0.05678430878332489,
+    "handled": 0.9754523997068677,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.030143331425079474,
+     0.029224936981504024,
+     0.03104618946146546
+    ],
+    "coverage": 0.7493135127314815,
+    "availability": 0.06666666666666667,
+    "rmse": 0.04834405284373331,
+    "rmse_edge": 0.11605350299406426,
+    "rmse_int": 0.01838929063587194,
+    "handled": 0.9934086607694149,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.030143331425079474,
+     0.029224936981504024,
+     0.03104618946146546
+    ],
+    "coverage": 0.7493135127314815,
+    "availability": 0.06666666666666667,
+    "rmse": 0.04834405284373331,
+    "rmse_edge": 0.11605350299406426,
+    "rmse_int": 0.01838929063587194,
+    "handled": 0.9934086607694149,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.030143331425079474,
+     0.029224936981504024,
+     0.03104618946146546
+    ],
+    "coverage": 0.7493135127314815,
+    "availability": 0.06666666666666667,
+    "rmse": 0.04834405284373331,
+    "rmse_edge": 0.11605350299406426,
+    "rmse_int": 0.01838929063587194,
+    "handled": 0.9934086607694149,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.5560062813464506,
+     0.554516362545814,
+     0.5576266086154514
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.6342785589878613,
+    "rmse_edge": 1.0527833451609523,
+    "rmse_int": 0.5146207860514012,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.1620750385802469,
+     0.1615843994140625,
+     0.16264233338155865
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.21656887881303857,
+    "rmse_edge": 0.4946609666423048,
+    "rmse_int": 0.09160028886742175,
+    "handled": 0.9360614223898428,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.028828159746855247,
+     0.028759170371324475,
+     0.028900020917641874
+    ],
+    "coverage": 0.5993740475501543,
+    "availability": 1.0,
+    "rmse": 0.03547959025661426,
+    "rmse_edge": 0.08956159986831624,
+    "rmse_int": 0.019817055037098144,
+    "handled": 0.9897145512478646,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.041130741889874894,
+     0.04105216121094333,
+     0.04120908128572392
+    ],
+    "coverage": 0.7794566575038581,
+    "availability": 1.0,
+    "rmse": 0.03787194597673491,
+    "rmse_edge": 0.0904774649835717,
+    "rmse_int": 0.022561168404474426,
+    "handled": 0.9826978697946556,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.06902399570246907,
+     0.06892534911304846,
+     0.06913024597556687
+    ],
+    "coverage": 0.887406623746142,
+    "availability": 1.0,
+    "rmse": 0.04514549037349876,
+    "rmse_edge": 0.10638344422304168,
+    "rmse_int": 0.026341831812642266,
+    "handled": 0.9688075548949707,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.09534278869081159,
+     0.09519144137273279,
+     0.09550546735505061
+    ],
+    "coverage": 0.9279735484182099,
+    "availability": 1.0,
+    "rmse": 0.05608567508212108,
+    "rmse_edge": 0.13435698467306076,
+    "rmse_int": 0.030181900207376364,
+    "handled": 0.9460486322023679,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.08595572094595726,
+     0.08552078400527705,
+     0.08640666786555881
+    ],
+    "coverage": 0.5524326405333785,
+    "availability": 0.21896296296296297,
+    "rmse": 0.16387115252593845,
+    "rmse_edge": 0.3599599925634974,
+    "rmse_int": 0.039921616651432394,
+    "handled": 0.9925286960654859,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.08286436897328883,
+     0.08237319232297372,
+     0.08335824142238413
+    ],
+    "coverage": 0.7693965156496674,
+    "availability": 0.21896296296296297,
+    "rmse": 0.14123045598672046,
+    "rmse_edge": 0.3212903846812574,
+    "rmse_int": 0.036689554968495984,
+    "handled": 0.9896185787637352,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.1080965798160456,
+     0.10751471380067626,
+     0.1086874576608558
+    ],
+    "coverage": 0.9158620597760205,
+    "availability": 0.21896296296296297,
+    "rmse": 0.13190257564190952,
+    "rmse_edge": 0.3016915118675882,
+    "rmse_int": 0.03768423082495452,
+    "handled": 0.984693798228152,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.1309445800241281,
+     0.13037812155038786,
+     0.13151570573432567
+    ],
+    "coverage": 0.9626971955873647,
+    "availability": 0.21896296296296297,
+    "rmse": 0.13014735990771303,
+    "rmse_edge": 0.29487296225199683,
+    "rmse_int": 0.04000326957609181,
+    "handled": 0.981903679057258,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.2013862219395256,
+     0.1991110761301603,
+     0.20354668387927072
+    ],
+    "coverage": 0.9644039351851852,
+    "availability": 0.06666666666666667,
+    "rmse": 0.20386581192307482,
+    "rmse_edge": 0.43932779978287756,
+    "rmse_int": 0.05678430878332489,
+    "handled": 0.9754523997068677,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.03057865061387723,
+     0.029732426264086554,
+     0.03142241917178051
+    ],
+    "coverage": 0.9701706693672839,
+    "availability": 1.0,
+    "rmse": 0.08831845190521981,
+    "rmse_edge": 0.22976952147396187,
+    "rmse_int": 0.02169633933496047,
+    "handled": 0.9755428463907418,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.0012510654821170312,
+     0.0011872426361076722,
+     0.001316606313124681
+    ],
+    "coverage": 0.5922324580439815,
+    "availability": 1.0,
+    "rmse": 0.020200110962096725,
+    "rmse_edge": 0.050861893207715975,
+    "rmse_int": 0.011177716205811762,
+    "handled": 0.9995834469631228,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.0014669964260317033,
+     0.0014021049261632155,
+     0.0015298374750614709
+    ],
+    "coverage": 0.8198240258487655,
+    "availability": 1.0,
+    "rmse": 0.0207454106182248,
+    "rmse_edge": 0.052350419991269784,
+    "rmse_int": 0.010876156163378472,
+    "handled": 0.9991769283195288,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.0018604260258938343,
+     0.0017904497392958758,
+     0.001927279347481739
+    ],
+    "coverage": 0.896001205632716,
+    "availability": 1.0,
+    "rmse": 0.021297729619006202,
+    "rmse_edge": 0.052247869717942874,
+    "rmse_int": 0.010997410972479502,
+    "handled": 0.9984353889416552,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.0020074390216191945,
+     0.0019385156117899588,
+     0.0020743819172029674
+    ],
+    "coverage": 0.9046513913001544,
+    "availability": 1.0,
+    "rmse": 0.02150247056094755,
+    "rmse_edge": 0.05241503275941833,
+    "rmse_int": 0.011030268003138149,
+    "handled": 0.9980617620792324,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.015419601931455789,
+     0.014987426999381177,
+     0.015912249811752554
+    ],
+    "coverage": 0.6584319052897641,
+    "availability": 0.9887777777777778,
+    "rmse": 0.09896869257141237,
+    "rmse_edge": 0.27003987401119867,
+    "rmse_int": 0.015513320859810087,
+    "handled": 0.9894528240771312,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.01693746166939474,
+     0.01667928535307263,
+     0.01723299647741112
+    ],
+    "coverage": 0.8852467671539249,
+    "availability": 0.9887777777777778,
+    "rmse": 0.08804154004174695,
+    "rmse_edge": 0.23914954522300078,
+    "rmse_int": 0.017205349326566425,
+    "handled": 0.9812360731364184,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.02461769590759531,
+     0.024011591360658866,
+     0.025259059152515105
+    ],
+    "coverage": 0.9611101673604088,
+    "availability": 0.9887777777777778,
+    "rmse": 0.08583615651030888,
+    "rmse_edge": 0.22590712041033223,
+    "rmse_int": 0.019524101618052927,
+    "handled": 0.9767616708851119,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.0304093722390706,
+     0.029573166667482328,
+     0.031241820174698835
+    ],
+    "coverage": 0.9697973681889975,
+    "availability": 0.9887777777777778,
+    "rmse": 0.08571318996483093,
+    "rmse_edge": 0.2236470211470444,
+    "rmse_int": 0.020084257290185314,
+    "handled": 0.9762263965755427,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   }
+  },
+  "interference": {
+   "premium-single": {
+    "silent": [
+     3.298482053653238e-05,
+     2.9199082058124106e-05,
+     3.693510279274256e-05
+    ],
+    "coverage": 0.9744533299575617,
+    "availability": 1.0,
+    "rmse": 0.014547129529235479,
+    "rmse_edge": 0.014568544728412913,
+    "rmse_int": 0.01454333545488323,
+    "handled": NaN,
+    "det_trials": 0,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-dual-f0": {
+    "silent": [
+     0.0013466300810376596,
+     0.0012768261979181313,
+     0.001423250270030212
+    ],
+    "coverage": 0.7213042896412037,
+    "availability": 1.0,
+    "rmse": 0.012949150829698296,
+    "rmse_edge": 0.013535846630239835,
+    "rmse_int": 0.012866512470634016,
+    "handled": 0.9636416592085764,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f50": {
+    "silent": [
+     0.0005141606716990232,
+     0.0004675295445041984,
+     0.0005635405177595413
+    ],
+    "coverage": 0.7056844015239198,
+    "availability": 1.0,
+    "rmse": 0.012040968562105365,
+    "rmse_edge": 0.0129033607095698,
+    "rmse_int": 0.011917464639865141,
+    "handled": 0.9835448363550628,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-dual-f100": {
+    "silent": [
+     0.0001231390839454307,
+     8.910687705751334e-05,
+     0.00016179185932159554
+    ],
+    "coverage": 0.6905465977044754,
+    "availability": 1.0,
+    "rmse": 0.01155731869079592,
+    "rmse_edge": 0.012535434258001705,
+    "rmse_int": 0.01141597550171021,
+    "handled": 1.0,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-A": {
+    "silent": [
+     0.12078325135030864,
+     0.12036656177662036,
+     0.1212066493658372
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.06776074995473264,
+    "rmse_edge": 0.07019512282941893,
+    "rmse_int": 0.06727650495818935,
+    "handled": 0.0,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "cheap-arbiter": {
+    "silent": [
+     0.10607752218364197,
+     0.10575653844762731,
+     0.1063999671465085
+    ],
+    "coverage": 1.0,
+    "availability": 1.0,
+    "rmse": 0.056965245064955886,
+    "rmse_edge": 0.06857285958971336,
+    "rmse_int": 0.05441788355868815,
+    "handled": 0.34566108356396064,
+    "det_trials": 900,
+    "det_found": 899,
+    "det_median": 4.0
+   },
+   "cheap-vote-t25": {
+    "silent": [
+     0.020277815265790627,
+     0.020207304941869654,
+     0.0203487909520259
+    ],
+    "coverage": 0.7190548683449074,
+    "availability": 1.0,
+    "rmse": 0.019742381070193278,
+    "rmse_edge": 0.0263766865240611,
+    "rmse_int": 0.018533261528590847,
+    "handled": 0.9822706759782441,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t50": {
+    "silent": [
+     0.028906725551990007,
+     0.028810476155157992,
+     0.028997365275371376
+    ],
+    "coverage": 0.8554413821373457,
+    "availability": 1.0,
+    "rmse": 0.02218434320910191,
+    "rmse_edge": 0.02894349456631785,
+    "rmse_int": 0.020956645752442295,
+    "handled": 0.967505573493235,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t100": {
+    "silent": [
+     0.04231702610567929,
+     0.04218733540706759,
+     0.04245177252013033
+    ],
+    "coverage": 0.9171261815200618,
+    "availability": 1.0,
+    "rmse": 0.025174948701351004,
+    "rmse_edge": 0.03274813691834474,
+    "rmse_int": 0.023770602714141095,
+    "handled": 0.9347674568054274,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-vote-t200": {
+    "silent": [
+     0.05519366094330211,
+     0.055033732853563874,
+     0.05536801799423051
+    ],
+    "coverage": 0.9420869381751543,
+    "availability": 1.0,
+    "rmse": 0.028419958237718004,
+    "rmse_edge": 0.038457604053468444,
+    "rmse_int": 0.026480643589919698,
+    "handled": 0.8839114331084718,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t25": {
+    "silent": [
+     0.06960738836546532,
+     0.06861039434607387,
+     0.07065670412416883
+    ],
+    "coverage": 0.6360246870895221,
+    "availability": 0.12218518518518519,
+    "rmse": 0.052467523540398825,
+    "rmse_edge": 0.08284067977792625,
+    "rmse_int": 0.039010422352618555,
+    "handled": 0.9775803531961101,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t50": {
+    "silent": [
+     0.06437259701636128,
+     0.0635458685024307,
+     0.06528163309093121
+    ],
+    "coverage": 0.8041069105537031,
+    "availability": 0.12218518518518519,
+    "rmse": 0.04806849996215467,
+    "rmse_edge": 0.0769791603881417,
+    "rmse_int": 0.036325513124122785,
+    "handled": 0.9740658392912054,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t100": {
+    "silent": [
+     0.0761268986719992,
+     0.07533106912008161,
+     0.07698101602321747
+    ],
+    "coverage": 0.910982139474083,
+    "availability": 0.12218518518518519,
+    "rmse": 0.047343497694225876,
+    "rmse_edge": 0.0743955811874904,
+    "rmse_int": 0.036927762552559036,
+    "handled": 0.9615565601456796,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "cheap-arbiter-validity-t200": {
+    "silent": [
+     0.09669641824325821,
+     0.095822227397142,
+     0.09765889827718223
+    ],
+    "coverage": 0.9621973514701425,
+    "availability": 0.12218518518518519,
+    "rmse": 0.050770452227174336,
+    "rmse_edge": 0.07560787723046511,
+    "rmse_int": 0.04177652783926954,
+    "handled": 0.9392230982856704,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 1.0
+   },
+   "premium-triple-ref": {
+    "silent": [
+     0.06914520124156104,
+     0.06874559001461726,
+     0.06957452204385103
+    ],
+    "coverage": 0.9452356168016975,
+    "availability": 1.0,
+    "rmse": 0.06020508270288049,
+    "rmse_edge": 0.05076279925909847,
+    "rmse_int": 0.06163787255921304,
+    "handled": 0.18710860062166793,
+    "det_trials": 900,
+    "det_found": 0,
+    "det_median": NaN
+   },
+   "premium-triple-arbiter": {
+    "silent": [
+     0.07025106268199552,
+     0.06985700822153541,
+     0.07067734508492046
+    ],
+    "coverage": 0.9835257040895061,
+    "availability": 1.0,
+    "rmse": 0.07456705786852766,
+    "rmse_edge": 0.12625493629912168,
+    "rmse_int": 0.06096244858791008,
+    "handled": 0.18747383653790634,
+    "det_trials": 900,
+    "det_found": 3,
+    "det_median": 13.0
+   },
+   "premium-vote-t25": {
+    "silent": [
+     0.0014615030919403133,
+     0.00140520991835762,
+     0.00151817668435234
+    ],
+    "coverage": 0.8060192418981481,
+    "availability": 1.0,
+    "rmse": 0.014382557135343945,
+    "rmse_edge": 0.022461953291267503,
+    "rmse_int": 0.01287376089529928,
+    "handled": 0.9946028085724734,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t50": {
+    "silent": [
+     0.002634598133674461,
+     0.0025608939858675623,
+     0.0027139156904044267
+    ],
+    "coverage": 0.8984363425925926,
+    "availability": 1.0,
+    "rmse": 0.015903856179611653,
+    "rmse_edge": 0.025306781018914683,
+    "rmse_int": 0.014021460735496795,
+    "handled": 0.9869053375868506,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t100": {
+    "silent": [
+     0.005884257227572302,
+     0.005772775043497965,
+     0.005997426006196908
+    ],
+    "coverage": 0.9252048008294753,
+    "availability": 1.0,
+    "rmse": 0.017241864970363466,
+    "rmse_edge": 0.025855748241646475,
+    "rmse_int": 0.015553676654267332,
+    "handled": 0.9616123368843467,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-vote-t200": {
+    "silent": [
+     0.012012774741161818,
+     0.011871981108475486,
+     0.01216864267043492
+    ],
+    "coverage": 0.9353558907214506,
+    "availability": 1.0,
+    "rmse": 0.019051983388350877,
+    "rmse_edge": 0.026904079851409808,
+    "rmse_int": 0.017581518689731263,
+    "handled": 0.9231752037742749,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t25": {
+    "silent": [
+     0.04329714548271393,
+     0.042521518545610926,
+     0.04403773861134443
+    ],
+    "coverage": 0.8349888358410494,
+    "availability": 1.0,
+    "rmse": 0.06908249339598929,
+    "rmse_edge": 0.14214898204978552,
+    "rmse_int": 0.04665638728113367,
+    "handled": 0.6052757568758781,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 0.0
+   },
+   "premium-arbiter-validity-t50": {
+    "silent": [
+     0.05332958515956158,
+     0.052697671612479687,
+     0.05390966326390987
+    ],
+    "coverage": 0.9273634862075617,
+    "availability": 1.0,
+    "rmse": 0.07062805773855504,
+    "rmse_edge": 0.1352553804222539,
+    "rmse_int": 0.051910304671808405,
+    "handled": 0.4442220550166484,
+    "det_trials": 900,
+    "det_found": 900,
+    "det_median": 2.0
+   },
+   "premium-arbiter-validity-t100": {
+    "silent": [
+     0.058251964705532,
+     0.05761468878356354,
+     0.05883247868041847
+    ],
+    "coverage": 0.957463409047068,
+    "availability": 1.0,
+    "rmse": 0.07107522009381945,
+    "rmse_edge": 0.13270498269463843,
+    "rmse_int": 0.05336481406872092,
+    "handled": 0.37833118011047595,
+    "det_trials": 900,
+    "det_found": 843,
+    "det_median": 5.0
+   },
+   "premium-arbiter-validity-t200": {
+    "silent": [
+     0.06434169984892721,
+     0.0638334604691524,
+     0.06481214246211772
+    ],
+    "coverage": 0.9714952498070988,
+    "availability": 1.0,
+    "rmse": 0.07213495283954786,
+    "rmse_edge": 0.1324107396169334,
+    "rmse_int": 0.05517949606250946,
+    "handled": 0.32102658207748713,
+    "det_trials": 900,
+    "det_found": 534,
+    "det_median": 9.0
+   }
+  }
+ }
+}

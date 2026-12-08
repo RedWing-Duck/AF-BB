@@ -1,0 +1,83 @@
+# AF-BB PHASE A: confirm agreement fusion. Committed before any run of it (smoke tests, if any, are
+# disclosed below before the real run). No amendments after the run starts; results are final whatever
+# they show. Code: usecases/agree.py (--confirm, --confirm-combine), which calls usecases/tof_twosensor.py.
+usecase: agree_confirm
+
+question: >
+  Does agreement fusion's advantage in the precision-relay realism study (REPORT_REALISM.md there; a
+  secondary, not pre-registered observation) hold on new seeds, and is it more than the classic
+  two-instrument (Grubbs) method?
+
+setting: >
+  The realism study's sensor model, unchanged (usecases/tof_twosensor.py realism_frame): camera B mounted
+  5 cm to A's left, rendered from its own pose, reprojected into A's view (nearest point wins, amendment RA1
+  leak filter: a reprojected pixel > 0.3 m behind the nearest reprojected range in its 3 x 3 neighbourhood
+  is invalid, A only there); per-trial, per-camera confidence miscalibration U(0.8, 1.2); camera B's model
+  noise 2 x A's; slow moving chair (0.6 m/s); faults in frames 10-29; 32 frames per trial.
+
+methods:        # identical scheduling: change-triggered on the method's own fused image, CNN on exactly
+                # 24 of 48 tiles (50% GPU), fused raw depth on skipped tiles
+  ct-conf: "confidence fusion: per-pixel inverse-variance weights from each camera's reported (miscalibrated) noise"
+  ct-agree: >
+    agreement fusion exactly as in the realism study (class Agreement, frozen, no changes): per-tile
+    variances from the winsorized EWMA of the A-B residual and of each camera's warped frame-to-frame
+    residual; no confidence input.
+  ct-grubbs-fusion: >
+    Grubbs fusion (class GrubbsFusion, new; no confidence input). dX = X_k - warp(X_k-1), warped along the
+    method's own previous fused image (amendment A2 warp, holes = current frame). The amendment-4
+    gated-grubbs estimator (Gated._plain, reused): per tile, plain EWMAs (a_n = 1 - 0.98^64 per frame,
+    starting at the first value) of the tile means of dA^2, dB^2 and dA dB; camera X's own frame-to-frame
+    noise n_X = E[dX^2] - E[dA dB] (uncentred moments, as in amendment 4; equal in expectation to
+    var(dX) - cov(dA, dB) because a shared scene change m gives E[dA] = E[dB] = E[m]). Per-frame variance
+    v_X = n_X / 2, floored at 1e-6 m^2 (Agreement's floor); tile weight on A = v_B / (v_A + v_B), applied to
+    every pixel of the tile. No gate: the weights are used on every tile and frame. Frame 0 (no dX yet):
+    v_A = v_B = tile mean of (A - B)^2 / 2, as Agreement's frame 0. CNN noise input
+    sqrt(v_A v_B / (v_A + v_B)), as Agreement.
+  full-gpu: "reference: CNN on all 48 tiles, confidence fusion"
+
+conditions:     # the realism study's (tof_twosensor.REALISM_FAULTS), moderate level 16; "both" is not run
+  healthy: "no fault"
+  sun_moderate_A: "sunlight on A's right half, s = 16 (visible: A's ambient and confidence report it)"
+  silent_uniform_B: "interference on all of B, 16 K_N / amplitude, B's confidence unchanged"
+  silent_structured_B: "interference on B, 16 x g(x) K_N / amplitude, g rising linearly 0 -> 2 from left to right edge"
+  silent_intermittent_B: "as silent_uniform_B, switching on/off in segments of 3-8 frames within frames 10-29, starting on"
+  two_silent: "structured interference on B's right half (g 0 -> 2 from centre to right edge) AND silent extra noise on A's left third (16 K_N / amplitude), at once"
+
+seeds:          # new; none used before in precision-relay (which used 20260925-20261803) or this repo
+  - {cnn: 20262001, trials: 20262101}
+  - {cnn: 20262002, trials: 20262102}
+  - {cnn: 20262003, trials: 20262103}
+cnn_training: >
+  the three CNNs are trained before the run with the follow-up recipe (tof_followup.train_cnn, 1500 steps,
+  healthy single-camera data only) and committed as models/tof_fu_cnn_s<seed>.pt before the run.
+trials_per_seed: 300
+
+metrics: >
+  per-pixel RMSE over frames 10-29 in A's view (all pixels), pooled over trials; RMSE ratios with 95% paired
+  bootstrap CIs over trials (1000 resamples, seed 1; tof_twosensor.boot_ratio). Reported, not criteria:
+  per-seed ratios, full-gpu, chair misses (Wilson 95% CI), CPU per frame.
+pass_rule: "point estimates, pooled over 3 seeds x 300 trials; CIs and per-seed results reported"
+
+criteria:
+  - {id: A1-silent-single, text: "silent_uniform_B, silent_structured_B and silent_intermittent_B (each): ct-agree RMSE <= 0.85 x ct-conf"}
+  - {id: A2-two-silent, text: "two_silent: ct-agree RMSE <= 0.85 x ct-conf"}
+  - {id: A3-healthy, text: "healthy: ct-agree RMSE <= 1.05 x ct-conf"}
+  - {id: A4-sun, text: "sun_moderate_A: ct-agree RMSE <= 1.25 x ct-conf (a bounded loss is expected where confidence is honest)"}
+  - {id: A5-vs-grubbs, text: "every condition (all six): ct-agree RMSE <= 1.05 x ct-grubbs-fusion. If Grubbs matches or beats agreement fusion, the report says plainly that agreement fusion adds nothing over the classic method."}
+
+stop_rule: "if A1 or A2 fails, do not run Phase B. Write the result up and stop."
+output: "results/agree_confirm_seed{0,1,2}.json, results/agree_confirm.{json,md}; REPORT_AGREE_CONFIRM.md"
+
+prior_knowledge: >
+  Disclosed so the reader knows what was seen before this file was written: REPORT_REALISM.md (pooled,
+  900 trials; CNNs 20261009-11) gives ct-agree / ct-conf RMSE 0.0374/0.0451 healthy, 0.1529/0.1344 sun,
+  0.0419/0.0567 silent uniform, 0.0384/0.0555 structured, 0.0404/0.0522 intermittent, 0.1547/0.2078
+  two_silent. The AF-BB setup check (PROVENANCE.md) re-ran seed 0 of that study on 20 and 50 trials. Before
+  this file was committed, Grubbs fusion ran only in its unit tests (harness/tests/test_grubbs_fusion.py:
+  a moving camera with white noise of known std, no realism model, no CNN).
+
+# Pre-run note (committed before the real run; not an amendment to the design or criteria):
+smoke_test: >
+  one dry run, `--confirm --seed-index 0 --trials 2 --dry --cnn-override 20261009` (a precision-relay CNN
+  retrained in the AF-BB setup check, not a study CNN), to check that the runner executes all six
+  conditions. It prints timing only (about 5 s per condition for 2 trials); no metrics were printed or saved.

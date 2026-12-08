@@ -1,0 +1,134 @@
+# AF-BB HYBRID FOLLOW-UP, ARMS 6-9. Committed before any run; no amendments after the run starts; results final.
+# Code: usecases/hybrid_b.py (commit 183c35c; reuses usecases/premium.py and usecases/hybrid.py unchanged).
+usecase: premium_arbiter_b
+
+question: >
+  Can two premium cameras resolve their own disagreements without a third camera (dual-arbiter)? With three premium
+  cameras, does the frozen arbiter beat the reference camera alone and a simple vote, and how does that layering compare
+  with the same layering on three cheap cameras?
+
+setup: >
+  REPORT_HYBRID.md's setup exactly (criteria/premium_arbiter.yaml, final bbab965; itself REPORT_PREMIUM.md's): the premium
+  model and all its documented and assumed parameters, the 30 Hz clock (faults in frames 15-44, metrics over 15-44), the
+  13 conditions, the fault models, the cheap camera model, the same random draws in the same order (premium.Sim,
+  premium.Draws, generator [trial seed, chunk start]). The third premium camera P3 (camera C's pose, 5 cm right) draws
+  from its own generator [trial seed, chunk start, 7] (systematic factor first, then per frame: noise, stripe rows,
+  stripe offsets, catch draws), so the existing stream is unchanged.
+  P3's faults follow the condition scopes: faulted in the common-mode ('cm') conditions and under interference ('multi');
+  healthy in the independent ('ind') ones, whose faulted camera is always P1 (and cheap A).
+premium_parameters_source: >
+  As in REPORT_PREMIUM.md: the values quoted from SICK safeVisionary2 technical information, document 8027550, Tables 11
+  and 13 and section 4.5.2. The user states that these parameters were checked against that document in the planning
+  conversation; this environment still cannot read the document, so the check is recorded as the user's statement.
+
+seeds_note: "REPORT_HYBRID.md's seeds (the premium study's trial seeds), by the user's instruction; no arm uses a CNN"
+seeds:
+  - {cnn: 20263401, trials: 20263501}
+  - {cnn: 20263402, trials: 20263502}
+  - {cnn: 20263403, trials: 20263503}
+trials_per_seed: 300
+
+regression_checks: >
+  (1) premium-single and premium-dual-f0/f50/f100: every per-trial row equal to results/hybrid_seed<i>_<condition>.json
+  (REPORT_HYBRID.md), all 39 files. (2) cheap-arbiter: every per-trial row equal to the premium study's cheap-arbiter-raw
+  (results/premium_seed<i>_<condition>.json). Both recorded per file and reported.
+
+arms:             # every arm outputs raw depth; f = interference catch fraction (0, 0.5, 1): variants differ only under interference; f0 primary
+  premium-single, premium-dual: "baselines, as REPORT_HYBRID.md"
+  dual-arbiter: >
+    arm 6: P1 and P2 only (P2 reprojected into P1's view as in premium-dual). Both safety-valid and within 50 mm: their
+    mean (premium-dual's output). Raw values more than 50 mm apart (P2 reprojected there): (a) safety map: exactly one
+    camera safety-valid -> that camera's value; (b) both safety-valid -> each camera's warped frame-to-frame residual
+    |z_k - warp(z_k-1)| (tof_twosensor.warp_values along its own previous image, previous to current estimated pose; P2
+    in P1's view); the camera with residual <= tau_cons while the other's is > tau_cons (both defined) is used; otherwise
+    (neither clearly separates them) withheld as premium-dual. Pixels within 50 mm but with a camera flagged: withheld (as
+    premium-dual; the decision applies only to disagreements, as specified). A camera-level error marks that camera
+    invalid everywhere (step (a) then applies); the arm stops only if both cameras are lost (never in these conditions).
+  premium-triple-ref: >
+    arm 7: three premium cameras in the cheap layout (P1 at A, P2 at B, P3 at C); output P1 alone, safety-map-valid pixels
+    only; a camera-level error on P1 stops it (as premium-single). Equal to premium-single except under interference,
+    where P1 is interfered with by P2 and P3.
+  premium-triple-vote: >
+    arm 8: per pixel, the median of the valid cameras (safety-valid; P2, P3 also reprojection-valid; a camera-level error
+    makes that camera invalid), used only if at least two valid cameras agree within 50 mm (two valid: their mean). Never
+    stops.
+  premium-triple-arbiter: >
+    arm 9: the frozen arbiter on P1, P2, P3 with safety-map-invalid pixels dropped per camera: TC per 8x8 region (the frozen
+    statistic; invalid P2/P3 pixels hold P1's value); P1 where P1 is valid and its region is not switched (v_A > k v_B and
+    v_A > k v_C); otherwise (switched region, or P1 invalid) TC-weighted fusion of the valid cameras (P1 included where
+    valid, as the frozen arbiter); withheld if no camera is valid. Never stops (a lost P1 is dropped).
+  context: >
+    cheap-A (camera A alone, raw), cheap-triple-vote (the same voting rule on cheap A, B, C; B, C reprojection gaps
+    invalid), cheap-arbiter (gate.arbiter, k from the premium study's calibration, raw: equal to the premium study's
+    cheap-arbiter-raw).
+
+calibration: >
+  the frozen procedure, healthy static scene (the map, no chair), seed 31, 200 trials, the 30 Hz clock over the premium
+  study's calibration path segment (120 frames), cameras as simulated here: k_3P = 99th percentile over frames k >= 5 of
+  the per-frame max over regions of min(v_A / v_B, v_A / v_C) for P1, P2, P3; tau_cons = 99th percentile over pixels and
+  frames k >= 6 of P1's and P2's (in P1's view) warped frame-to-frame residuals where defined (histogram, 10 um bins).
+  k_cheap = the premium study's k_arb (0.8602, the same procedure on the cheap set). Committed as
+  results/hybrid_b_calibration.json before the run.
+
+metrics: >
+  as REPORT_HYBRID.md (premium.metrics, frames 15-44): silent error rate, coverage (usable / pixels of operating frames),
+  availability, RMSE on usable pixels (edge within 2 px vs interior), handled share of the reference camera's affected
+  pixels (handled = withheld, or the output does not take the reference camera's value: switched, replaced, or a vote
+  median from another camera) and time to detect, false handling, check cost (hand counts). Dual-arbiter decisions
+  (H7): every pixel-frame where step (a) or (b) chose one camera, by category of A's true view -- moving object (the
+  moving obstacle's pixels), depth edge (within 2 px of a true edge, not the obstacle), elsewhere -- with 'wrong' = the
+  chosen camera's |error| > 50 mm, and 'chose the worse camera' = its |error| > the other camera's. Paired bootstrap 95%
+  CIs over trials (1000 resamples, seed 1); per seed reported; point estimates decide.
+
+criteria:
+  - id: H6-dual-arbiter
+    text: >
+      dual-arbiter-f0 coverage >= 1.5 x premium-dual-f0 coverage in noise_ind and contamination (each), AND dual-arbiter
+      silent error rate <= 1.1 x premium-dual's in every condition (all 13; interference at f0)
+    note: >
+      premium-dual stops on contamination after 2 frames; coverage is over operating frames for both (premium-dual's over
+      its 2 frames).
+  - id: H7-dual-arbiter-wrong-decisions
+    text: "reported: wrong decisions by category (moving object, depth edge, elsewhere) and step, per condition"
+  - id: L1-triple-arbiter-vs-ref
+    text: >
+      in noise_ind, specular_ind, scatter_ind (each): premium-triple-arbiter silent error rate <= premium-triple-ref's AND
+      coverage >= 0.98 x premium-triple-ref's
+  - id: L2-triple-arbiter-vs-vote
+    text: "reported for every condition; the report states plainly whether voting matches or beats the arbiter"
+  - id: L3-camera-fault
+    text: >
+      in contamination and internal (each): premium-triple-arbiter availability >= premium-single's AND silent error rate
+      <= premium-single's
+  - id: L4-layering
+    text: >
+      reported: for the cheap and the premium triple, the arbiter's silent-error-rate ratio to its own reference camera and
+      to its own triple vote (with coverage), per condition, side by side
+  - id: L5-common-mode
+    text: >
+      noise_cm, specular_cm, scatter_cm, sun_cm: reported. Pre-registered expectation: neither triple catches them, read as
+      (as H5 in REPORT_HYBRID.md): for cheap-arbiter / cheap-A and premium-triple-arbiter / premium-triple-ref, the upper 95%
+      bound of the silent-error-rate ratio is not below 1; handled shares reported too.
+
+outputs: "results/hybrid_b_calibration.json, hybrid_b_seed<i>_<condition>.json, hybrid_b.{json,md}; REPORT_HYBRID_B.md; then stop"
+
+limitations: >
+  as REPORT_PREMIUM.md §9 and REPORT_HYBRID.md §8 (simulation; 64 x 48, where the premium's isolated-pixel rule withholds
+  about half of the specular and scattered-light pixels; undocumented diagnostic coverage; no systematic error in the
+  cheap model; no edge flying pixels; single fault magnitudes; independent faults always on P1 / A). The warp is the
+  nearest-pixel splat whose one-step error at 10 Hz was 0.065 m (FIRST_PASS_GATE2.md); at 30 Hz the motion per frame is
+  a third.
+
+prior_knowledge: >
+  Seen before this file was written: every earlier AF-BB report, in particular all of REPORT_PREMIUM.md's and
+  REPORT_HYBRID.md's results on these seeds. No new arm (6-9, cheap-A raw, cheap-triple-vote) has been run on the study
+  seeds; the new code has run only in unit tests (harness/tests/test_hybrid_b.py: 2-trial runs of contamination and
+  interference on a non-study seed with placeholder thresholds, checking the regressions and that the new arms use pixels;
+  no metric was printed) before this commit.
+
+# Pre-run note (committed before the calibration and the real run; not an amendment):
+smoke_test: >
+  one dry run at code 183c35c, `--run --dry --jobs 0:healthy,1:contamination --trials 50` with placeholder thresholds
+  (k_3P 1.0, tau_cons 0.05 m; no calibration file existed). It printed timing (44 s and 43 s per condition for 50 trials)
+  and the regression checks on the first 50 trials (premium: True, True; cheap-arbiter: True, True). No metric of any new
+  arm or threshold was printed or saved.
